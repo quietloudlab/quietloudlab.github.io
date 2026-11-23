@@ -2264,6 +2264,17 @@ type SpeakingCard = {
 
 const UPCOMING_CARDS: SpeakingCard[] = [
   {
+    id: 'ai-as-design-material-online-2026',
+    sortDate: '2026-12-16',
+    formatTag: 'Online Workshop · Zoom',
+    title: 'AI as a Design Material',
+    date: 'Wed, Dec 16, 2026 · 10:00 AM – 1:00 PM CST',
+    location: 'Online',
+    venue: 'Zoom',
+    summary: 'A three-hour online workshop on deciding where AI belongs in a product. Work live in small groups on a shared board, using the AI Interaction Atlas and a ready-made case.',
+    href: '/speaking/ai-as-design-material-online',
+  },
+  {
     id: 'idea-lab-mastermind-2026',
     sortDate: '2026-08-20',
     formatTag: 'Hands-On Workshop · Business Leaders',
@@ -3025,11 +3036,11 @@ const WORKSHOP_FAQ = [
   },
 ];
 
-const WorkshopFAQ = () => {
+const WorkshopFAQ = ({ items = WORKSHOP_FAQ }: { items?: Array<{ q: string; a: string }> }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   return (
     <div className="border-t border-lab-black/15">
-      {WORKSHOP_FAQ.map((item, i) => {
+      {items.map((item, i) => {
         const isOpen = openIndex === i;
         return (
           <div key={item.q} className="border-b border-lab-black/15">
@@ -3104,7 +3115,14 @@ const HeaderTicketCTA = () => (
   </div>
 );
 
-const StickyTicketBar = () => {
+type StickyTicketLink = { href: string; short: string; long: string; event: string };
+
+const NETHERLANDS_TICKET_LINKS: StickyTicketLink[] = [
+  { href: HAGUE_TICKETS_URL, short: 'The Hague', long: 'The Hague · May 29', event: 'Speaking Sticky: Hague Tickets' },
+  { href: AMSTERDAM_TICKETS_URL, short: 'Amsterdam', long: 'Amsterdam · May 30', event: 'Speaking Sticky: Amsterdam Tickets' },
+];
+
+const StickyTicketBar = ({ links = NETHERLANDS_TICKET_LINKS }: { links?: StickyTicketLink[] }) => {
   const reduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(false);
   const trackedShownRef = useRef(false);
@@ -3144,24 +3162,18 @@ const StickyTicketBar = () => {
                 <span className="h-1.5 w-1.5 rounded-full bg-lab-olive animate-pulse" aria-hidden="true" />
                 <p className="font-mono text-xs uppercase tracking-widest text-white">Tickets</p>
               </span>
-              <a
-                href={HAGUE_TICKETS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('Speaking Sticky: Hague Tickets')}
-                className="inline-flex items-center justify-center gap-1.5 bg-white text-lab-black rounded-full px-3 py-2 font-mono text-xs uppercase tracking-widest hover:bg-lab-olive hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-lab-olive focus:ring-offset-2 focus:ring-offset-lab-black whitespace-nowrap"
-              >
-                The Hague
-              </a>
-              <a
-                href={AMSTERDAM_TICKETS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('Speaking Sticky: Amsterdam Tickets')}
-                className="inline-flex items-center justify-center gap-1.5 bg-white text-lab-black rounded-full px-3 py-2 font-mono text-xs uppercase tracking-widest hover:bg-lab-olive hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-lab-olive focus:ring-offset-2 focus:ring-offset-lab-black whitespace-nowrap"
-              >
-                Amsterdam
-              </a>
+              {links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent(link.event)}
+                  className="inline-flex items-center justify-center gap-1.5 bg-white text-lab-black rounded-full px-3 py-2 font-mono text-xs uppercase tracking-widest hover:bg-lab-olive hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-lab-olive focus:ring-offset-2 focus:ring-offset-lab-black whitespace-nowrap"
+                >
+                  {link.short}
+                </a>
+              ))}
             </div>
           </motion.aside>
         ) : null}
@@ -3183,24 +3195,18 @@ const StickyTicketBar = () => {
                 <span className="h-1.5 w-1.5 rounded-full bg-lab-olive animate-pulse" aria-hidden="true" />
                 <p className="font-mono text-xs uppercase tracking-widest text-white">Tickets</p>
               </span>
-              <a
-                href={HAGUE_TICKETS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('Speaking Sticky: Hague Tickets')}
-                className="inline-flex items-center justify-center gap-1.5 bg-white text-lab-black rounded-full px-4 py-2 font-mono text-xs uppercase tracking-widest hover:bg-lab-olive hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-lab-olive focus:ring-offset-2 focus:ring-offset-lab-black whitespace-nowrap"
-              >
-                The Hague · May 29
-              </a>
-              <a
-                href={AMSTERDAM_TICKETS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('Speaking Sticky: Amsterdam Tickets')}
-                className="inline-flex items-center justify-center gap-1.5 bg-white text-lab-black rounded-full px-4 py-2 font-mono text-xs uppercase tracking-widest hover:bg-lab-olive hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-lab-olive focus:ring-offset-2 focus:ring-offset-lab-black whitespace-nowrap"
-              >
-                Amsterdam · May 30
-              </a>
+              {links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent(link.event)}
+                  className="inline-flex items-center justify-center gap-1.5 bg-white text-lab-black rounded-full px-4 py-2 font-mono text-xs uppercase tracking-widest hover:bg-lab-olive hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-lab-olive focus:ring-offset-2 focus:ring-offset-lab-black whitespace-nowrap"
+                >
+                  {link.long}
+                </a>
+              ))}
             </div>
           </motion.aside>
         ) : null}
@@ -3563,6 +3569,373 @@ const AIAsDesignMaterialPage = () => {
           <div className="col-span-1 md:col-span-8">
             <RevealText delay={0.1}>
               <WorkshopFAQ />
+            </RevealText>
+          </div>
+        </LabGrid>
+
+        <FloatingPhoto
+          src="/images/workshop_photos/workshop3.jpeg"
+          alt="Workshop participants reviewing canvases together"
+          shape="soft"
+          desktopClass="left-[-40px] bottom-[-40px] w-[320px] aspect-square"
+        />
+      </TrackedSection>
+
+      <section className="relative isolate pb-20 md:pb-32 px-6 md:px-12 max-w-screen-xl mx-auto">
+        <RevealText>
+          <div className="bg-lab-concrete rounded-2xl p-6 md:p-10">
+            <LabGrid>
+              <div className="col-span-1 md:col-span-7">
+                <p className="font-mono text-xs uppercase tracking-widest text-lab-olive mb-4">Bring it in-house</p>
+                <h3 className="font-sans text-2xl md:text-3xl font-medium text-lab-black mb-4">
+                  Need a private session for your team?
+                </h3>
+                <p className="font-serif text-base md:text-lg text-gray-600 leading-relaxed max-w-xl">
+                  The public workshops are open to anyone. If your team wants a session built entirely around your product, your context, and your specific design decisions — private half-day and full-day formats are available. Get in touch and we'll scope it out.
+                </p>
+              </div>
+              <div className="col-span-1 md:col-span-5 flex flex-col md:items-end justify-end gap-3 mt-6 md:mt-0">
+                <a
+                  href="https://cal.com/quietloudlab/speaking-event-collaborations"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('Speaking Detail: Workshop Calendly')}
+                  className="inline-flex items-center gap-2 bg-lab-black text-white px-6 py-3 font-mono text-xs uppercase tracking-widest hover:bg-lab-olive transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-lab-olive"
+                >
+                  Book a 30-min call <ArrowRight size={14} aria-hidden="true" />
+                </a>
+              </div>
+            </LabGrid>
+          </div>
+        </RevealText>
+      </section>
+    </PageShell>
+  );
+};
+
+// --- Speaking detail: AI as a Design Material (online, Dec 16 2026) ---
+
+const ONLINE_TICKETS_URL = 'https://luma.com/b9injdbf';
+
+const ONLINE_TICKET_LINKS: StickyTicketLink[] = [
+  { href: ONLINE_TICKETS_URL, short: 'Dec 16 · Online', long: 'Online · Dec 16', event: 'Speaking Sticky: Online Dec 16 Tickets' },
+];
+
+const ONLINE_WORKSHOP_OUTCOMES = [
+  {
+    title: 'Decide where AI is worth using.',
+    body: 'Identify a difficulty someone faces, compare an AI approach with a simpler alternative, and define what would make the added complexity worthwhile.',
+  },
+  {
+    title: 'Explore possibilities beyond a chatbot.',
+    body: 'Use the Five Core AI Affordances, a new layer of the Atlas taught publicly online for the first time, to consider how AI could help someone notice a change, organize information, make a judgment, create something, or take action. Then choose how that capability should show up in their experience.',
+  },
+  {
+    title: 'Map how the interaction works.',
+    body: 'Distinguish what the person, the model, and the surrounding software each do. Identify what information they need and how someone can spot, correct, or recover from a mistake.',
+  },
+  {
+    title: 'Explain your design decisions.',
+    body: "Give designers, engineers, and stakeholders a shared picture of what you're proposing, why you chose it, and what you'd test before building it.",
+  },
+];
+
+const ONLINE_WORKSHOP_PRICING = [
+  { tier: 'Early bird', sub: 'Available until December 1 and limited to the first 15 people.', amount: '$89' },
+  { tier: 'Standard', sub: 'Available after early bird tickets are gone.', amount: '$120' },
+];
+
+const ONLINE_WORKSHOP_FAQ = [
+  WORKSHOP_FAQ[1],
+  {
+    q: 'What should I bring or prepare?',
+    a: 'No preparation needed. We work live in small groups on a shared board, using the AI Interaction Atlas and a ready-made case. All you need is a computer and Zoom.',
+  },
+  ...WORKSHOP_FAQ.slice(3),
+];
+
+const OnlineHeaderTicketCTA = () => (
+  <div>
+    <a
+      href={ONLINE_TICKETS_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => trackEvent('Speaking Header: Online Dec 16 Tickets')}
+      className="inline-flex items-center justify-center gap-2 bg-lab-black text-white px-6 py-3 font-mono text-xs uppercase tracking-widest hover:bg-lab-olive transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-lab-olive"
+    >
+      Get tickets on Luma <ArrowRight size={12} aria-hidden="true" />
+    </a>
+    <p className="mt-8 font-mono text-xs uppercase tracking-widest text-gray-600">
+      $89 early bird / $120 standard ·{' '}
+      <a
+        href="#sessions-heading"
+        onClick={() => trackEvent('Speaking Header: See Pricing')}
+        className="text-lab-olive underline decoration-lab-olive/40 hover:decoration-lab-olive transition"
+      >
+        See pricing details
+      </a>
+    </p>
+  </div>
+);
+
+const AIAsDesignMaterialOnlinePage = () => {
+  useEffect(() => {
+    document.title = 'AI as a Design Material · Online, Dec 16 · Speaking · quietloudlab';
+  }, []);
+
+  return (
+    <PageShell>
+      <StickyTicketBar links={ONLINE_TICKET_LINKS} />
+      <DetailHero
+        eyebrow="Online Workshop · December 2026"
+        title="AI as a Design Material"
+        lead="A hands-on workshop for designers and product teams who want to build AI that works for real people and real businesses."
+        meta={[
+          { key: 'Date', value: 'Wed, Dec 16, 2026' },
+          { key: 'Time', value: '10:00 AM – 1:00 PM CST' },
+          { key: 'Duration', value: '3 hours' },
+          { key: 'Format', value: 'Online · Zoom' },
+        ]}
+        cta={<OnlineHeaderTicketCTA />}
+        decoration={
+          <FloatingPhoto
+            src="/images/workshop_photos/workshop1.jpg"
+            alt="Workshop participants gathered around a table during a previous AI as a Design Material session"
+            shape="soft"
+            desktopClass="top-[320px] right-[-160px] w-[440px] aspect-square"
+            hideOnMobile
+          />
+        }
+      />
+
+      <section className="pt-24 md:pt-36 pb-24 md:pb-32 px-6 md:px-12 max-w-screen-xl mx-auto" aria-label="Workshop introduction">
+        <RevealText>
+          <p className="font-serif text-xl md:text-2xl text-lab-black leading-relaxed max-w-2xl">
+            Designed to help you think differently about how we make AI systems work well for actual humans, and build the foundational skills for identifying and communicating why &amp; how we might use AI within a larger solution.
+          </p>
+        </RevealText>
+      </section>
+
+      <section className="relative isolate pb-16 md:pb-24 px-6 md:px-12 max-w-screen-xl mx-auto" aria-labelledby="audience-heading">
+        <DetailSectionHeader id="audience-heading" title="Who this is for" />
+        <LabGrid>
+          <div className="col-span-1 md:col-span-6">
+            <RevealText>
+              <p className="font-serif text-base text-gray-600 leading-relaxed max-w-xl">
+                This workshop was built with designers in mind, and the lessons span across product teams. If you're a product manager trying to figure out what to build, a developer evaluating what's feasible, or a founder wondering where AI fits in your business, you'll leave with clarity you didn't walk in with.
+              </p>
+            </RevealText>
+            <RevealText delay={0.1}>
+              <div className="mt-20 md:mt-24 max-w-[420px]">
+                <ImagePlaceholder
+                  media="/images/workshop_photos/ai_actions.png"
+                  description="Diagram of AI interaction patterns from the AI Interaction Atlas"
+                  shape="soft"
+                />
+              </div>
+            </RevealText>
+          </div>
+          <div className="col-span-1 md:col-span-5 md:col-start-8">
+            <div className="grid grid-cols-1 gap-4">
+              {WORKSHOP_AUDIENCES.map((audience, i) => {
+                const Icon = audience.icon;
+                return (
+                  <RevealText key={audience.title} delay={i * 0.06}>
+                    <div className="bg-lab-concrete rounded-2xl p-6 h-full">
+                      <Icon size={20} className="text-lab-olive mb-4" aria-hidden="true" strokeWidth={1.5} />
+                      <h3 className="font-sans text-lg font-medium text-lab-black mb-2 leading-snug">{audience.title}</h3>
+                      <p className="font-serif text-sm text-gray-600 leading-relaxed">{audience.description}</p>
+                      {audience.note ? <p className="mt-3 pt-3 border-t border-lab-black/10 font-mono text-xs uppercase tracking-widest text-gray-600 italic">{audience.note}</p> : null}
+                    </div>
+                  </RevealText>
+                );
+              })}
+            </div>
+          </div>
+        </LabGrid>
+      </section>
+
+      <section className="relative isolate pt-8 md:pt-12 pb-20 md:pb-32 px-6 md:px-12 max-w-screen-xl mx-auto" aria-labelledby="cover-heading">
+        <DetailSectionHeader id="cover-heading" title="What we cover" />
+
+        <RevealText>
+          <p className="mt-12 md:mt-16 font-serif text-xl md:text-2xl text-lab-black leading-relaxed max-w-3xl">
+            You'll leave with a vocabulary your whole team can share, a mapped human-AI interaction for a realistic case, and a method you can rerun on your own product. We work live in small groups on a shared board, using the AI Interaction Atlas and a ready-made case.
+          </p>
+        </RevealText>
+
+        <LabGrid className="mt-16 md:mt-24 items-start">
+          <div className="col-span-1 md:col-span-6 space-y-6 md:space-y-7">
+            <RevealText>
+              <p className="font-mono text-xs uppercase tracking-widest text-lab-olive mb-2">
+                The premise
+              </p>
+            </RevealText>
+            <RevealText delay={0.06}>
+              <p className="font-serif text-base md:text-lg text-gray-600 leading-relaxed max-w-xl">
+                AI is a powerful technology that seems to be the answer to every problem, but in reality only provides value when designed right. Wanting AI and knowing where it belongs are two very different things.
+              </p>
+            </RevealText>
+            <RevealText delay={0.12}>
+              <p className="font-serif text-base md:text-lg text-gray-600 leading-relaxed max-w-xl">
+                Too often, teams are compelled to implement AI (often by their stakeholders) without ever asking the important questions: does the problem truly call for AI? What's the ROI? Where specifically is AI needed? How might we best take advantage of the capabilities AI can perform? What happens to the people we design AI solutions for?
+              </p>
+            </RevealText>
+          </div>
+          <div className="col-span-1 md:col-span-5 md:col-start-8 mt-10 md:mt-0">
+            <RevealText delay={0.14}>
+              <div className="bg-lab-concrete rounded-2xl p-6 md:p-8">
+                <p className="font-mono text-xs uppercase tracking-widest text-lab-olive mb-6">
+                  In this three-hour workshop you'll learn how to
+                </p>
+                <ul className="space-y-5 md:space-y-6">
+                  {ONLINE_WORKSHOP_OUTCOMES.map((outcome) => (
+                    <li key={outcome.title} className="flex gap-3.5 font-sans text-base text-lab-black leading-relaxed">
+                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-lab-olive shrink-0" aria-hidden="true" />
+                      <span><span className="font-medium">{outcome.title}</span> {outcome.body}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </RevealText>
+          </div>
+        </LabGrid>
+
+        <RevealText delay={0.2}>
+          <figure className="mt-20 md:mt-28 max-w-2xl ml-auto">
+            <blockquote className="font-serif italic text-xl md:text-2xl text-lab-black leading-relaxed">
+              You can design AI systems that genuinely improve people's work and lives, but it requires a new framing that understands the materiality of AI within the contexts we build.
+            </blockquote>
+          </figure>
+        </RevealText>
+
+        <RevealText delay={0.26}>
+          <div className="mt-16 md:mt-20 bg-lab-concrete rounded-xl p-5 md:p-6 flex flex-col md:flex-row gap-3 md:gap-6 items-start md:items-baseline">
+            <p className="font-mono text-xs uppercase tracking-widest text-gray-600 shrink-0">Built on</p>
+            <p className="font-sans text-base text-lab-black leading-relaxed">
+              The workshop runs on the{' '}
+              <a href="https://ai-interaction.com" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('Speaking Detail: Atlas Link')} className="underline decoration-lab-olive/60 hover:decoration-lab-olive transition">
+                AI Interaction Atlas
+              </a>
+              , an open-source framework for mapping AI capabilities across human interactions.
+            </p>
+          </div>
+        </RevealText>
+
+        <FloatingPhoto
+          src="/images/workshop_photos/workshop2.jpeg"
+          alt="A small group working through workshop activities together"
+          shape="pebble"
+          desktopClass="left-[-30px] bottom-[120px] w-[460px] aspect-square"
+        />
+      </section>
+
+      <TrackedSection eventName="Section: Viewed Sessions" className="relative isolate py-16 md:py-24 px-6 md:px-12 max-w-screen-xl mx-auto" aria-labelledby="sessions-heading">
+        <DetailSectionHeader id="sessions-heading" title="Session" />
+        <LabGrid>
+          <div className="col-span-1 md:col-span-6">
+            <div className="border-t border-lab-black/15">
+              <RevealText>
+                <a
+                  id="online"
+                  href={ONLINE_TICKETS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('Speaking Detail: Online Dec 16 Tickets')}
+                  className="group block border-b border-lab-black/15 py-6 md:py-7 scroll-mt-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-lab-olive focus-visible:ring-offset-4"
+                  aria-label="Online session, December 16 — get tickets on Luma"
+                >
+                  <h3 className="font-sans text-2xl md:text-3xl font-medium leading-tight text-lab-black mb-3 group-hover:text-lab-olive transition-colors">
+                    Online
+                  </h3>
+                  <p className="font-mono text-sm text-gray-600 leading-relaxed">Live on Zoom</p>
+                  <div className="flex items-center gap-2 mt-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-lab-olive" aria-hidden="true" />
+                    <p className="font-mono text-sm text-gray-600 leading-relaxed">Wednesday, December 16, 2026 · 10:00 AM – 1:00 PM CST</p>
+                  </div>
+                  <div className="mt-5">
+                    <span className="inline-flex items-center gap-2 bg-lab-black text-white px-6 py-3 font-mono text-xs uppercase tracking-widest group-hover:bg-lab-olive transition-colors">
+                      Get tickets on Luma <ArrowRight size={12} aria-hidden="true" />
+                    </span>
+                  </div>
+                </a>
+              </RevealText>
+            </div>
+          </div>
+          <div className="col-span-1 md:col-span-5 md:col-start-8">
+            <RevealText delay={0.15}>
+              <div className="rounded-xl overflow-hidden border border-lab-black/10">
+                <div className="px-5 py-3 border-b border-lab-black/10">
+                  <p className="font-mono text-xs uppercase tracking-widest text-lab-olive">Ticket pricing</p>
+                </div>
+                {ONLINE_WORKSHOP_PRICING.map((row, i) => (
+                  <div key={row.tier} className={`px-5 py-4 flex justify-between items-center gap-4 bg-lab-white ${i < ONLINE_WORKSHOP_PRICING.length - 1 ? 'border-b border-lab-black/10' : ''}`}>
+                    <div>
+                      <p className="font-sans text-sm text-lab-black">{row.tier}</p>
+                      <p className="mt-0.5 font-mono text-sm text-gray-600 leading-relaxed">{row.sub}</p>
+                    </div>
+                    <p className="font-sans text-lg text-lab-black font-medium shrink-0">{row.amount}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-6 font-serif text-sm text-gray-600 leading-relaxed max-w-sm mx-auto">
+                Teams get more out of it together, and it's cheaper. Write to brandon@quietloudlab.com about group discounts.
+              </p>
+            </RevealText>
+          </div>
+        </LabGrid>
+      </TrackedSection>
+
+      <TrackedSection eventName="Section: Viewed Facilitators" className="relative isolate pt-16 md:pt-24 pb-16 md:pb-24 px-6 md:px-12 max-w-screen-xl mx-auto" aria-labelledby="facilitators-heading">
+        <DetailSectionHeader id="facilitators-heading" title="Facilitator" />
+        <div className="relative grid grid-cols-1 md:grid-cols-2 gap-4 md:pt-24">
+          <RevealText>
+            <div className="relative h-full">
+              <div className="hidden md:block absolute top-0 right-4 -translate-y-1/2 w-[180px] aspect-square z-10 pointer-events-none">
+                <ImagePlaceholder
+                  media="/images/workshop_photos/brandon.jpg"
+                  description="Portrait of Brandon Harwood, founder of quietloudlab"
+                  shape="pebble"
+                />
+              </div>
+              <div className="bg-lab-concrete rounded-2xl p-6 md:p-8 h-full">
+                <div className="block md:hidden mb-6 max-w-[180px]">
+                  <ImagePlaceholder
+                    media="/images/workshop_photos/brandon.jpg"
+                    description="Portrait of Brandon Harwood, founder of quietloudlab"
+                    shape="pebble"
+                  />
+                </div>
+                <h3 className="font-sans text-2xl font-medium text-lab-black">Brandon Harwood</h3>
+                <p className="mt-1 font-mono text-xs uppercase tracking-widest text-lab-olive">Founder, quietloudlab</p>
+                <p className="mt-1 font-mono text-sm text-gray-600">Dallas · Amsterdam (late 2026)</p>
+                <p className="mt-5 font-serif text-base text-gray-600 leading-relaxed">
+                  Brandon Harwood is an independent designer and researcher, founder at quietloudlab, and the creator of the AI Interaction Atlas. He has over a decade of experience at IBM Innovation Studio, designing human-centered AI systems for clients across industry sectors and advising IBM Research on human-AI co-creativity, with research published at CHI 2023 informing his approach to designing AI products that empowers human creativity rather than replace it. Through quietloudlab, he works with startups and innovation teams to design emerging technology experiences grounded in cognitive psychology, practical product strategy, and the everyday human experience.
+                </p>
+                <ul className="mt-6 space-y-2">
+                  {['Decade at IBM Innovation Studio', 'CHI 2023 published research', 'Creator, AI Interaction Atlas', 'Speaker, UXLX 2026'].map((c) => (
+                    <li key={c} className="pl-3 border-l-2 border-lab-olive font-mono text-xs uppercase tracking-widest text-lab-black leading-relaxed">{c}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </RevealText>
+        </div>
+      </TrackedSection>
+
+      <TrackedSection eventName="Section: Viewed FAQ" className="relative isolate py-16 md:py-24 px-6 md:px-12 max-w-screen-xl mx-auto" aria-labelledby="faq-heading">
+        <DetailSectionHeader id="faq-heading" title="FAQ" />
+        <LabGrid>
+          <div className="col-span-1 md:col-span-4">
+            <RevealText>
+              <p className="font-serif text-base text-gray-600 leading-relaxed max-w-sm">
+                A few common questions about the workshop, format, and logistics. If yours isn't here, ask directly.
+              </p>
+            </RevealText>
+          </div>
+          <div className="col-span-1 md:col-span-8">
+            <RevealText delay={0.1}>
+              <WorkshopFAQ items={ONLINE_WORKSHOP_FAQ} />
             </RevealText>
           </div>
         </LabGrid>
@@ -4219,6 +4592,7 @@ const SPEAKING_ROUTES: Record<string, () => React.ReactElement> = {
   '/speaking/designing-with-futures': DesigningWithFuturesPage,
   '/speaking/uxlx-2026': UXLXDetailPage,
   '/speaking/ai-as-design-material': AIAsDesignMaterialPage,
+  '/speaking/ai-as-design-material-online': AIAsDesignMaterialOnlinePage,
   '/speaking/barcelona-2026': BarcelonaOptionPage,
   '/speaking/berlin-2026': BerlinOptionPage,
 };
