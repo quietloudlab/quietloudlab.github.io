@@ -31,3 +31,13 @@
   .index-nav .index-brand svg { width: 120px; }
   .index-shell .index-nav .studio-nav-contact, .index-nav .studio-nav-contact { font-size: 12px !important; min-height: 30px; height: 30px; padding: 0 12px; margin-left: auto; }
 }
+
+/* Offset content by the new nav height (59px desktop / 55px phone incl. border) so
+   no strip shows between the fixed nav and the first section. Speaking pages keep
+   their whitespace, minus the 14px the nav lost. */
+:root { --nav-h: 59px; }
+@media (max-width: 760px) { :root { --nav-h: 55px; } }
+.studio-page, .alt-page { padding-top: var(--nav-h) !important; }
+.speaking-content { padding-top: calc(var(--nav-h) + 82px) !important; }
+@media (max-width: 760px) { .speaking-content { padding-top: calc(var(--nav-h) + 52px) !important; } }
+html { scroll-padding-top: var(--nav-h); }
