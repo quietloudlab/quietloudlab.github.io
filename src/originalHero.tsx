@@ -20,7 +20,6 @@ export function OriginalHero(_props: { navigate: (to: string) => void }) {
   const [mobile, setMobile] = useState(() => window.innerWidth < 768);
   const [trail, setTrail] = useState<TrailItem[]>([]);
   const [videoIndex, setVideoIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const headlineY = useTransform(scrollYProgress, [0, 1], [0, 80]);
 
@@ -49,9 +48,9 @@ export function OriginalHero(_props: { navigate: (to: string) => void }) {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (visible && !paused && !reducedMotion) void video.play().catch(() => {});
+    if (visible && !reducedMotion) void video.play().catch(() => {});
     else video.pause();
-  }, [visible, paused, reducedMotion, mobile, videoIndex]);
+  }, [visible, reducedMotion, mobile, videoIndex]);
 
   const onMove = (event: MouseEvent<HTMLElement>) => {
     if (mobile || reducedMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -83,8 +82,5 @@ export function OriginalHero(_props: { navigate: (to: string) => void }) {
         </h1>
       </motion.div>
     </div>
-    {mobile && !reducedMotion ? <div className="original-hero-bottom" onMouseMove={event => event.stopPropagation()}>
-      <button className="original-hero-motion" onClick={() => setPaused(current => !current)}>{paused ? 'Play motion' : 'Pause motion'}</button>
-    </div> : null}
   </header>;
 }
