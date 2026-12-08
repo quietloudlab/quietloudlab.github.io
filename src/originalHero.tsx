@@ -63,7 +63,7 @@ export function OriginalHero({ navigate }: { navigate: (to: string) => void }) {
     lastPosition.current = { x: event.clientX, y: event.clientY };
     const bounds = event.currentTarget.getBoundingClientRect();
     const id = nextId.current++;
-    const item = { id, x: event.clientX - bounds.left - 108, y: event.clientY - bounds.top - 108, rotation: Math.random() * 10 - 5, file: MEDIA[id % MEDIA.length] };
+    const item = { id, x: event.clientX - bounds.left - 88, y: event.clientY - bounds.top - 88, rotation: Math.random() * 10 - 5, file: MEDIA[id % MEDIA.length] };
     setTrail(current => [...current.slice(-8), item]);
   };
 
