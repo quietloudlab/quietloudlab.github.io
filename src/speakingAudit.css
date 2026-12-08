@@ -2,7 +2,7 @@
 .index-shell .speaking-content .font-mono,
 .index-shell .speaking-content .index-meta,
 .index-shell .speaking-content .speaking-event-meta dt {
-  font-family: 'helvetica-lt-pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   text-transform: none;
   letter-spacing: 0;
 }

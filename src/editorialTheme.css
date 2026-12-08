@@ -7,7 +7,7 @@
   --index-paper: #fff;
   --index-muted: #616161;
   --index-rule: #d6d6d6;
-  --editorial-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --editorial-mono: var(--font-sans);
   --editorial-space: clamp(88px, 10vw, 164px);
 }
 .index-shell, .index-nav { background: var(--index-paper); }

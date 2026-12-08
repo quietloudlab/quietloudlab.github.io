@@ -1,5 +1,5 @@
 /* An isolated editorial direction. These selectors never style the current pages. */
-.alt-page { --alt-muted: #686868; --alt-rule: #d0d0d0; --alt-gutter: clamp(22px, 3.2vw, 64px); color: #161616; background: #fdfdfd; font-family: 'helvetica-lt-pro', 'Helvetica Neue', Helvetica, Arial, sans-serif; padding-top: 72px; }
+.alt-page { --alt-muted: #686868; --alt-rule: #d0d0d0; --alt-gutter: clamp(22px, 3.2vw, 64px); color: #161616; background: #fdfdfd; font-family: var(--font-sans); padding-top: 72px; }
 .alt-page :is(h1,h2,h3,p,figure,ul,dl,dd) { margin: 0; }
 .alt-page :is(h1,h2,h3) { font-weight: 400; }
 .alt-page :is(h1,h2,h3):focus { outline: none; }

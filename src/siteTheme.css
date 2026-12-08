@@ -5,8 +5,8 @@
 .speaking-content h2 { font-size: clamp(28px, 3vw, 36px); font-weight: 400; letter-spacing: -.025em; line-height: 1.15; }
 .speaking-content h3 { font-size: 25px; font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
 .speaking-content p, .speaking-content li { line-height: 1.5; }
-.speaking-content .font-serif { font-family: 'helvetica-lt-pro', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
-.speaking-content blockquote, .speaking-content blockquote .font-serif { font-family: 'Newsreader', Georgia, serif; }
+.speaking-content .font-serif { font-family: var(--font-sans); }
+.speaking-content blockquote, .speaking-content blockquote .font-serif { font-family: var(--font-sans); }
 .speaking-content .text-xs, .speaking-content .font-mono { font-size: 14px; text-transform: none; letter-spacing: 0; }
 .speaking-content .text-sm:not(.font-mono), .speaking-content .font-serif { font-size: 17px; }
 .speaking-content .text-lg, .speaking-content .text-xl, .speaking-content .text-2xl { line-height: 1.4; }
@@ -106,7 +106,7 @@
 .index-form button[type="submit"] { border: 1px solid var(--index-accent); background: var(--index-accent); font-size: 16px; text-transform: none; letter-spacing: 0; border-radius: 0; padding: 12px; }
 .index-form button[type="submit"]:hover { background: var(--index-ink); }
 .index-form [role="alert"], .index-newsletter [role="alert"] { font-size: 14px; line-height: 1.4; }
-.index-shell .work-story-text { font-family: 'helvetica-lt-pro', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 21px; line-height: 1.5; }
+.index-shell .work-story-text { font-family: var(--font-sans); font-size: 21px; line-height: 1.5; }
 .index-shell .work-story-tabs button { font-size: 18px; min-height: 48px; }
 .index-shell .work-story-panel { padding: 28px 0; }
 .index-shell .work-story-panel aside { border-color: var(--index-rule); }

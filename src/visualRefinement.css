@@ -471,7 +471,7 @@
 
 /* Shared button typography matches the newsletter pill. */
 .index-shell :is(button, .index-button, .work-button, .studio-action, .studio-nav-contact, .original-hero-cta) {
-  font-family: 'helvetica-lt-pro', 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 16px !important;
   font-weight: 400 !important;
   line-height: 1.4 !important;
@@ -677,7 +677,7 @@ a.speaking-past-row:hover h3 { text-decoration: underline; text-underline-offset
 
 .index-shell .case-project-details .work-case-meta dt,
 .index-shell .case-project-details .case-deliverables h2 {
-  font-family: 'helvetica-lt-pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px; font-weight: 400; line-height: 1.4;
   text-transform: none; letter-spacing: 0; color: var(--index-muted);
 }

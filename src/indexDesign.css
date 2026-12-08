@@ -1,6 +1,6 @@
 /* An open, photographic index. The quietloudlab wordmark and type with neutral accents. */
 :root { --index-ink: #171717; --index-muted: #636363; --index-rule: #a5a5a5; --index-accent: #333333; }
-.index-shell { font-family: 'helvetica-lt-pro', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--index-ink); }
+.index-shell { font-family: var(--font-sans); color: var(--index-ink); }
 .index-shell button, .index-shell a, .index-shell summary { -webkit-tap-highlight-color: transparent; }
 .index-shell button, .index-shell summary { cursor: pointer; }
 .index-home, .index-nav-inner, .index-footer, .index-shell .work-page { width: calc(100% - 80px); max-width: 1120px; margin: 0 auto; }
@@ -79,7 +79,7 @@
 .index-atlas-drawing > div span { border: 1px dashed #666666; padding: 5px 12px; font-size: 14px; }
 .index-practice { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; padding-top: 30px; border-top: 1px solid var(--index-ink); }
 .index-practice h2 { font-size: clamp(30px, 3.1vw, 43px); line-height: 1.15; font-weight: 400; letter-spacing: -.035em; margin: 22px 0; }
-.index-practice h2 em { font-family: 'Newsreader', Georgia, serif; font-weight: 400; }
+.index-practice h2 em { font-family: var(--font-sans); font-weight: 400; }
 .index-practice > div > p:not(.index-meta) { font-size: 18px; line-height: 1.5; max-width: 40ch; margin-bottom: 25px; }
 .index-research > p { padding-bottom: 22px; }
 .index-research details { border-top: 1px solid var(--index-rule); }
@@ -89,7 +89,7 @@
 .index-research summary:hover { color: var(--index-accent); }
 .index-research summary span { font-size: 24px; }
 .index-research details[open] summary span { transform: rotate(45deg); }
-.index-research details > p { font-family: 'Newsreader', Georgia, serif; font-size: 22px; padding: 0 30px 25px 0; line-height: 1.4; }
+.index-research details > p { font-family: var(--font-sans); font-size: 22px; padding: 0 30px 25px 0; line-height: 1.4; }
 .index-contact { border: 1px solid var(--index-ink); padding: 35px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 70px; }
 .index-contact h2 { font-size: 32px; font-weight: 400; letter-spacing: -.03em; line-height: 1.15; margin-bottom: 17px; }
 .index-contact p { font-size: 17px; line-height: 1.4; }
@@ -112,7 +112,7 @@
 .index-shell .work-eyebrow { text-transform: none; letter-spacing: 0; color: var(--index-muted); }
 .index-shell .work-heading { padding: 140px 0 40px; }
 .index-shell .work-heading h1 { font-size: clamp(48px, 6vw, 76px); font-weight: 400; letter-spacing: -.045em; margin-top: 16px; }
-.index-shell .work-heading-bottom > p { font: 20px/1.4 'helvetica-lt-pro', Helvetica, Arial, sans-serif; }
+.index-shell .work-heading-bottom > p { font: 20px/1.4 var(--font-sans); }
 .index-browser-controls { display: flex; justify-content: space-between; gap: 20px; align-items: center; border-top: 1px solid var(--index-ink); border-bottom: 1px solid var(--index-ink); }
 .index-shell .work-filters { gap: 18px; border: 0; padding: 8px 0; }
 .index-shell .work-filters button { font-size: 16px; padding: 9px 0; min-height: 40px; color: var(--index-muted); border: 0; border-bottom: 1px solid transparent; }
@@ -149,12 +149,12 @@
 .index-shell .work-list .pathology-dot { display: none; }
 .index-shell .work-inquiry { background: transparent; border: 1px solid var(--index-ink); padding: 32px; }
 .index-shell .work-inquiry h2 { font-size: 32px; letter-spacing: -.025em; }
-.index-shell .work-inquiry p:not(.work-eyebrow) { font: 18px/1.4 'helvetica-lt-pro', Helvetica, Arial, sans-serif; }
+.index-shell .work-inquiry p:not(.work-eyebrow) { font: 18px/1.4 var(--font-sans); }
 .index-shell .work-button { background: var(--index-accent); font-size: 16px; }
 .index-shell .work-button:hover { background: var(--index-ink); }
 .index-shell .work-case-heading { padding-top: 125px; }
 .index-shell .work-case-heading h1 { font-size: clamp(40px, 5.4vw, 68px); max-width: 22ch; letter-spacing: -.04em; }
-.index-shell .work-page .work-case-summary { font: 22px/1.4 'helvetica-lt-pro', Helvetica, Arial, sans-serif; }
+.index-shell .work-page .work-case-summary { font: 22px/1.4 var(--font-sans); }
 .index-shell .work-story-tabs button > span { display: none; }
 .index-shell .work-case-figure .work-visual { aspect-ratio: 16/9; }
 

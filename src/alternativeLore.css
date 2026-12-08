@@ -14,7 +14,7 @@
 .alt-lore .alt-lore-details { position: sticky; top: 100px; max-height: calc(100dvh - 124px); overflow-y: auto; scrollbar-width: thin; }
 .alt-lore .alt-lore-details dl { margin: 0; }
 .alt-lore .alt-lore-details dl > div { margin-bottom: 32px; }
-.alt-lore .alt-lore-details dt, .alt-lore .alt-lore-details h2 { margin: 0 0 10px; font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.4; letter-spacing: 0; color: #aaa; text-transform: none; }
+.alt-lore .alt-lore-details dt, .alt-lore .alt-lore-details h2 { margin: 0 0 10px; font-family: var(--font-sans); font-size: 14px; font-weight: 400; line-height: 1.4; letter-spacing: 0; color: #aaa; text-transform: none; }
 .alt-lore .alt-lore-details dd { margin: 0; font-size: 16px; line-height: 1.5; max-width: 28ch; }
 .alt-lore .alt-lore-details section { border-top: 1px solid #424242; margin-top: 38px; padding-top: 28px; }
 .alt-lore .alt-lore-details ul { padding: 0; margin: 0; list-style: none; }

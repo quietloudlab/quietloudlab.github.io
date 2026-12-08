@@ -4,13 +4,13 @@
 .work-page button, .work-page a { -webkit-tap-highlight-color: transparent; }
 .work-page button { cursor: pointer; }
 .work-page a { color: inherit; }
-.work-page em { font-family: 'Newsreader', Georgia, serif; font-weight: 400; }
+.work-page em { font-family: var(--font-sans); font-weight: 400; }
 .work-page .work-eyebrow { font-size: 14px; letter-spacing: .13em; text-transform: uppercase; color: var(--work-accent); }
 .work-heading { padding: 128px 0 38px; }
 .work-heading h1 { margin-top: 25px; font-size: clamp(60px, 8.8vw, 126px); letter-spacing: -.065em; line-height: .98; font-weight: 400; }
 .work-heading h1 em { letter-spacing: -.055em; }
 .work-heading-bottom { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: 32px; }
-.work-heading-bottom > p { font: 23px/1.35 'Newsreader', Georgia, serif; }
+.work-heading-bottom > p { font: 23px/1.35 var(--font-sans); }
 .work-small-note { font-size: 14px; color: #666; }
 .work-filters { display: flex; gap: 8px; flex-wrap: wrap; padding: 20px 0; border-top: 1px solid var(--work-rule); border-bottom: 1px solid var(--work-rule); }
 .work-filters button { background: transparent; border: 1px solid transparent; border-radius: 0; padding: 11px 17px; min-height: 44px; font-size: 15px; transition: background .15s; }
@@ -32,7 +32,7 @@
 .work-page .work-meta { font-size: 14px; color: #666; line-height: 1.4; }
 .work-page .work-project-name { color: var(--work-accent); font-size: 15px; margin-top: 13px; }
 .work-card h3 { font-size: clamp(25px, 2.5vw, 37px); font-weight: 400; line-height: 1.12; letter-spacing: -.035em; margin-top: 8px; }
-.work-page .work-card-summary { font: 20px/1.4 'Newsreader', Georgia, serif; color: #505050; margin-top: 12px; max-width: 43ch; }
+.work-page .work-card-summary { font: 20px/1.4 var(--font-sans); color: #505050; margin-top: 12px; max-width: 43ch; }
 .work-card-action { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--work-rule); padding: 22px 0 12px; font-size: 14px; }
 .work-card-action > span { font-size: 24px; line-height: 1; transition: transform .2s; }
 .work-card-link:hover .work-card-action { color: var(--work-accent); }
@@ -69,7 +69,7 @@
 .pathology-dot { font-size: 12px; color: var(--work-accent); margin-bottom: 14px; }
 .work-history { border-top: 1px solid var(--work-rule); margin-top: 96px; padding-top: 40px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 10%; }
 .work-history h2 { font-size: clamp(30px, 3.6vw, 49px); line-height: 1.04; letter-spacing: -.04em; font-weight: 400; margin: 22px 0; }
-.work-history > div > p:not(.work-eyebrow) { font: 20px/1.35 'Newsreader', Georgia, serif; color: #555; max-width: 30ch; margin-bottom: 24px; }
+.work-history > div > p:not(.work-eyebrow) { font: 20px/1.35 var(--font-sans); color: #555; max-width: 30ch; margin-bottom: 24px; }
 .work-history-row { text-decoration: none; display: flex; align-items: start; justify-content: space-between; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--work-rule); }
 .work-history-row:first-child { border-top: 1px solid var(--work-rule); }
 .work-history-row strong { display: block; font-size: 21px; font-weight: 400; letter-spacing: -.02em; }
@@ -80,13 +80,13 @@
 .work-text-link:hover { color: var(--work-accent); }
 .work-inquiry { display: flex; justify-content: space-between; align-items: center; gap: 36px; background: #ededed; padding: 48px; margin: 80px 0; }
 .work-inquiry h2 { font-size: clamp(30px, 3.5vw, 45px); line-height: 1.1; font-weight: 400; letter-spacing: -.04em; margin: 16px 0; max-width: 22ch; }
-.work-inquiry p:not(.work-eyebrow) { font: 21px/1.3 'Newsreader', Georgia, serif; color: #4d4d4d; }
+.work-inquiry p:not(.work-eyebrow) { font: 21px/1.3 var(--font-sans); color: #4d4d4d; }
 .work-button { background: #050505; color: #fff; border: 0; padding: 17px 25px; white-space: nowrap; font-size: 15px; min-height: 48px; }
 .work-button:hover { background: var(--work-accent); }
 .work-case-heading { padding: 112px 0 34px; }
 .work-case-heading > .work-eyebrow { margin-top: 42px; }
 .work-case-heading h1 { font-size: clamp(44px, 6.5vw, 89px); line-height: 1.03; letter-spacing: -.055em; font-weight: 400; margin: 20px 0; max-width: 16ch; }
-.work-page .work-case-summary { font: 25px/1.35 'Newsreader', Georgia, serif; max-width: 46ch; color: #555; }
+.work-page .work-case-summary { font: 25px/1.35 var(--font-sans); max-width: 46ch; color: #555; }
 .work-page .work-case-meta { display: grid; grid-template-columns: 1fr 1.3fr .7fr; gap: 32px; border-top: 1px solid var(--work-rule); padding-top: 24px; margin-top: 36px; }
 .work-case-meta dt { font-size: 14px; color: var(--work-accent); margin-bottom: 8px; }
 .work-case-meta dd { margin: 0; font-size: 16px; line-height: 1.4; max-width: 35ch; }
@@ -110,7 +110,7 @@
 .work-story-tabs button:hover { background: #3333330a; }
 .work-story-panel { display: grid; grid-template-columns: 1.7fr 1fr; gap: 12%; padding: 40px 12px; min-height: 300px; }
 .work-story-panel[hidden] { display: none; }
-.work-page .work-story-text { font: 27px/1.4 'Newsreader', Georgia, serif; margin: 18px 0 24px; }
+.work-page .work-story-text { font: 27px/1.4 var(--font-sans); margin: 18px 0 24px; }
 .work-story-panel aside { border-left: 1px solid var(--work-rule); padding-left: 30px; }
 .work-story-panel aside h2 { font-size: 14px; color: var(--work-accent); margin-bottom: 20px; font-weight: 400; }
 .work-story-panel aside p, .work-story-panel li { font-size: 17px; line-height: 1.5; }
@@ -118,7 +118,7 @@
 .work-story-panel li { border-bottom: 1px solid var(--work-rule); padding: 12px 0; }
 .work-story-panel li:first-child { padding-top: 0; }
 .work-page .work-quote { border-top: 1px solid var(--work-rule); padding: 36px 0; }
-.work-quote > p { font: italic clamp(32px, 4vw, 56px)/1.15 'Newsreader', Georgia, serif; letter-spacing: -.03em; max-width: 24ch; }
+.work-quote > p { font: italic clamp(32px, 4vw, 56px)/1.15 var(--font-sans); letter-spacing: -.03em; max-width: 24ch; }
 .work-quote footer { margin-top: 20px; font-size: 14px; color: #666; }
 .work-quote a { text-underline-offset: 4px; }
 .work-source-links { display: flex; flex-wrap: wrap; gap: 20px 32px; border-top: 1px solid var(--work-rule); padding-top: 24px; align-items: baseline; }

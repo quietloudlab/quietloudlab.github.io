@@ -67,7 +67,7 @@
 .studio-question-controls { display: flex; flex-wrap: wrap; gap: 12px 30px; }
 .studio-question-controls button { font-size: 15px; padding: 5px 0; background: none; border-bottom: 1px solid transparent; color: var(--index-muted); min-height: 40px; }
 .studio-question-controls button[aria-pressed=true] { color: var(--index-ink); border-bottom-color: var(--index-ink); }
-.studio-page .studio-question { font: 400 clamp(32px, 4.1vw, 60px)/1.12 'Newsreader', Georgia, serif; letter-spacing: -.025em; max-width: 940px; margin: 60px auto 12px; text-align: center; min-height: 2.4em; text-wrap: balance; }
+.studio-page .studio-question { font: 400 clamp(32px, 4.1vw, 60px)/1.12 var(--font-sans); letter-spacing: -.025em; max-width: 940px; margin: 60px auto 12px; text-align: center; min-height: 2.4em; text-wrap: balance; }
 .studio-question-field { display: block; width: 100%; height: clamp(100px, 13vw, 190px); margin: 30px 0; }
 .studio-question-field line { stroke: #8e8e8e; stroke-width: .6; }
 .studio-question-field circle { fill: #282828; }
