@@ -1,6 +1,5 @@
 import { Fragment, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { WorkLink } from './work';
 import './originalHero.css';
 
 // Restored from the live quietloudlab homepage, with the current positioning.
@@ -10,7 +9,7 @@ const VIDEOS = MEDIA.filter(file => file.endsWith('.webm'));
 const mediaPath = (file: string) => `/images/trail/${file}`;
 type TrailItem = { id: number; x: number; y: number; rotation: number; file: string };
 
-export function OriginalHero({ navigate }: { navigate: (to: string) => void }) {
+export function OriginalHero(_props: { navigate: (to: string) => void }) {
   const ref = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const lastPosition = useRef<{ x: number; y: number } | null>(null);
@@ -84,9 +83,8 @@ export function OriginalHero({ navigate }: { navigate: (to: string) => void }) {
         </h1>
       </motion.div>
     </div>
-    <div className="original-hero-bottom" onMouseMove={event => event.stopPropagation()}>
-      <WorkLink href="/contact" navigate={navigate} className="original-hero-cta">Start a conversation</WorkLink>
-      {mobile && !reducedMotion ? <button className="original-hero-motion" onClick={() => setPaused(current => !current)}>{paused ? 'Play motion' : 'Pause motion'}</button> : null}
-    </div>
+    {mobile && !reducedMotion ? <div className="original-hero-bottom" onMouseMove={event => event.stopPropagation()}>
+      <button className="original-hero-motion" onClick={() => setPaused(current => !current)}>{paused ? 'Play motion' : 'Pause motion'}</button>
+    </div> : null}
   </header>;
 }

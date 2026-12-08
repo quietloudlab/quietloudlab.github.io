@@ -21,3 +21,11 @@
   .studio-home .original-hero h1.hero-stroke-title { font-size: clamp(20px, 5.4vw, 26px); }
   .hero-stroke { left: -1.4em; width: calc(100% + 60vw); }
 }
+
+/* "Start a conversation" moved from the hero into the intro, beside "Explore our work" (Dec 8). */
+.studio-home .studio-home-intro .studio-links a.studio-intro-cta {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 12px 20px; margin-inline: 0;
+  border: 1px solid #050505; border-radius: 999px; background: #fff; color: #050505;
+  font-size: 15px; text-decoration: none;
+}
+.studio-home .studio-home-intro .studio-links a.studio-intro-cta:hover { background: #050505; color: #fff; }

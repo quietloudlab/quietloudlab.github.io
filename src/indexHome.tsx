@@ -10,7 +10,7 @@ export function IndexHome({ navigate, contact }: { navigate: (to: string) => voi
     <OriginalHero navigate={navigate} />
     <div className="studio-home-content">
     <section className="studio-home-intro" aria-label="About the studio">
-      <p>quietloudlab is an applied R&amp;D studio.<br /><br />We work independently and alongside existing teams to invent new products, tools and experiences that shape how we think, create and make sense of the world.</p><div className="studio-links"><WorkLink href="/work" navigate={navigate}>Explore our work</WorkLink></div>
+      <p>quietloudlab is an applied R&amp;D studio.<br /><br />We work independently and alongside existing teams to invent new products, tools and experiences that shape how we think, create and make sense of the world.</p><div className="studio-links"><WorkLink href="/work" navigate={navigate}>Explore our work</WorkLink><WorkLink href="/contact" navigate={navigate} className="original-hero-cta studio-intro-cta">Start a conversation</WorkLink></div>
     </section>
 
     {new Date() < new Date('2026-12-16T16:00:00Z') && <aside className="studio-event"><span>Upcoming Event / Dec 16</span><WorkLink href="/speaking/ai-as-design-material-online" navigate={navigate}>AI as a Design Material</WorkLink><WorkLink href="/speaking/ai-as-design-material-online" navigate={navigate}>View workshop & tickets</WorkLink></aside>}
