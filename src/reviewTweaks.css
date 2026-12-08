@@ -2,7 +2,7 @@
 
 /* Work filters + layout switch: small pills, both 30px tall overall so they line up.
    !important beats the site-wide 16px button rule in visualRefinement.css. */
-.index-shell .index-browser-controls { align-items: center; }
+
 .index-shell .index-browser-controls .work-filters { gap: 6px; }
 .index-shell .index-browser-controls .work-filters button {
   min-height: 30px; height: 30px; padding: 0 12px; font-size: 13px !important; line-height: 1;
@@ -11,3 +11,8 @@
 .index-shell .index-browser-controls .index-view-switch button {
   min-height: 24px; height: 24px; padding: 0 10px; font-size: 13px !important; line-height: 1;
 }
+/* Keep the switch on the filters' first row at every width (earlier layers dropped it
+   15px lower at <=1000px and onto its own line at <=900px). */
+.index-shell .index-browser-controls { display: flex !important; flex-direction: row !important; justify-content: space-between; align-items: flex-start !important; gap: 12px; }
+.index-shell .index-browser-controls .work-filters { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
+.index-shell .index-browser-controls .index-view-switch { margin: 0 !important; flex: none; align-self: flex-start; }
