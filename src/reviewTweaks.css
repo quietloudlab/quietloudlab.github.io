@@ -1,0 +1,8 @@
+/* Review-session tweaks (Dec 8). Loaded last so they win over earlier theme layers. */
+
+/* Work filters + layout switch: smaller pills. !important beats the site-wide 16px button rule in visualRefinement.css. */
+.index-shell .index-browser-controls .work-filters button,
+.index-shell .index-browser-controls .index-view-switch button {
+  min-height: 34px; padding: 6px 13px; font-size: 14px !important; line-height: 1.3;
+}
+.index-shell .index-browser-controls .work-filters { gap: 6px; }
