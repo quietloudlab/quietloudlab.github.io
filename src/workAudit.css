@@ -1,0 +1,49 @@
+/* Carry the current image and typography treatment through the work archive. */
+.index-shell .work-index .work-card-link:is(:hover, :focus-visible) .work-visual > img {
+  transform: scale(1.025);
+}
+.work-index :is(.postnl-map, .pathology-map) { transition: transform .4s; }
+.work-index .work-card-link:is(:hover, :focus-visible) :is(.postnl-map, .pathology-map) {
+  transform: scale(1.025);
+}
+.index-shell .work-index .work-card .work-visual { border-radius: var(--image-radius); }
+.index-shell .work-index .work-grid:not(.work-list) .work-card .work-visual { border-radius: var(--image-radius); }
+.index-shell .work-related-heading h2 {
+  font-family: inherit;
+  font-size: 23px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+}
+.work-related-heading { gap: 24px; }
+.case-study-layout .case-deliverables ul { padding-left: 0; list-style: none; }
+.case-study-content .case-passage section { gap: clamp(24px, 3vw, 48px); }
+.index-shell .case-study-content .work-source-links { gap: 16px 28px; }
+.index-shell .case-study-content .work-source-links h2 { flex-basis: 100%; font-size: 16px; }
+
+/* Keep project context alongside the story, below the fixed navigation. */
+@media (min-width: 901px) {
+  .case-study-layout .case-project-details {
+    position: sticky;
+    top: 96px;
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+/* Narrow columns need stacked passages before the outer layout collapses. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .case-study-content .case-passage section { grid-template-columns: 1fr; gap: 24px; }
+  .work-page .case-study-content .case-passage h2 { max-width: none; }
+}
+@media (max-width: 600px) {
+  .work-related-heading { flex-wrap: wrap; gap: 12px; }
+  .index-shell .gallery-viewer-toolbar > p { min-width: 0; font-size: 22px; }
+  .gallery-close { flex-shrink: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .index-shell .work-index .work-card .work-visual > img,
+  .work-index :is(.postnl-map, .pathology-map) { transition: none; }
+}

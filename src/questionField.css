@@ -1,0 +1,33 @@
+.studio-question-field {
+  --field-ink: #282828;
+  color: var(--field-ink);
+}
+.studio-band .studio-question-field {
+  --field-ink: #e3e3e3;
+}
+.studio-question-field .question-field-contribution {
+  stroke: var(--field-ink);
+  stroke-width: .7;
+  stroke-dasharray: 2 3;
+}
+.studio-question-field .question-field-connection {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: .65;
+  opacity: .5;
+}
+.studio-question-field .question-field-node {
+  fill: var(--field-ink);
+  stroke: var(--field-ink);
+  stroke-width: .85;
+}
+.studio-question-field .question-field-trace {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: .8;
+  opacity: .6;
+}
+.studio-question-field .question-field-trace-secondary {
+  stroke-dasharray: 3 4;
+  opacity: .85;
+}

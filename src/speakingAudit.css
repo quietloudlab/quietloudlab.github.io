@@ -1,0 +1,69 @@
+/* Workshop details share the current card, label and image treatments. */
+.index-shell .speaking-content .font-mono,
+.index-shell .speaking-content .index-meta,
+.index-shell .speaking-content .speaking-event-meta dt {
+  font-family: 'helvetica-lt-pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Legacy workshop panels had their corners reset to square. */
+.index-shell .speaking-content div.bg-lab-concrete:is(.rounded-2xl, .rounded-xl),
+.index-shell .speaking-content section[aria-labelledby="sessions-heading"] .rounded-xl.border {
+  border-radius: 18px;
+  border-color: #e4e4e4;
+  background: #f7f7f7;
+}
+.index-shell .speaking-content .futures-committee-card {
+  border-radius: var(--image-radius);
+  border-color: #e4e4e4;
+  background: #f7f7f7;
+}
+
+/* An image and its description form a card, rather than a pill-shaped action. */
+.index-shell .speaking-content section[aria-labelledby="futures-evidence-heading"] button:has(img) {
+  border-radius: var(--image-radius) !important;
+  background: transparent;
+  color: var(--index-ink);
+}
+.index-shell .speaking-content section[aria-labelledby="futures-evidence-heading"] button > .bg-lab-concrete {
+  width: 100%;
+  border: 0;
+  border-radius: var(--image-radius);
+}
+.index-shell .speaking-content section[aria-labelledby="futures-evidence-heading"] button > .bg-lab-concrete img {
+  border-radius: inherit;
+}
+.index-shell .speaking-content :is(section[aria-labelledby="futures-evidence-heading"], section[aria-labelledby="futures-work-heading"]) > div > div:first-child {
+  padding-bottom: 0;
+  margin-bottom: 32px;
+}
+
+/* Workshop media viewer matches the larger case-study viewer heading. */
+.index-shell .speaking-image-toolbar > span {
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.index-shell .speaking-content .speaking-ticket-bar {
+  border-radius: 18px;
+  border-color: #d6d6d6;
+  bottom: max(18px, env(safe-area-inset-bottom));
+}
+.index-shell .speaking-content .speaking-detail-body > *,
+.index-shell .speaking-content .speaking-event-meta > div > * { min-width: 0; }
+.index-shell .speaking-content .speaking-event-meta dd { overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .index-shell .speaking-content .speaking-detail-body { grid-template-columns: 1fr; gap: 32px; }
+  .index-shell .speaking-content .speaking-event-meta { margin-top: 0; }
+  .index-shell .speaking-content .speaking-event-meta > div { grid-template-columns: minmax(84px, .8fr) minmax(0, 1.2fr); gap: 16px; }
+  .index-shell .speaking-content .speaking-upcoming-list .speaking-event-card { grid-template-columns: 1fr; gap: 24px; }
+  .index-shell .speaking-content .speaking-event-when { padding-top: 0; }
+  .index-shell .speaking-content .speaking-ticket-bar { bottom: max(12px, env(safe-area-inset-bottom)); }
+  .index-shell .speaking-image-toolbar { gap: 12px; }
+  .index-shell .speaking-image-toolbar > .index-button { flex-shrink: 0; }
+}
+
+/* Media buttons must outrank the shared pill-button treatment. */
+.index-shell .speaking-content button:has(img) { border-radius: var(--image-radius) !important; overflow: hidden; }

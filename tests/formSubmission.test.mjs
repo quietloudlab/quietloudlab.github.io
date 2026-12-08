@@ -9,7 +9,7 @@ const { outputText } = ts.transpileModule(source, { compilerOptions: { module: t
 const { submitForm } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
 
 for (const [form, data] of Object.entries({
-  contact: { name: '李', email: 'person@example.com', message: '123', interests: ['one', 'two', 'three'] },
+  contact: { name: '李', email: 'person@example.com', message: '123', context: 'Test a product idea · Product prototype sprint' },
   newsletter: { email: 'person+dispatch@example.com' },
 })) {
   test(`${form}: legitimate payload preserved, honeypot sent, correct request`, async () => {

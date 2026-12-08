@@ -1,0 +1,80 @@
+/* Small, consistent transitions. Content stays available without motion. */
+:root { --motion-ease: cubic-bezier(.2, .7, .2, 1); }
+html { scrollbar-gutter: stable; }
+
+@keyframes page-arrive { from { opacity: .65; } to { opacity: 1; } }
+#main-content { animation: page-arrive 220ms var(--motion-ease); }
+
+/* A closed menu stays out of keyboard navigation and accessibility via inert. */
+.index-menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transition: opacity 180ms var(--motion-ease), transform 180ms var(--motion-ease), visibility 180ms;
+}
+.index-menu[data-open=true] { opacity: 1; visibility: visible; transform: none; }
+@media (min-width: 761px) { .index-menu { display: none; } }
+
+/* Preserve native details semantics, with a height transition where supported. */
+@supports (interpolate-size: allow-keywords) {
+  .studio-services details::details-content {
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size 280ms var(--motion-ease), opacity 200ms ease, content-visibility 280ms allow-discrete;
+  }
+  .studio-services details[open]::details-content { block-size: auto; opacity: 1; }
+}
+
+/* Each question shares a grid cell: the longest sets the height at every width. */
+.studio-question-stack { display: grid; }
+.studio-question-stack > p { grid-area: 1 / 1; transition: opacity 200ms ease; }
+.studio-question-stack > [aria-hidden=true] { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
+.studio-question-stack > [aria-hidden=false] { opacity: 1; visibility: visible; }
+
+/* Native top-layer transitions preserve Escape, focus restoration and backdrops. */
+:is(.index-dialog, .gallery-dialog, .speaking-image-dialog) {
+  opacity: 0;
+  transform: translateY(8px);
+  overscroll-behavior: contain;
+  transition: opacity 180ms var(--motion-ease), transform 180ms var(--motion-ease), display 180ms allow-discrete, overlay 180ms allow-discrete;
+}
+:is(.index-dialog, .gallery-dialog, .speaking-image-dialog)[open] { opacity: 1; transform: none; }
+:is(.index-dialog, .gallery-dialog, .speaking-image-dialog)::backdrop {
+  opacity: 0;
+  transition: opacity 180ms ease, display 180ms allow-discrete, overlay 180ms allow-discrete;
+}
+:is(.index-dialog, .gallery-dialog, .speaking-image-dialog)[open]::backdrop { opacity: 1; }
+@starting-style {
+  :is(.index-dialog, .gallery-dialog, .speaking-image-dialog)[open] { opacity: 0; transform: translateY(8px); }
+  :is(.index-dialog, .gallery-dialog, .speaking-image-dialog)[open]::backdrop { opacity: 0; }
+}
+.gallery-viewer-stage { position: relative; }
+.gallery-viewer-stage > img { transition: opacity 180ms ease; }
+.gallery-viewer-stage > img[data-ready=false] { opacity: 0; }
+.gallery-viewer-stage > img[data-ready=true] { opacity: 1; }
+.gallery-loading { position: absolute; inset: 0; display: grid; place-items: center; color: #666; font-size: 14px; }
+.gallery-thumbnails button { transition: opacity 160ms ease; }
+.gallery-scroll-controls button, .gallery-viewer-controls button, .gallery-close { transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease; }
+.studio-full-link { display: flex; align-items: center; justify-content: center; }
+
+/* Let the workshop invitation flow directly into the shared dark footer. */
+.speaking-content > .speaking-hire:last-of-type { margin-bottom: 0; }
+.index-shell:has(.speaking-content > .speaking-hire) .index-footer { margin-top: 0; border-top: 1px solid #333; }
+
+@media (prefers-reduced-motion: reduce) {
+  #main-content, .index-menu,
+  .studio-question-stack > p, .studio-full-link > svg,
+  .gallery-viewer-stage > img, .gallery-thumbnails button,
+  .gallery-scroll-controls button, .gallery-viewer-controls button, .gallery-close,
+  .studio-services details::details-content,
+  :is(.index-dialog, .gallery-dialog, .speaking-image-dialog),
+  :is(.index-dialog, .gallery-dialog, .speaking-image-dialog)::backdrop {
+    animation: none;
+    transition: none;
+  }
+}

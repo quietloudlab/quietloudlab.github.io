@@ -71,7 +71,7 @@ const Engagements = ({ onInquire }: { onInquire: (title: string, isCustom?: bool
             >
               <div className="md:col-span-4 flex flex-col">
                 <div>
-                  <span className="font-mono text-sm text-lab-olive mb-3 block">(0{index + 1})</span>
+                  <span className="font-mono text-sm text-lab-accent mb-3 block">(0{index + 1})</span>
                   <h3 className="text-2xl md:text-3xl font-sans tracking-tight mb-3 leading-none text-lab-black">
                     {offer.title}
                   </h3>
@@ -98,7 +98,7 @@ const Engagements = ({ onInquire }: { onInquire: (title: string, isCustom?: bool
                 <div className="flex justify-end">
                   <button
                     onClick={() => onInquire(offer.title, offer.isCustom)}
-                    className="bg-transparent border border-lab-black px-6 py-3 font-mono text-sm uppercase tracking-widest hover:bg-lab-black hover:text-white transition-all focus:outline-none focus:ring-2 focus:ring-lab-olive focus:ring-offset-2 group/btn inline-flex items-center gap-2"
+                    className="bg-transparent border border-lab-black px-6 py-3 font-mono text-sm uppercase tracking-widest hover:bg-lab-black hover:text-white transition-all focus:outline-none focus:ring-2 focus:ring-lab-accent focus:ring-offset-2 group/btn inline-flex items-center gap-2"
                     aria-label={offer.isCustom ? "Let's define the brief" : `Inquire about ${offer.title}`}
                   >
                     <ScrambleText text={offer.isCustom ? "Let's Define the Brief" : "Inquire"} hover={true} />

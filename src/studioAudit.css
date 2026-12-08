@@ -1,0 +1,65 @@
+/* Studio audit: carry the current type and alignment across secondary pages. */
+.index-shell .index-menu { border-radius: 18px; }
+
+.index-shell .studio-page .studio-kicker,
+.index-shell .studio-home .studio-event > span {
+  font-family: inherit;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 15px;
+}
+
+/* Center every part of the starting-point cards, including their actions. */
+.studio-starts .studio-start-grid article {
+  align-items: center;
+}
+.studio-starts .studio-start-grid article > p {
+  flex: 1;
+}
+.studio-starts .studio-start-grid,
+.studio-page .studio-modes {
+  gap: clamp(24px, 4.4vw, 64px);
+}
+.studio-starts .studio-start-grid h3,
+.studio-page .studio-band .studio-modes h3 {
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.15;
+}
+
+/* The privacy page is a reading column, rather than a narrow grid sidebar. */
+.index-shell .studio-page .studio-privacy {
+  max-width: 760px;
+  margin-inline: auto;
+}
+.index-shell .studio-page .studio-privacy h2 {
+  font-size: clamp(25px, 2.5vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  margin: 0 0 22px;
+}
+.index-shell .studio-page .studio-privacy p {
+  max-width: none;
+}
+.studio-privacy a,
+.studio-contact-grid a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
+.studio-contact-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .studio-starts .studio-start-grid,
+  .studio-page .studio-modes {
+    gap: 48px;
+  }
+  .studio-starts .studio-start-grid h3,
+  .studio-page .studio-band .studio-modes h3 {
+    font-size: 36px;
+  }
+}
+
+/* Clip only the full-bleed process drawing at its opening section's edges. */
+.studio-page > .studio-approach {
+  overflow-x: clip;
+}
