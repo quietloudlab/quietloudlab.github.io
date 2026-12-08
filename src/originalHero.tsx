@@ -4,7 +4,7 @@ import { WorkLink } from './work';
 import './originalHero.css';
 
 // Restored from the live quietloudlab homepage, with the current positioning.
-const HEADLINE = 'Exploring what technology could become.';
+const HEADLINE = 'quietloudlab is an applied research and design studio.';
 const MEDIA = ['img0.png', 'img1.png', 'gif1.webm', 'img2.jpg', 'img3.jpg', 'gif2.webm', 'img4.png', 'img8.png', 'gif5.webm', 'img5.jpg', 'gif3.webm', 'img6.png', 'img9.png', 'img7.png', 'gif6.webm'];
 const VIDEOS = MEDIA.filter(file => file.endsWith('.webm'));
 const mediaPath = (file: string) => `/images/trail/${file}`;
@@ -78,7 +78,10 @@ export function OriginalHero({ navigate }: { navigate: (to: string) => void }) {
     </div>
     <div className="original-hero-inner">
       <motion.div className="original-hero-headline" style={{ y: reducedMotion ? 0 : headlineY }}>
-        <h1 tabIndex={-1} aria-label={HEADLINE}>{HEADLINE.split(' ').map((word, index) => <Fragment key={word}><span className="original-hero-word-mask" aria-hidden="true"><motion.span initial={{ y: reducedMotion ? 0 : '14%', opacity: reducedMotion ? 1 : .4 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: reducedMotion ? 0 : .5, ease: [.16, 1, .3, 1], delay: reducedMotion ? 0 : index * .035 }}>{word}</motion.span></span>{' '}</Fragment>)}</h1>
+        <h1 className="hero-stroke-title" tabIndex={-1} aria-label={HEADLINE}>
+          <motion.span className="hero-stroke" aria-hidden="true" initial={{ opacity: reducedMotion ? 1 : 0 }} animate={{ opacity: 1 }} transition={{ duration: reducedMotion ? 0 : .8, ease: [.16, 1, .3, 1] }} />
+          <span className="hero-stroke-text" aria-hidden="true">{HEADLINE.split(' ').map((word, index) => <Fragment key={word}><span className="original-hero-word-mask"><motion.span initial={{ y: reducedMotion ? 0 : '14%', opacity: reducedMotion ? 1 : .4 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: reducedMotion ? 0 : .5, ease: [.16, 1, .3, 1], delay: reducedMotion ? 0 : index * .035 }}>{word}</motion.span></span>{' '}</Fragment>)}</span>
+        </h1>
       </motion.div>
     </div>
     <div className="original-hero-bottom" onMouseMove={event => event.stopPropagation()}>

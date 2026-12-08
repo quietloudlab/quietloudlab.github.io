@@ -1,0 +1,23 @@
+/* Gradients are expanded into explicit stops so CSS matches Figma's unpremultiplied
+   interpolation (CSS would otherwise drop the purple as it fades). */
+/* Homepage hero: Figma "stroke" mockup (Dec 8). Sizes are in em of the title so the
+   stroke keeps the mockup's proportions: 1315x180 pill at a ~30px title, 34.2px blur. */
+.studio-home .original-hero h1.hero-stroke-title {
+  position: relative; display: inline-block; isolation: isolate; max-width: none; margin: 0;
+  font-family: var(--font-sans); font-size: clamp(20px, 1.9vw, 34px); font-weight: 500;
+  line-height: 1.2; letter-spacing: 0; color: #fff; text-align: left; text-wrap: balance;
+}
+.hero-stroke {
+  position: absolute; z-index: -1; pointer-events: none;
+  left: -4.2em; top: -2.4em; bottom: -2.4em; width: max(43.8em, calc(100% + 8.4em));
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(61, 220, 255, 0.000) 19.2%, rgba(93, 197, 227, 0.040) 32.7%, rgba(126, 174, 198, 0.080) 46.2%, rgba(158, 151, 170, 0.120) 59.6%, rgba(190, 128, 142, 0.160) 73.1%, rgba(223, 105, 113, 0.200) 86.5%, rgba(255, 82, 85, 0.240) 100.0%),
+              linear-gradient(270deg, rgba(74, 0, 190, 0.000) 4.8%, rgba(92, 7, 178, 0.100) 14.3%, rgba(110, 14, 167, 0.200) 23.8%, rgba(128, 22, 156, 0.300) 33.4%, rgba(146, 29, 144, 0.400) 42.9%, rgba(164, 36, 132, 0.500) 52.4%, rgba(183, 43, 121, 0.600) 61.9%, rgba(201, 50, 110, 0.700) 71.4%, rgba(219, 58, 98, 0.800) 81.0%, rgba(237, 65, 86, 0.900) 90.5%, rgba(255, 72, 75, 1.000) 100.0%);
+  filter: blur(1.14em);
+}
+.hero-stroke-text { position: relative; }
+.studio-home .original-hero h1.hero-stroke-title .original-hero-word-mask { overflow: visible; }
+@media (max-width: 767px) {
+  .studio-home .original-hero h1.hero-stroke-title { font-size: clamp(20px, 5.4vw, 26px); }
+  .hero-stroke { left: -1.4em; width: calc(100% + 60vw); }
+}

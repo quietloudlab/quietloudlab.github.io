@@ -17,6 +17,7 @@ import './workAudit.css';
 import './speakingAudit.css';
 import './studioAudit.css';
 import './workReferences.css';
+import './heroStroke.css';
 import { AlternativeNavigation, AlternativePractice } from './alternativePages';
 import { AlternativeLore } from './alternativeLore';
 import { pushRoute, routeHref, routeLocation } from './navigation';
