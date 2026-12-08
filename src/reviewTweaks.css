@@ -16,3 +16,18 @@
 .index-shell .index-browser-controls { display: flex !important; flex-direction: row !important; justify-content: space-between; align-items: flex-start !important; gap: 12px; }
 .index-shell .index-browser-controls .work-filters { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
 .index-shell .index-browser-controls .index-view-switch { margin: 0 !important; flex: none; align-self: flex-start; }
+
+/* Top navigation: smaller overall (logo, links, button, bar height). */
+.index-nav .index-nav-inner { height: 58px; gap: 24px; }
+.index-nav .index-brand svg { width: 140px; }
+.index-nav .studio-desktop-nav { gap: 22px; }
+.index-nav .studio-desktop-nav a { font-size: 13px !important; padding-block: 8px; }
+.index-shell .index-nav .studio-nav-contact, .index-nav .studio-nav-contact {
+  font-size: 13px !important; min-height: 34px; height: 34px; padding: 0 16px; margin-left: 12px;
+}
+.index-nav .index-menu-button, .index-nav .index-menu-button * { font-size: 13px !important; }
+@media (max-width: 760px) {
+  .index-nav .index-nav-inner { height: 54px; gap: 12px; }
+  .index-nav .index-brand svg { width: 120px; }
+  .index-shell .index-nav .studio-nav-contact, .index-nav .studio-nav-contact { font-size: 12px !important; min-height: 30px; height: 30px; padding: 0 12px; margin-left: auto; }
+}
