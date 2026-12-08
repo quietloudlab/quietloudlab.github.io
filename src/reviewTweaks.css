@@ -41,3 +41,9 @@
 .speaking-content { padding-top: calc(var(--nav-h) + 82px) !important; }
 @media (max-width: 760px) { .speaking-content { padding-top: calc(var(--nav-h) + 52px) !important; } }
 html { scroll-padding-top: var(--nav-h); }
+
+/* Research-question pills: same small size as the work filters. */
+.studio-question-controls { gap: 6px !important; }
+.index-shell .studio-question-controls button, .studio-question-controls button {
+  min-height: 30px !important; height: 30px; padding: 0 12px !important; font-size: 13px !important; line-height: 1;
+}
