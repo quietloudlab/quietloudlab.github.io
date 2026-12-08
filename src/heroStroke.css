@@ -4,7 +4,7 @@
    stroke keeps the mockup's proportions: 1315x180 pill at a ~30px title, 34.2px blur. */
 .studio-home .original-hero h1.hero-stroke-title {
   position: relative; display: inline-block; isolation: isolate; max-width: none; margin: 0;
-  font-family: var(--font-sans); font-size: clamp(20px, 1.9vw, 34px); font-weight: 500;
+  font-family: var(--font-sans); font-size: clamp(18px, 1.6vw, 29px); font-weight: 500;
   line-height: 1.2; letter-spacing: 0; color: #fff; text-align: left; text-wrap: balance;
 }
 .hero-stroke {
@@ -18,7 +18,7 @@
 .hero-stroke-text { position: relative; }
 .studio-home .original-hero h1.hero-stroke-title .original-hero-word-mask { overflow: visible; }
 @media (max-width: 767px) {
-  .studio-home .original-hero h1.hero-stroke-title { font-size: clamp(20px, 5.4vw, 26px); }
+  .studio-home .original-hero h1.hero-stroke-title { font-size: clamp(18px, 4.8vw, 23px); }
   .hero-stroke { left: -1.4em; width: calc(100% + 60vw); }
 }
 
