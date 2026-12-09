@@ -47,3 +47,33 @@ html { scroll-padding-top: var(--nav-h); }
 .index-shell .studio-question-controls button, .studio-question-controls button {
   min-height: 30px !important; height: 30px; padding: 0 12px !important; font-size: 13px !important; line-height: 1;
 }
+
+/* ---------------------------------------------------------------------------
+   Site-wide UI scale (Dec 9), extending the nav/filter resizing:
+   - Action buttons: 13px text, 34px tall, 0 16px padding (matches "Work with us").
+   - Chips/toggles: 13px text, 30px tall (work filters, research questions) - above.
+   - Labels, kickers, meta, captions: 13px.
+   - Inline text links (Explore our work, Read more...): 14px.
+   Body copy and headings are unchanged. Form inputs stay 16px so iOS doesn't zoom.
+   !important is needed to beat the site-wide 16px button rule in visualRefinement.css.
+--------------------------------------------------------------------------- */
+:root { --ui-text: 13px; --ui-link: 14px; --btn-h: 34px; --chip-h: 30px; }
+
+.index-shell :is(.index-button, .studio-action, .work-button, .alt-pill, .alt-lore-button,
+  .studio-service-pill, .original-hero-cta, .index-footer-bottom button, .studio-links > button,
+  button.studio-text-link),
+.studio-home .studio-home-intro .studio-links a.studio-intro-cta {
+  font-size: var(--ui-text) !important; line-height: 1 !important;
+  min-height: var(--btn-h) !important; height: var(--btn-h); padding: 0 16px !important;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
+}
+/* Newsletter "Subscribe" is joined to a 16px input, so it keeps the input's height. */
+.index-shell form button[type=submit] { font-size: var(--ui-text) !important; }
+
+.index-shell :is(.studio-kicker, .index-meta, .alt-label, .work-eyebrow, .work-reference-kicker,
+  .work-visual-note, .work-meta, figcaption, label:not(:has(input, textarea, select))) {
+  font-size: var(--ui-text) !important;
+}
+.index-shell :is(.studio-text-link, .work-text-link, .studio-links > a:not(.index-button):not(.studio-intro-cta)):not(button) {
+  font-size: var(--ui-link) !important;
+}
