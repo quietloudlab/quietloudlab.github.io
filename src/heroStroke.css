@@ -14,20 +14,21 @@
 /* Each Figma gradient is split in two: a static mask carries its opacity fade, and an
    opaque colour band underneath drifts slowly. At rest (frame 0) it matches the mockup.
    ::before = horizontal #FF484B -> #4A00BE layer, fading out to the right.
-   ::after  = vertical #3DDCFF -> #FF5255 layer, 0% at the top to 24% at the bottom. */
+   ::after  = vertical #3DDCFF -> #FF5255 layer, 2% at the top to 26% at the bottom (Dec 9: +2 points
+   on every opacity stop vs. the mockup). */
 .hero-stroke::before, .hero-stroke::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .hero-stroke::before {
   background: linear-gradient(90deg, #FF484B 0%, #4A00BE 33.333%, #FF484B 66.667%, #4A00BE 100%);
   background-size: 300% 100%; background-position: 0% 50%;
-  -webkit-mask-image: linear-gradient(270deg, transparent 4.81%, #000 100%);
-          mask-image: linear-gradient(270deg, transparent 4.81%, #000 100%);
+  -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, .02) 4.81%, #000 100%);
+          mask-image: linear-gradient(270deg, rgba(0, 0, 0, .02) 4.81%, #000 100%);
   animation: hero-stroke-drift-x 26s ease-in-out infinite alternate;
 }
 .hero-stroke::after {
   background: linear-gradient(180deg, #3DDCFF 0%, #FF5255 33.333%, #3DDCFF 66.667%, #FF5255 100%);
   background-size: 100% 300%; background-position: 50% 0%;
-  -webkit-mask-image: linear-gradient(180deg, transparent 19.23%, rgba(0, 0, 0, .24) 100%);
-          mask-image: linear-gradient(180deg, transparent 19.23%, rgba(0, 0, 0, .24) 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .02) 19.23%, rgba(0, 0, 0, .26) 100%);
+          mask-image: linear-gradient(180deg, rgba(0, 0, 0, .02) 19.23%, rgba(0, 0, 0, .26) 100%);
   animation: hero-stroke-drift-y 34s ease-in-out infinite alternate;
 }
 @keyframes hero-stroke-drift-x { to { background-position: 100% 50%; } }
