@@ -1,5 +1,3 @@
-/* Gradients are expanded into explicit stops so CSS matches Figma's unpremultiplied
-   interpolation (CSS would otherwise drop the purple as it fades). */
 /* Homepage hero: Figma "stroke" mockup (Dec 8). Sizes are in em of the title so the
    stroke keeps the mockup's proportions: 1315x180 pill at a ~30px title, 34.2px blur. */
 .studio-home .original-hero h1.hero-stroke-title {
@@ -11,10 +9,30 @@
   position: absolute; z-index: -1; pointer-events: none;
   left: -4.2em; top: -2.4em; bottom: -2.4em; width: max(43.8em, calc(100% + 8.4em));
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(61, 220, 255, 0.000) 19.2%, rgba(93, 197, 227, 0.040) 32.7%, rgba(126, 174, 198, 0.080) 46.2%, rgba(158, 151, 170, 0.120) 59.6%, rgba(190, 128, 142, 0.160) 73.1%, rgba(223, 105, 113, 0.200) 86.5%, rgba(255, 82, 85, 0.240) 100.0%),
-              linear-gradient(270deg, rgba(74, 0, 190, 0.000) 4.8%, rgba(92, 7, 178, 0.100) 14.3%, rgba(110, 14, 167, 0.200) 23.8%, rgba(128, 22, 156, 0.300) 33.4%, rgba(146, 29, 144, 0.400) 42.9%, rgba(164, 36, 132, 0.500) 52.4%, rgba(183, 43, 121, 0.600) 61.9%, rgba(201, 50, 110, 0.700) 71.4%, rgba(219, 58, 98, 0.800) 81.0%, rgba(237, 65, 86, 0.900) 90.5%, rgba(255, 72, 75, 1.000) 100.0%);
   filter: blur(1.14em);
 }
+/* Each Figma gradient is split in two: a static mask carries its opacity fade, and an
+   opaque colour band underneath drifts slowly. At rest (frame 0) it matches the mockup.
+   ::before = horizontal #FF484B -> #4A00BE layer, fading out to the right.
+   ::after  = vertical #3DDCFF -> #FF5255 layer, 0% at the top to 24% at the bottom. */
+.hero-stroke::before, .hero-stroke::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.hero-stroke::before {
+  background: linear-gradient(90deg, #FF484B 0%, #4A00BE 33.333%, #FF484B 66.667%, #4A00BE 100%);
+  background-size: 300% 100%; background-position: 0% 50%;
+  -webkit-mask-image: linear-gradient(270deg, transparent 4.81%, #000 100%);
+          mask-image: linear-gradient(270deg, transparent 4.81%, #000 100%);
+  animation: hero-stroke-drift-x 26s ease-in-out infinite alternate;
+}
+.hero-stroke::after {
+  background: linear-gradient(180deg, #3DDCFF 0%, #FF5255 33.333%, #3DDCFF 66.667%, #FF5255 100%);
+  background-size: 100% 300%; background-position: 50% 0%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 19.23%, rgba(0, 0, 0, .24) 100%);
+          mask-image: linear-gradient(180deg, transparent 19.23%, rgba(0, 0, 0, .24) 100%);
+  animation: hero-stroke-drift-y 34s ease-in-out infinite alternate;
+}
+@keyframes hero-stroke-drift-x { to { background-position: 100% 50%; } }
+@keyframes hero-stroke-drift-y { to { background-position: 50% 100%; } }
+@media (prefers-reduced-motion: reduce) { .hero-stroke::before, .hero-stroke::after { animation: none; } }
 .hero-stroke-text { position: relative; }
 .studio-home .original-hero h1.hero-stroke-title .original-hero-word-mask { overflow: visible; }
 @media (max-width: 767px) {
