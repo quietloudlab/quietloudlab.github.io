@@ -36,7 +36,7 @@ export function AlternativePractice({ navigate, onEnquire }: Props) {
     <section className="alt-practice-services alt-wrap" aria-labelledby="alt-services-heading">
       <div className="alt-section-heading"><h2 id="alt-services-heading">The work takes different forms.</h2></div>
       {SERVICES.map(service => <article key={service.id} id={service.id} className="alt-service alt-editorial-grid">
-        <div><p className="alt-label">{service.name}</p><WorkReference compact project={WORK_PROJECTS.find(project => project.slug === service.proof)!} navigate={navigate} kicker={service.proofLabel} /></div>
+        <div><p className="alt-label">{service.name}</p><WorkReference compact project={WORK_PROJECTS.find(project => project.slug === service.proofs[0].slug)!} navigate={navigate} kicker={service.proofs[0].label} /></div>
         <div><h3>{service.title}</h3><p className="alt-service-description">{service.description}</p><div className="alt-service-foot"><ul aria-label="What the work can produce">{service.outputs.map(output => <li key={output}>{output}</li>)}</ul><button className="alt-link" onClick={() => onEnquire(service.invitation)}>Discuss this work</button></div></div>
       </article>)}
     </section>
