@@ -1,16 +1,16 @@
 export const DEFAULT_ORIGIN = 'https://quietloudlab-website-review.brandonharwood.chatgpt.site';
-export const HOME_DESCRIPTION = 'We invent, design and develop new products, tools and experiences, independently and alongside existing teams.';
+export const HOME_DESCRIPTION = 'An independent applied research and design studio solving difficult human–AI interaction problems and inventing products that expand human capabilities.';
 
 export const ROUTE_METADATA: Record<string, [string, string]> = {
   '/': ['Exploring what technology could become. · quietloudlab', HOME_DESCRIPTION],
-  '/practice': ['Practice · quietloudlab', 'Prototypes and experiments, product design and development, and team learning. Work with us on a commission, studio collaboration or continuing product partnership.'],
+  '/practice': ['Practice · quietloudlab', 'Experimental product R&D, product design and innovation partnerships for teams working with emerging technologies.'],
   '/explorations/practice': ['Practice · Design exploration · quietloudlab', 'An alternative editorial direction for the quietloudlab practice.'],
   '/explorations/lore': ['Lore · Design exploration · quietloudlab', 'An alternative editorial direction for the Lore case study.'],
-  '/research': ['Research · quietloudlab', 'Investigating how technology shapes human understanding, creativity and everyday life through experiments, tools and shared inquiry.'],
+  '/research': ['Research · quietloudlab', 'Independent research into human capabilities, creative agency and emerging human–AI interaction paradigms.'],
   '/tools': ['Open work · quietloudlab', 'AI Interaction Atlas and Studio: an open framework and working software for mapping how people and AI work together.'],
-  '/about': ['About · quietloudlab', 'A founder-led research, design and technology studio established by Brandon Harwood. Built around collaboration.'],
+  '/about': ['About · quietloudlab', 'A research-led design and innovation practice founded by Brandon Harwood, investigating how technology can expand human capabilities.'],
   '/privacy': ['Privacy · quietloudlab', 'How quietloudlab handles enquiries, newsletter signups, visit details, analytics and bookings.'],
-  '/contact': ['What are you exploring? · quietloudlab', 'Have an idea to explore, something to build, or a project that needs an ongoing partner? Start a conversation with Brandon Harwood.'],
+  '/contact': ['What are you exploring? · quietloudlab', 'Discuss an unresolved interaction problem, emerging technology or product opportunity with quietloudlab.'],
   '/work': ['Work · quietloudlab', 'Commissioned prototypes and workshops, independent tools, and selected prior work by Brandon Harwood at IBM.'],
   '/work/lore': ['Lore · quietloudlab', 'A commissioned product model, participation flows and an interactive prototype for a product built around shared memories.'],
   '/work/postnl': ['PostNL · quietloudlab', 'A masterclass and applied workshop with Matthijs Zwinderman, mapping AI opportunities in the service-design team’s everyday work.'],
