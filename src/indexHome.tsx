@@ -10,7 +10,7 @@ export function IndexHome({ navigate, contact }: { navigate: (to: string) => voi
     <OriginalHero navigate={navigate} />
     <div className="studio-home-content">
     <section className="studio-home-intro" aria-label="About the studio">
-      <p>We work independently and alongside existing teams to invent new products, tools and experiences that shape how we think, create and make sense of the world.</p><div className="studio-links"><WorkLink href="/work" navigate={navigate}>Explore our work</WorkLink><WorkLink href="/contact" navigate={navigate} className="original-hero-cta studio-intro-cta">Start a conversation</WorkLink></div>
+      <p>We solve difficult human–AI interaction problems, working independently and alongside existing teams to invent products, tools and experiences that expand what people can do.</p><div className="studio-links"><WorkLink href="/work" navigate={navigate}>Explore our work</WorkLink><WorkLink href="/contact" navigate={navigate} className="original-hero-cta studio-intro-cta">Start a conversation</WorkLink></div>
     </section>
 
     {new Date() < new Date('2026-12-16T16:00:00Z') && <aside className="studio-event"><span>Upcoming Event / Dec 16</span><WorkLink href="/speaking/ai-as-design-material-online" navigate={navigate}>AI as a Design Material</WorkLink><WorkLink href="/speaking/ai-as-design-material-online" navigate={navigate}>View workshop & tickets</WorkLink></aside>}
@@ -19,14 +19,14 @@ export function IndexHome({ navigate, contact }: { navigate: (to: string) => voi
       <div className="studio-projects">{selected.map(project => <ProjectCard key={project.slug} project={project} navigate={navigate} />)}</div>
     </section>
     <section id="working-together" className="studio-section studio-home-practice" aria-labelledby="together-heading">
-      <div><h2 id="together-heading">We take on commissioned projects, collaborate with studios and stay involved as products evolve.</h2><WorkLink href="/practice" navigate={navigate} className="studio-text-link">How we work together</WorkLink></div>
+      <div><h2 id="together-heading">We help teams discover what their technology could enable people to do that isn’t possible today.</h2><WorkLink href="/practice" navigate={navigate} className="studio-text-link">How we work together</WorkLink></div>
       <div className="studio-practice-paths">{SERVICES.map(service => <WorkLink key={service.id} href={`/practice#${service.id}`} navigate={navigate}><h3>{service.name}</h3><p>{service.title}</p></WorkLink>)}</div>
     </section>
     <section id="practice" className="studio-section studio-band" aria-labelledby="questions-heading">
       <ResearchExplorer navigate={navigate} compact heading={<h2 id="questions-heading">Research tracks</h2>} introduction={
         <div className="studio-research-footer">
           <WorkLink href="/research" navigate={navigate} className="studio-text-link">Explore our research</WorkLink>
-          <div className="studio-research-intro"><p>Our research asks what technology could become. We explore these questions through experiments, commissioned work and tools others can use.</p></div>
+          <div className="studio-research-intro"><p>Our independent research investigates how technology can expand human capabilities. What we discover informs our commissioned work, experiments and the tools we share.</p></div>
         </div>
       } />
     </section>

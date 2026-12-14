@@ -99,14 +99,14 @@ function WorkIndex({ onNavigate, onEnquire }: Omit<WorkProps, 'path'>) {
     <header className="work-heading"><h1 tabIndex={-1}>Work</h1></header>
     <WorkBrowser onNavigate={onNavigate} onFilterChange={setFilter} />
     <section className="work-history" aria-labelledby="work-history-heading"><div><h2 id="work-history-heading">Sharing what we learn<br />through the work.</h2><WorkLink navigate={onNavigate} href="/speaking" className="work-text-link">Explore talks & workshops</WorkLink></div><div className="work-history-list">{WORK_ARCHIVE.map(item => <WorkLink key={item.name} href={item.href} navigate={onNavigate} className="work-history-row"><span><strong>{item.name}</strong><span>{item.detail}</span></span><span>{item.year}</span></WorkLink>)}</div></section>
-    <Inquiry title="What are you exploring?" text="Have an idea to explore, something to build, or a project that needs an ongoing partner?" label="Start a conversation" onClick={() => onEnquire(filter === 'all' ? 'I’d like to discuss a project.' : `I’d like help to ${current.label.toLowerCase()}.`)} />
+    <Inquiry title="What are you exploring?" text="Have a difficult interaction problem, an emerging technological capability or a product opportunity you’d like to explore?" label="Start a conversation" onClick={() => onEnquire(filter === 'all' ? 'I’d like to discuss a project.' : `I’d like help to ${current.label.toLowerCase()}.`)} />
   </div>;
 }
 
 
 const CASE_ENGAGEMENTS: Record<string, { href: string; label: string }> = {
-  lore: { href: '/practice#prototypes', label: 'Prototypes & experiments' },
-  'collaboration-canvas': { href: '/practice#prototypes', label: 'Prototypes & experiments' },
+  lore: { href: '/practice#prototypes', label: 'Experimental product R&D' },
+  'collaboration-canvas': { href: '/practice#prototypes', label: 'Experimental product R&D' },
   'ai-interaction-atlas': { href: '/practice#product-interaction', label: 'Product design & development' },
   postnl: { href: '/practice#workshops', label: 'Workshops & team learning' },
   'sugar-creek': { href: '/practice#starting-points', label: 'Workflow discovery' },

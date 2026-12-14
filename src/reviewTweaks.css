@@ -77,3 +77,6 @@ html { scroll-padding-top: var(--nav-h); }
 .index-shell :is(.studio-text-link, .work-text-link, .studio-links > a:not(.index-button):not(.studio-intro-cta)):not(button) {
   font-size: var(--ui-link) !important;
 }
+
+/* Two-paragraph starting-point card (experimental R&D sprint): space the paragraphs, keep buttons aligned. */
+.studio-starts .studio-start-grid article > p:has(+ p) { flex: 0 0 auto; margin-bottom: .75em; }
