@@ -2,129 +2,234 @@ import type { ReactNode } from 'react';
 import type { WorkFigure, WorkGalleryGroup, WorkProject } from './workData';
 import { WorkGallery } from './workGallery';
 
-const REFLECTIONS: Record<string, { learned: string; next: string }> = {
-  'ai-interaction-atlas': {
-    learned: 'The design centers on relationships between human actions, AI capabilities, data and constraints. Making those relationships visible gives people specific decisions to examine, rather than starting with the choice of a model or tool.',
-    next: 'The framework and working canvas are published for people to use in their own projects. Both continue the same investigation: how to make AI interactions visible enough to understand and design.'
-  },
-  'sugar-creek': {
-    learned: 'Production data became useful when it connected to the questions and decisions of the brewing team. Understanding the bottling process on site informed what the dashboard needed to show.',
-    next: 'After the project, the brewery reported saving more than $10,000 a month. My research and dashboard design were part of the IBM and Bosch work that found the losses.'
-  },
-  'lore': {
-    learned: 'In a formative walkthrough, one participant read adding someone as tagging them, rather than inviting them into a shared space. The participation model needed to be clear in the interaction itself.',
-    next: 'The design handoff gave the founder and team an interactive experience, a product structure and specific questions to carry into further development.'
-  },
-  'collaboration-canvas': {
-    learned: 'Workshop research pointed toward free-form input, building on existing artifacts and identifying AI-generated contributions. People needed room to explore, with enough guidance to understand the available actions.',
-    next: 'IBM teams used the collaborative whiteboard in co-creation workshops.'
-  },
-  'postnl': {
-    learned: 'The useful opportunities sat within the team’s workflow: fragmented knowledge, analysis bottlenecks, difficulty demonstrating value and slow learning loops. Mapping the work gave the team a way to discuss where a specific AI capability might help.',
-    next: 'The team selected AI opportunities and agreed next steps for further experiments.'
-  },
-  'pathology': {
-    learned: 'Billing problems could originate earlier in the workflow. Bringing pathology, billing and leadership together made the information handoffs visible across their separate perspectives.',
-    next: 'The group developed four concrete intervention opportunities: checking missing order data, flagging lab preparation needs, supporting report coding and reviewing submissions.'
-  },
-  'designing-with-futures': {
-    learned: 'Separating observation from interpretation gave participants a way to examine an unfamiliar future together. Working backward then connected their interpretations to decisions and events that could happen in the present.',
-    next: 'Six groups each built a timeline from 2026 to 2033, then combined them into one shared record.'
-  },
+// A case study is a sequence of chapters. Each chapter is a narrative passage,
+// optionally followed by a gallery group. Figures are referenced by source so
+// regrouping the project data cannot silently shift or drop an artifact, and
+// every passage renders even when a chapter has no figures.
+
+type StorySection = { id: string; title: string; text: ReactNode | ReactNode[] };
+type FigureRef = string | WorkFigure | { src: string; layout: NonNullable<WorkFigure['layout']> };
+type StoryChapter = {
+  sections: (StorySection | 'question' | 'investigation')[];
+  align?: 'center' | 'left';
+  // 'project' places the project's own gallery groups at this point.
+  gallery?: 'project' | { heading: string; columns?: 2 | 3; presentation?: 'scroll'; figures: FigureRef[] };
 };
-
-function Passage({ children, align = 'center' }: { children: ReactNode; align?: 'center' | 'left' }) {
-  return <div className={`case-passage is-${align}`}>{children}</div>;
-}
-
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return <section id={id} tabIndex={-1}><h2>{title}</h2>{children}</section>;
-}
-
-// Sequence existing artifacts around the narrative. Source files, captions and
-// attributions stay intact; a single viewer spans the entire case study.
-function loreSpreads(groups: WorkGalleryGroup[]): WorkGalleryGroup[] {
-  const [research, structure, experience, details] = groups;
-  const pair = (figure: WorkFigure): WorkFigure => ({ ...figure, layout: 'half' });
-  const full = (figure: WorkFigure): WorkFigure => ({ ...figure, layout: 'full' });
-  return [
-    { heading: experience.heading, figures: experience.figures.slice(0, 3).map((figure, i) => i ? pair(figure) : figure) },
-    { heading: research.heading, figures: [research.figures[2]] },
-    { heading: structure.heading, figures: [structure.figures[1], structure.figures[4]].map(full) },
-    { heading: details.heading, figures: [details.figures[4], details.figures[5]].map(full) },
-  ];
-}
+type Story = { investigation: string; chapters: StoryChapter[]; closing: StorySection[] };
 
 const BREWERY_GALLERY: WorkGalleryGroup = {
   heading: 'The cellaring dashboard', figures: [{
     src: '/images/sugar-creek/dashboard.webp', width: 1726, height: 1388, layout: 'inset',
     alt: 'Cellaring dashboard for Sugar Creek showing three fermentation tanks, each with a temperature dial, readings and trend lines.',
-    caption: 'The cellaring view of the process dashboard.',
+    caption: 'The cellaring view: each fermentation tank’s temperature, readings and trend side by side.',
   }],
 };
-const FUTURES_GALLERY: WorkGalleryGroup[] = [
-  { heading: 'Inside the workshop', columns: 3, figures: [
-    { src: '/images/futures-workshop/presenting.webp', width: 2400, height: 1807, layout: 'third', alt: 'Brandon presenting the future evidence to IxDF Dallas participants', caption: 'Introducing the fictional evidence.' },
-    { src: '/images/futures-workshop/timeline-building.webp', width: 2400, height: 1807, layout: 'third', alt: 'Participants adding evidence-supported developments to the shared 2026 to 2033 timeline', caption: 'Building a timeline from the evidence.' },
-    { src: '/images/futures-workshop/room-deliberation.webp', width: 2400, height: 1807, layout: 'third', alt: 'The room listening as a committee shares its reconstructed future', caption: 'Sharing a reconstructed future.' },
-  ] },
-  { heading: 'From observations to a timeline', figures: [
-    { src: '/images/futures-workshop/room-working.webp', width: 2400, height: 1121, layout: 'full', alt: 'Participants examining fictional evidence and recording observations', caption: 'Participants separating observation from interpretation before constructing a timeline.' },
-    { src: '/images/futures-workshop/timeline-result.webp', width: 2400, height: 1623, layout: 'inset', alt: 'The shared timeline assembled from participant sticky notes', caption: 'The participant-built timeline: working backward from 2033 to decisions in the present.' },
-  ] },
-];
+const FUTURES_PEOPLE: WorkGalleryGroup = { heading: 'Inside the workshop', columns: 3, figures: [
+  { src: '/images/futures-workshop/presenting.webp', width: 2400, height: 1807, layout: 'third', alt: 'Brandon presenting the future evidence to IxDF Dallas participants', caption: 'Introducing the fictional evidence.' },
+  { src: '/images/futures-workshop/timeline-building.webp', width: 2400, height: 1807, layout: 'third', alt: 'Participants adding evidence-supported developments to the shared 2026 to 2033 timeline', caption: 'Building a timeline from the evidence.' },
+  { src: '/images/futures-workshop/room-deliberation.webp', width: 2400, height: 1807, layout: 'third', alt: 'The room listening as a committee shares its reconstructed future', caption: 'Sharing a reconstructed future.' },
+] };
+const FUTURES_TIMELINE: WorkGalleryGroup = { heading: 'From observations to a timeline', figures: [
+  { src: '/images/futures-workshop/room-working.webp', width: 2400, height: 1121, layout: 'full', alt: 'Participants examining fictional evidence and recording observations', caption: 'Participants separating observation from interpretation before constructing a timeline.' },
+  { src: '/images/futures-workshop/timeline-result.webp', width: 2400, height: 1623, layout: 'inset', alt: 'The shared timeline assembled from participant sticky notes', caption: 'The participant-built timeline: working backward from 2033 to decisions in the present.' },
+] };
 
-const STORY_HEADINGS: Record<string, [string, string]> = {
-  'lore': ['Give shared memories a structure.', 'An invitation needs to feel like one.'],
-  'collaboration-canvas': ['Let people build on what is already there.', 'Keep authorship visible.'],
-  'ai-interaction-atlas': ['Give the team a shared language.', 'Design the relationships.'],
-  'sugar-creek': ['Follow the process on the floor.', 'Connect data to a decision.'],
-  'postnl': ['Start with the work.', 'Find the friction before choosing a tool.'],
-  'pathology': ['Bring the whole workflow into the room.', 'Look upstream of the billing problem.'],
-  'designing-with-futures': ['Give the future something people can examine.', 'Work backward from the evidence.'],
-};
-
-export function CaseStory({ project }: { project: WorkProject }) {
-  const reflection = REFLECTIONS[project.slug];
-  const [investigationHeading, learningHeading] = STORY_HEADINGS[project.slug];
-  const question = <section id="question" tabIndex={-1}><p className="case-question">{project.question}</p></section>;
-  const investigation = <Section id="investigation" title={investigationHeading}><p>{project.intervention}</p></Section>;
-
-  const learning = <Section id="learning" title={learningHeading}><p>{reflection.learned}</p></Section>;
-  const next = <Section id="next" title="What came next"><p>{reflection.next}</p></Section>;
-
-  let groups = project.gallery ?? [];
-  let passages: ReactNode[] = [<Passage>{question}{investigation}</Passage>];
-  let closing: ReactNode = <Passage>{learning}{next}</Passage>;
-
-  if (project.slug === 'lore') {
-    groups = loreSpreads(groups);
-    passages = [
-      <Passage>{question}</Passage>,
-      <Passage align="left">{investigation}</Passage>,
-      <Passage><Section id="structure" title="Library. Memory. Lore."><p>The product model connects a personal library to shared memories and the context people add around them.</p></Section></Passage>,
-      <Passage align="left">{learning}</Passage>,
-    ];
-    closing = <Passage>{next}</Passage>;
-  } else if (project.slug === 'sugar-creek') {
-    groups = [BREWERY_GALLERY, ...groups];
-    passages = [
-      <Passage>{question}{investigation}</Passage>,
-      <Passage align="left">{learning}</Passage>,
-    ];
-    closing = <Passage>{next}</Passage>;
-  } else if (project.slug === 'collaboration-canvas') {
-    groups = [];
-    closing = <Passage align="left"><Section id="contribution" title="Keep authorship visible."><p>AI-labelled notes make the source of a contribution visible. People select and cluster ideas already on the board, and the group decides what to keep.</p></Section>{next}</Passage>;
-  } else if (project.slug === 'designing-with-futures') {
-    groups = FUTURES_GALLERY;
-    passages = [<Passage>{question}{investigation}</Passage>, <Passage align="left">{learning}</Passage>];
-    closing = <Passage>{next}</Passage>;
-  }
-
-  return <div className="case-story">
-    {groups.length ? <WorkGallery groups={groups} editorial beforeGroup={(_, index) => passages[index]} /> : passages[0]}
-    {closing}
-  </div>;
+function OthersideRoles() {
+  const rows = [
+    ['Capture', 'Recounts the dream, by voice or in writing', 'Transcribes on the device and keeps the original words'],
+    ['Recognition', 'Decides what matters and corrects any element', 'Suggests symbols, people, places and emotions drawn from the dreamer’s words'],
+    ['Exploration', 'Examines how dreams relate', 'Counts recurrences and shows which elements appear together'],
+    ['Reflection', 'Answers, if they choose, and makes the meaning', 'Asks one open question about a passage from the dream'],
+  ];
+  return <table className="case-roles">
+    <caption>Who does what in Otherside</caption>
+    <thead><tr><th scope="col">Activity</th><th scope="col">The dreamer</th><th scope="col">The app</th></tr></thead>
+    <tbody>{rows.map(([activity, person, system]) => <tr key={activity}><th scope="row">{activity}</th><td>{person}</td><td>{system}</td></tr>)}</tbody>
+  </table>;
 }
 
+const STORIES: Record<string, Story> = {
+  'lore': {
+    investigation: 'Rediscover, rather than retrieve.',
+    chapters: [
+      { sections: ['question'], gallery: { heading: 'The experience', figures: ['/images/lore/import-sequence.webp', { src: '/images/lore/screens-explore.webp', layout: 'half' }, { src: '/images/lore/screens-memory.webp', layout: 'half' }] } },
+      { sections: ['investigation'], align: 'left', gallery: { heading: 'Research & framing', figures: [{ src: '/images/lore/prototype-anchors.webp', layout: 'wide' }, '/images/lore/mental-spaces.webp'] } },
+      { sections: [{ id: 'structure', title: 'Library. Memory. Lore.', text: [
+        'The product model gives personal and shared material different places. The Library is a person’s own collection. A Memory gathers the photos from one experience and the people who were part of it. Lore is the context those people add around it: stories, comments, audio, places and prompts. Personal collections stay personal, while everyone who was there can help reconstruct what an experience meant.',
+        'Participation in a Memory is not tagging. A tag labels who appears in a picture; an invitation asks someone to contribute what they remember. The participation rules define how people are invited into a Memory and what they can add once they are there.',
+        'Mapping inputs, outputs and actions made the division of work explicit. People decide what a memory means and who belongs in it. In the prototype, AI was proposed to group a library into experiences and recognize who appears together, and the software holds the structure and permissions. The prototype represented this intended experience rather than a working AI backend.',
+      ] }], gallery: { heading: 'Product structure', figures: [{ src: '/images/lore/content-hierarchy.webp', layout: 'full' }, { src: '/images/lore/action-mapping.webp', layout: 'full' }] } },
+      { sections: [{ id: 'learning', title: 'An invitation needs to feel like one.', text: [
+        'In a formative walkthrough, one participant read adding someone as tagging them, rather than inviting them into a shared space.',
+        'It was a single observation, but it exposed a general problem. An unfamiliar participation model presented through a familiar control inherits that control’s meaning: adding a person looks like tagging, so people expect tagging. The model had to be legible in the interaction itself, through its language and sequence, rather than explained afterward.',
+      ] }], align: 'left', gallery: { heading: 'Interface & details', figures: [{ src: '/images/lore/light-dark-screens.webp', layout: 'full' }, { src: '/images/lore/light-dark-details.webp', layout: 'full' }] } },
+    ],
+    closing: [
+      { id: 'next', title: 'What came next', text: 'The handoff gave the founder a product model, participation rules, an interactive Figma prototype and specific questions to carry into further development.' },
+      { id: 'implication', title: 'Make the social contract visible.', text: 'Products that create shared ownership of an experience depend on participation models people can recognize without being taught. The difficult part is often not the feature, but the social agreement it implies.' },
+    ],
+  },
+  'otherside-journal': {
+    investigation: 'Assist without interpreting.',
+    chapters: [
+      { sections: ['question', 'investigation'], align: 'left' },
+      { sections: [{ id: 'recall', title: '01 · Designing for the conditions of recall', text: [
+        'Dreams fade within minutes of waking, which is also when software is hardest to operate. Capture asks for no decisions: speak or type, save, go back to sleep. Titles, elements and questions arrive later, if at all.',
+        'The voice screen is deliberately dim, and the whole screen stops a recording. An interruption keeps the words already recognized, and an unfinished dream can be resumed. If the microphone is declined or speech recognition is unavailable, writing is a complete path rather than a fallback.',
+      ] }], align: 'left', gallery: { heading: 'Capture at the edge of sleep', columns: 3, figures: ['/images/otherside/first-morning.webp', '/images/otherside/capture-chooser.webp', '/images/otherside/voice-listening.webp'] } },
+      { sections: [{ id: 'original', title: '02 · Preserving the original experience', text: [
+        'A dream exists only in the dreamer’s account of it, so the record has to survive every later transformation. The voice transcript is kept verbatim beside the entry. Automatic cleanup is limited to capitalization and spacing; titles and elements must come from the dreamer’s own words, and any edit the dreamer makes stays exactly as they left it.',
+        'Imports follow the same rule. Entries from another journal are committed only from text that can be verified against the source, and exports carry the original wording wherever an entry was edited. The design deliberately gives up fluent rewriting in exchange for fidelity.',
+      ] }], align: 'left', gallery: { heading: 'Keeping the original words', columns: 3, figures: ['/images/otherside/typed-entry.webp', '/images/otherside/original-words.webp', '/images/otherside/import-review.webp'] } },
+      { sections: [{ id: 'connections', title: '03 · Helping people notice connections', text: [
+        'A journal becomes valuable over time: a detail becomes interesting when it returns. On-device models suggest symbols, people, places and emotions as editable chips. An element recorded in three distinct dreams becomes recurring, and two elements recorded together in at least two dreams form a connection.',
+        'Everything the app says about the record is an observation that can be checked: a count, a date or a passage in the dreamer’s words. It can say that an element has appeared in eight dreams since September. Computing a pattern is not the same as knowing what it means, so the app never says what that element signifies.',
+      ] }], align: 'left', gallery: { heading: 'Noticing what recurs', columns: 3, figures: ['/images/otherside/home.webp', '/images/otherside/archive.webp', '/images/otherside/element-history.webp'] } },
+      { sections: [{ id: 'agency', title: '04 · Preserving interpretive agency', text: [
+        'Instead of interpreting a dream, Otherside asks one open question about a passage the app selects from the dreamer’s own words. The model writes the question but never supplies the quotation. Questions are checked against the current text and withheld when they can’t be grounded, including when a detail is uncertain or explicitly denied.',
+        'The dreamer can answer, ask for another question or let one go. An answer stays with the dream as their reflection, and an optional evening notification can invite it. That a grounded question supports reflection better than an interpretation is the project’s design hypothesis; it has not yet been tested with people outside the project.',
+      ] }, { id: 'roles', title: 'Who does what', text: <OthersideRoles /> }], align: 'left', gallery: { heading: 'A question, not an interpretation', columns: 3, figures: ['/images/otherside/question.webp', '/images/otherside/answered.webp', '/images/otherside/reflect-elements.webp'] } },
+      { sections: [{ id: 'privacy', title: '05 · Designing for privacy and ownership', text: [
+        'People write their most honest material only into a container they trust, so privacy is treated as part of the dreamer’s agency rather than a settings screen. In the current build, transcription, titles, elements and questions are produced by Apple’s on-device speech and language models. The journal is stored on the device with complete file protection, and the app has no servers, accounts or analytics.',
+        'Ownership is something the dreamer can exercise: a passcode or Face ID lock, full export as JSON, Markdown or PDF, and a single erase action. Interrupted recordings, failed saves and erasure were each treated as design problems, so that no path silently loses a dream or brings an erased one back.',
+      ] }], align: 'left', gallery: { heading: 'Privacy as part of the product', columns: 3, figures: ['/images/otherside/privacy.webp', '/images/otherside/export.webp'] } },
+    ],
+    closing: [
+      { id: 'status', title: 'Where it stands', text: [
+        'Otherside is in active development and has not been released. As of December 8, 2026, its development branch passes more than 600 automated package tests and a UI test suite, alongside simulator accessibility and performance audits. Testing on the developer’s iPhone has covered file protection, notification delivery and recovery. Distribution testing and a moderated study with five to eight journalers have been prepared but not run.',
+        'Until that study happens, any benefit to recall or reflection remains a hypothesis. The next step is to learn whether people outside the project can record a dream half-asleep and find value in returning to it.',
+      ] },
+      { id: 'implication', title: 'Decide what the system should not do.', text: 'When the subject is personal, the most useful work for a model may be organizing and asking rather than concluding. Assigning each responsibility explicitly, and letting the system abstain when it cannot ground what it says, turned a principle about agency into specific interaction and architecture decisions.' },
+    ],
+  },
+  'ai-interaction-atlas': {
+    investigation: 'Give the team a shared language.',
+    chapters: [
+      { sections: ['question', 'investigation'], align: 'left' },
+      { sections: [{ id: 'framework', title: 'Design the relationships.', text: [
+        'The Atlas is an open framework that names six dimensions of an AI interaction: AI tasks, human tasks, system tasks, data artifacts, constraints and touchpoints. It also organizes AI capabilities into layers, describing how a system senses, reasons, expresses and acts over time.',
+        'The vocabulary is published as an open-source repository and npm package, so others can use and extend it.',
+      ] }], align: 'left', gallery: { heading: 'The Atlas', figures: [{ src: '/images/atlas/ai-patterns.webp', layout: 'inset' }] } },
+      { sections: [{ id: 'studio', title: 'Make the framework something to work in.', text: [
+        'A vocabulary helps people describe a system; it doesn’t yet help them reason about one. We designed and built Studio as a working canvas for applying the Atlas. Teams place human actions, AI capabilities, system operations, data and constraints on a map and connect them, so the structure of an experience becomes something they can inspect together.',
+        'The Atlas is the knowledge; Studio is the instrument for using it. Building the framework as software required the vocabulary to hold together in complete maps, not only as a list of terms.',
+      ] }], align: 'left', gallery: { heading: 'Inside Studio', figures: [{ src: '/images/studio/node-detail.webp', layout: 'half' }, { src: '/images/studio/dream-journal-map.webp', layout: 'half' }] } },
+      { sections: [{ id: 'learning', title: 'Explore how it could work differently.', text: 'Once an interaction is represented, its alternatives become discussable. A team can ask what changes if a person reviews an output before it is used, if a different data source is available or if a constraint tightens, and see which parts of the system that decision touches. The map gives people specific decisions to examine, rather than starting with the choice of a model or tool.' }], align: 'left' },
+    ],
+    closing: [
+      { id: 'next', title: 'What came next', text: 'The framework and Studio are published for people to use in their own projects. The Atlas is open source, and we use both in commissioned work and workshops, including the PostNL engagement.' },
+      { id: 'implication', title: 'New interactions need new representations.', text: 'New ways of interacting with technology benefit from new ways of representing and reasoning about interaction.' },
+    ],
+  },
+  'collaboration-canvas': {
+    investigation: 'Start with what the group has made.',
+    chapters: [
+      { sections: ['question', 'investigation'], align: 'left' },
+      { sections: [{ id: 'learning', title: 'Guidance without a script.', text: 'The workshops pointed toward three changes: support free-form input rather than structured prompts, build on artifacts already in the environment, and make AI-generated contributions identifiable. People wanted room to explore, with enough guidance to understand which actions were available, without the tool dictating how a group should think.' },
+        { id: 'contribution', title: 'Keep authorship visible.', text: 'AI-labelled notes show where each contribution came from. The group selects, clusters and develops ideas, and decides what to keep. The AI contributes material; responsibility for the direction of the work stays with the people in the room.' }], align: 'left' },
+    ],
+    closing: [
+      { id: 'next', title: 'What came next', text: 'IBM teams used the collaborative whiteboard in co-creation workshops. The prototypes shown here are research prototypes from that process, not a record of deployed features.' },
+      { id: 'implication', title: 'A participant, not the center.', text: 'AI can contribute to collective thinking without becoming the central actor in the creative process.' },
+    ],
+  },
+  'postnl': {
+    investigation: 'Start with the work.',
+    chapters: [
+      { sections: ['question', 'investigation'], align: 'left', gallery: 'project' },
+      { sections: [{ id: 'learning', title: 'Find the friction before choosing a tool.', text: [
+        'The opportunities clustered around four problems in the team’s work: knowledge fragmented across people and documents, analysis that became a bottleneck, difficulty demonstrating the value of the team’s work, and organizational learning loops that were slow to close.',
+        'None of these is solved by a feature on its own. Each describes something the team could not yet do easily, which a capability might support. Workflow mapping and the Atlas let participants connect a human activity to a possible AI capability, the information it would require and the constraints on implementing it.',
+      ] }], align: 'left' },
+    ],
+    closing: [
+      { id: 'next', title: 'What came next', text: 'The team selected AI opportunities and agreed next steps for further experiments. These were identified opportunities and selected next steps, not implemented improvements.' },
+      { id: 'implication', title: 'Understanding a capability can change the question.', text: 'Starting from a team’s practice rather than a predetermined tool changes what counts as an opportunity. The useful question was not which AI product to adopt, but which capabilities the team’s work was missing.' },
+    ],
+  },
+  'sugar-creek': {
+    investigation: 'Follow the process on the floor.',
+    chapters: [
+      { sections: ['question', 'investigation'], align: 'left', gallery: BREWERY_GALLERY },
+      { sections: [{ id: 'learning', title: 'Connect data to a decision.', text: 'Observing the line informed what the dashboard needed to show first. Sensing produced readings; the design work was deciding which of them helped the team understand a run and act on it, and arranging them in that order.' }], align: 'left', gallery: 'project' },
+    ],
+    closing: [
+      { id: 'next', title: 'What came next', text: 'After the project, the brewery reported saving more than $10,000 a month. My research and dashboard design were part of the IBM and Bosch work that found the losses.' },
+      { id: 'implication', title: 'Perception is not understanding.', text: 'Collecting information about a process is different from making that information useful to the people responsible for it. The interface is where machine perception becomes human understanding.' },
+    ],
+  },
+  'pathology': {
+    investigation: 'Bring the whole workflow into the room.',
+    chapters: [
+      { sections: ['question', 'investigation'], align: 'left' },
+      { sections: [{ id: 'learning', title: 'Look upstream of the billing problem.', text: 'Seeing the workflow from each group’s position made the information handoffs visible. The most useful interventions belonged upstream of billing: checking for missing order information, flagging laboratory preparation needs, supporting report coding and reviewing submissions before they leave.' }], align: 'left' },
+    ],
+    closing: [
+      { id: 'next', title: 'What came next', text: 'The engagement produced a shared problem model and four intervention opportunities. It did not include implementation, and we make no claim about later clinical or financial outcomes.' },
+      { id: 'implication', title: 'Intervene where the problem starts.', text: 'Where a problem becomes visible is often not where it can best be addressed. Looking across professional boundaries can move an intervention to the point where it prevents a problem rather than corrects it.' },
+    ],
+  },
+  'designing-with-futures': {
+    investigation: 'Give the future something people can examine.',
+    chapters: [
+      { sections: ['question', 'investigation'], align: 'left', gallery: FUTURES_PEOPLE },
+      { sections: [
+        { id: 'observation', title: 'Separate seeing from interpreting.', text: 'Participants first recorded only what they could see, then recorded what their observations implied. Keeping those steps apart was meant to slow the jump from an image to a conclusion, and it gave each group different interpretations to compare.' },
+        { id: 'learning', title: 'Work backward from the evidence.', text: 'Groups then reconstructed the conditions that could make each scene ordinary, working backward from 2033 to decisions and events that could happen in the present. Brainstorming starts from ideas and speculative storytelling ends with a story; this exercise asked participants to explain a future that already appeared real, and connect it to choices available now.' },
+      ], align: 'left', gallery: FUTURES_TIMELINE },
+    ],
+    closing: [
+      { id: 'next', title: 'What came next', text: 'Six groups each built a timeline from 2026 to 2033, then combined them into one shared record.' },
+      { id: 'implication', title: 'Design as an instrument of inquiry.', text: 'Design can work as an instrument of inquiry and imagination, not only as a means of producing solutions. Carefully made fictional artifacts give a group something concrete to examine and disagree about.' },
+    ],
+  },
+};
+
+export const STORY_SLUGS = Object.keys(STORIES);
+
+function Section({ section }: { section: StorySection }) {
+  const paragraphs = Array.isArray(section.text) ? section.text : [section.text];
+  // One body element keeps the heading/body grid intact for any number of paragraphs.
+  return <section id={section.id} tabIndex={-1}><h2>{section.title}</h2><div className="case-section-body">{paragraphs.map((text, i) => typeof text === 'string' ? <p key={i}>{text}</p> : <div key={i}>{text}</div>)}</div></section>;
+}
+
+function resolveGroup(project: WorkProject, gallery: StoryChapter['gallery']): WorkGalleryGroup[] {
+  if (!gallery) return [];
+  if (gallery === 'project') return project.gallery ?? [];
+  const figures = gallery.figures.flatMap(ref => {
+    if (typeof ref !== 'string' && 'alt' in ref) return [ref];
+    const src = typeof ref === 'string' ? ref : ref.src;
+    const found = project.gallery?.flatMap(group => group.figures).find(figure => figure.src === src);
+    if (!found) { console.warn(`Case study figure not found: ${src}`); return []; }
+    return [typeof ref === 'string' ? found : { ...found, layout: ref.layout }];
+  });
+  return figures.length ? [{ heading: gallery.heading, columns: gallery.columns, presentation: gallery.presentation, figures }] : [];
+}
+
+export function CaseStory({ project }: { project: WorkProject }) {
+  const story = STORIES[project.slug];
+  if (!story) return null;
+  const renderSection = (section: StoryChapter['sections'][number]) => {
+    if (section === 'question') return <section key="question" id="question" tabIndex={-1}><p className="case-question">{project.question}</p></section>;
+    if (section === 'investigation') return <Section key="investigation" section={{ id: 'investigation', title: story.investigation, text: project.intervention }} />;
+    return <Section key={section.id} section={section} />;
+  };
+
+  // Pair each passage with the first gallery group that follows it. Passages
+  // without a following group render after the gallery, so none can vanish.
+  const groups: WorkGalleryGroup[] = [];
+  const before: ReactNode[][] = [];
+  let pending: ReactNode[] = [];
+  story.chapters.forEach((chapter, i) => {
+    pending.push(<div key={`passage-${i}`} className={`case-passage is-${chapter.align ?? 'center'}`}>{chapter.sections.map(renderSection)}</div>);
+    const resolved = resolveGroup(project, chapter.gallery);
+    resolved.forEach((group, j) => { groups.push(group); before.push(j === 0 ? pending : []); });
+    if (resolved.length) pending = [];
+  });
+
+  return <div className="case-story">
+    {groups.length > 0 && <WorkGallery groups={groups} editorial beforeGroup={(_, index) => before[index]} />}
+    {pending}
+    <div className="case-passage is-left">{story.closing.map(section => <Section key={section.id} section={section} />)}</div>
+  </div>;
+}

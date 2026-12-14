@@ -5,7 +5,7 @@ import { SERVICES, ResearchExplorer } from './studioPages';
 import { OriginalHero } from './originalHero';
 
 export function IndexHome({ navigate, contact }: { navigate: (to: string) => void; onEnquire: (intent: string) => void; contact: ReactNode }) {
-  const selected = ['lore', 'postnl', 'ai-interaction-atlas', 'sugar-creek'].map(slug => WORK_PROJECTS.find(p => p.slug === slug)!);
+  const selected = ['lore', 'otherside-journal', 'ai-interaction-atlas', 'postnl'].map(slug => WORK_PROJECTS.find(p => p.slug === slug)!);
   return <div className="studio-page studio-home">
     <OriginalHero navigate={navigate} />
     <div className="studio-home-content">

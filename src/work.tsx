@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { WORK_ARCHIVE, WORK_FILTERS, WORK_PROJECTS, type WorkNeed, type WorkProject } from './workData';
+import { RESEARCH_TRACKS, WORK_ARCHIVE, WORK_FILTERS, WORK_PROJECTS, type WorkNeed, type WorkProject } from './workData';
 import { CaseStory } from './caseStory';
 import { pushRoute, routeHref, routeLocation } from './navigation';
 import './work.css';
@@ -34,13 +34,14 @@ function WorkVisual({ project, large = false }: { project: WorkProject; large?: 
 }
 
 const CARD_DESCRIPTIONS: Record<string, string> = {
-  lore: 'A new way for friends to share and reminisce on memories together, developed as an interactive prototype.',
-  'ai-interaction-atlas': 'A framework and canvas tool for mapping and communicating human–AI interactions.',
-  'sugar-creek': 'A camera-based system that helped a brewery reduce wasted product and save more than $10,000 a month.',
-  'designing-with-futures': 'A workshop for designers to connect potential futures to decisions in the present.',
-  postnl: 'A masterclass and applied workshop helping a service-design team find useful roles for AI in their everyday work.',
-  'collaboration-canvas': 'An AI-enabled whiteboard for co-creation workshops that makes AI contributions visible alongside people’s ideas.',
-  pathology: 'A workshop mapping a pathology workflow and identifying four opportunities to improve how information moves through it.',
+  lore: 'Exploring new ways for people to remember together through a shared-memory product prototype.',
+  'otherside-journal': 'An independent product exploring computational assistance without delegated interpretation.',
+  'ai-interaction-atlas': 'An open framework and working canvas for understanding and designing human–AI interactions.',
+  'collaboration-canvas': 'Exploring how AI can contribute to collective creativity while keeping authorship visible.',
+  postnl: 'Investigating what AI could enable a service-design team to do within its everyday practice.',
+  'sugar-creek': 'Connecting production data to human decisions in an IBM/Bosch project that reduced brewery losses.',
+  pathology: 'Investigating upstream information problems across a fragmented professional workflow.',
+  'designing-with-futures': 'Using fictional evidence to help groups imagine futures and connect them to present-day decisions.',
 };
 
 export function ProjectCard({ project, navigate, filter = 'all' }: { project: WorkProject; navigate: WorkProps['onNavigate']; filter?: WorkNeed }) {
@@ -73,7 +74,7 @@ export function WorkBrowser({ onNavigate, embedded = false, onFilterChange }: { 
     window.addEventListener('popstate', update);
     return () => window.removeEventListener('popstate', update);
   }, [embedded, onFilterChange]);
-  const order = ['lore', 'postnl', 'ai-interaction-atlas', 'sugar-creek', 'collaboration-canvas', 'designing-with-futures', 'pathology'];
+  const order = ['lore', 'otherside-journal', 'ai-interaction-atlas', 'postnl', 'sugar-creek', 'collaboration-canvas', 'designing-with-futures', 'pathology'];
   const filtered = WORK_PROJECTS.filter(project => filter === 'all' || project.needs.includes(filter)).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
   const update = (need: WorkNeed, view: 'list' | 'grid') => {
     setFilter(need); setLayout(view); onFilterChange?.(need);
@@ -106,6 +107,7 @@ function WorkIndex({ onNavigate, onEnquire }: Omit<WorkProps, 'path'>) {
 
 const CASE_ENGAGEMENTS: Record<string, { href: string; label: string }> = {
   lore: { href: '/practice#prototypes', label: 'Experimental product R&D' },
+  'otherside-journal': { href: '/practice#prototypes', label: 'Experimental product R&D' },
   'collaboration-canvas': { href: '/practice#prototypes', label: 'Experimental product R&D' },
   'ai-interaction-atlas': { href: '/practice#product-interaction', label: 'Product design & development' },
   postnl: { href: '/practice#workshops', label: 'Workshops & team learning' },
@@ -119,6 +121,7 @@ function CasePage({ project, onNavigate, onEnquire }: Omit<WorkProps, 'path'> & 
   const back = from === 'all' ? '/work' : `/work?view=${from}`;
   const related = project.related.map(slug => WORK_PROJECTS.find(item => item.slug === slug)!);
   const engagement = CASE_ENGAGEMENTS[project.slug];
+  const tracks = RESEARCH_TRACKS.filter(track => track.projects.includes(project.slug));
   const liveLinks = project.slug === 'ai-interaction-atlas' ? project.sources.slice(0, 2) : [];
   const furtherSources = project.sources.filter(source => !liveLinks.includes(source));
   return <article className={`work-page work-detail work-detail-${project.slug}`}>
@@ -129,6 +132,7 @@ function CasePage({ project, onNavigate, onEnquire }: Omit<WorkProps, 'path'> & 
     <CaseStory project={project} />
     {project.quote && <blockquote className="work-quote"><p>“{project.quote.text}”</p><footer><a href={project.quote.url}>{project.quote.by}</a></footer></blockquote>}
     {furtherSources.length > 0 && <section className="work-source-links" aria-label="Explore the project further"><h2>Sources & further reading</h2>{furtherSources.map(source => <WorkLink key={source.url} href={source.url} navigate={onNavigate} className="work-text-link">{source.label}</WorkLink>)}</section>}
+    {tracks.length > 0 && <section className="work-source-links work-research-links" aria-label="Related research"><h2>Related research</h2>{tracks.map(track => <WorkLink key={track.id} href={`/research#${track.id}`} navigate={onNavigate} className="work-text-link">{track.name}</WorkLink>)}</section>}
     </div></div>
     <Inquiry title="Working through something similar?" text={project.cta + '.'} label="Discuss your project" onClick={() => onEnquire(`${project.cta} · Inspired by ${project.name}`)}>{engagement && <WorkLink href={engagement.href} navigate={onNavigate} className="work-text-link work-engagement-link">{engagement.label}</WorkLink>}</Inquiry>
     <section className="work-related" aria-labelledby="related-work-heading"><div className="work-related-heading"><h2 id="related-work-heading">Related work</h2><WorkLink href="/work" navigate={onNavigate} className="work-text-link">All work</WorkLink></div><div className="case-related-links">{related.map(item => <WorkReference key={item.slug} project={item} navigate={onNavigate} />)}</div></section>
