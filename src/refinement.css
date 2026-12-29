@@ -31,43 +31,43 @@
 }
 
 /* --- Type ---------------------------------------------------------------- */
-#root .index-shell { font-size: var(--type-body); letter-spacing: -.011em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+#root .index-shell { font-size: var(--type-body); letter-spacing: -.0055em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 #root .index-shell main :is(h1, h2, h3) { font-weight: 500; }
 
 #root .index-shell :is(.studio-hero h1, .work-heading h1, .work-case-heading h1, .speaking-content h1) {
-  font-size: var(--type-display); line-height: 1.04; letter-spacing: -.045em;
+  font-size: var(--type-display); line-height: 1.04; letter-spacing: -.0225em;
 }
 #root .index-shell :is(.studio-page .studio-statement, .studio-page .studio-question, .studio-home-intro > p) {
-  font-size: var(--type-statement); font-weight: 500; line-height: 1.1; letter-spacing: -.042em; text-wrap: balance;
+  font-size: var(--type-statement); font-weight: 500; line-height: 1.1; letter-spacing: -.021em; text-wrap: balance;
 }
-#root .index-shell .studio-home-intro > p { font-size: clamp(27px, 3.1vw, 42px); line-height: 1.16; letter-spacing: -.038em; }
+#root .index-shell .studio-home-intro > p { font-size: clamp(27px, 3.1vw, 42px); line-height: 1.16; letter-spacing: -.019em; }
 #root .index-shell :is(
   .studio-section > h2, .studio-section > div > h2, .studio-tool-feature h2, .studio-research-heading h2,
   .studio-modes-heading > h2, .studio-review-offer h3, .index-contact h2, .work-inquiry h2, .work-history h2,
   .speaking-section-heading h2, .speaking-hire h2
-) { font-size: var(--type-title); line-height: 1.1; letter-spacing: -.04em; }
+) { font-size: var(--type-title); line-height: 1.1; letter-spacing: -.02em; }
 #root .index-shell :is(
   .work-card h3.work-project-name, .studio-practice-paths h3, .studio-start-grid h3, .studio-modes h3,
   .studio-partnership-options h3, .case-related-links h3, .speaking-past-row h3
-) { font-size: var(--type-heading); line-height: 1.2; letter-spacing: -.03em; }
-#root .index-shell .work-reference.is-compact h3 { font-size: 17px; line-height: 1.3; letter-spacing: -.02em; }
-#root .index-shell .studio-service-title { font-size: clamp(23px, 2.2vw, 30px); font-weight: 500; line-height: 1.18; letter-spacing: -.034em; }
-#root .index-shell .studio-service-name { font-size: 15px; letter-spacing: -.011em; }
+) { font-size: var(--type-heading); line-height: 1.2; letter-spacing: -.015em; }
+#root .index-shell .work-reference.is-compact h3 { font-size: 17px; line-height: 1.3; letter-spacing: -.01em; }
+#root .index-shell .studio-service-title { font-size: clamp(23px, 2.2vw, 30px); font-weight: 500; line-height: 1.18; letter-spacing: -.017em; }
+#root .index-shell .studio-service-name { font-size: 15px; letter-spacing: -.0055em; }
 
 /* Supporting text steps back in colour, not only in size. Long-form prose stays in ink. */
 #root .index-shell :is(.studio-hero-bottom > p, .index-contact p, .work-case-summary, .speaking-hub-hero > p:not(.index-meta), .speaking-lead, .studio-review-offer p, .work-inquiry p, .studio-research-detail) {
-  font-size: var(--type-lead); line-height: 1.4; letter-spacing: -.022em; color: var(--index-muted); text-wrap: pretty;
+  font-size: var(--type-lead); line-height: 1.4; letter-spacing: -.011em; color: var(--index-muted); text-wrap: pretty;
 }
 #root .index-shell :is(.work-card-result, .studio-practice-paths p, .studio-start-grid p, .studio-modes p, .studio-partnership-options p, .studio-research-intro p, .case-related-links p, .studio-tool-feature p:not(.studio-kicker), .speaking-hire p:not(.index-meta)) {
-  font-size: var(--type-body); line-height: 1.45; letter-spacing: -.014em; color: var(--index-muted); text-wrap: pretty;
+  font-size: var(--type-body); line-height: 1.45; letter-spacing: -.007em; color: var(--index-muted); text-wrap: pretty;
 }
-#root .index-shell :is(.studio-prose p, .studio-service-content > p, .studio-method-note) { font-size: 18px; line-height: 1.5; letter-spacing: -.014em; }
+#root .index-shell :is(.studio-prose p, .studio-service-content > p, .studio-method-note) { font-size: 18px; line-height: 1.5; letter-spacing: -.007em; }
 #root .index-shell .studio-band { --index-muted: #a0a0a0; }
 
 /* --- Navigation ---------------------------------------------------------- */
 #root .index-nav { border: 0; background: rgb(255 255 255 / .84); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); transition: background-color .25s ease, color .25s ease; }
 #root .index-nav .index-nav-inner { border-bottom: 1px solid rgb(0 0 0 / .12); transition: border-color .25s ease; }
-#root .index-nav :is(.studio-desktop-nav a, .studio-nav-contact) { font-weight: 500 !important; letter-spacing: -.01em !important; }
+#root .index-nav :is(.studio-desktop-nav a, .studio-nav-contact) { font-weight: 500 !important; letter-spacing: -.005em !important; }
 #root .index-nav .studio-nav-contact { transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
 #root .index-nav[data-tone=dark] { background: #111; color: #f5f5f3; }
 #root .index-nav[data-tone=dark] .index-nav-inner { border-bottom-color: rgb(255 255 255 / .2); }
@@ -78,7 +78,7 @@
 
 /* --- Buttons ------------------------------------------------------------- */
 #root .index-shell :is(.index-button, .studio-action, .work-button, .studio-service-pill, .studio-intro-cta, button.studio-text-link, .studio-links > button, .index-footer-bottom button, form button[type=submit]) {
-  font-weight: 500 !important; letter-spacing: -.01em !important;
+  font-weight: 500 !important; letter-spacing: -.005em !important;
   transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .15s var(--ease-out);
 }
 #root .index-shell :is(.index-button, .studio-action, .work-button, .studio-service-pill, .studio-intro-cta, button.studio-text-link, .studio-links > button):active { transform: scale(.975); }

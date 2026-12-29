@@ -24,3 +24,7 @@ One idea: quiet at rest, loud with attention. Each round was reviewed by a desig
 - **Behaviour change:** "Include visit details" is now unticked by default.
 - **After Brandon's comment ("too zoomed in"):** the headline and stroke are centred again at the Figma proportions, so the stroke reads as one paintbrush mark that runs dry. Phones use the same scattered photographs instead of cropped full-screen footage.
 - **Atlas and Studio:** `src/atlas.tsx` lets visitors walk the full Atlas (194 elements, 565 links) by following what comes before and after each one. The data is generated from the published package by `scripts/build-atlas-data.mjs`; touchpoint links come from its workflow templates. The Studio drawing in `src/scenes.tsx` can be rearranged and extended with what the Atlas says could follow.
+
+## Letter spacing
+
+Every negative `letter-spacing` was halved on December 29 (headings now sit between -.0125em and -.03em). The earlier values were tuned against Inter; Helvetica Neue is already tighter, so letters touched. Keep new headings at -.025em or looser.

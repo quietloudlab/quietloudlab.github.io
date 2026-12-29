@@ -44,7 +44,7 @@
 .studio-section-heading > a { font-size: 14px; }
 .studio-section-heading > span { font-size: 13px; }
 .studio-research-heading { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 32px 48px; text-align: left; }
-.studio-home .studio-research-heading h2 { font-family: inherit; font-size: clamp(32px, 3vw, 42px); line-height: 1.15; font-weight: 400; letter-spacing: -.035em; text-transform: none; margin: 0; }
+.studio-home .studio-research-heading h2 { font-family: inherit; font-size: clamp(32px, 3vw, 42px); line-height: 1.15; font-weight: 400; letter-spacing: -.0175em; text-transform: none; margin: 0; }
 .studio-research-heading .studio-question-controls { justify-content: flex-end; }
 .studio-research-footer { display: grid; grid-template-columns: 1fr 1.65fr; align-items: start; gap: 75px; margin-bottom: 44px; }
 .studio-research-footer > a { font-size: 14px; }
@@ -52,20 +52,20 @@
 .studio-research-intro p + p { margin-top: 24px; }
 .studio-section { margin-top: var(--editorial-space); }
 .studio-hero { padding: 100px 0 108px; text-align: center; }
-.studio-hero h1 { font-size: clamp(48px, 6.5vw, 96px); line-height: 1.02; letter-spacing: -.055em; max-width: 22ch; margin: 28px auto 32px; }
+.studio-hero h1 { font-size: clamp(48px, 6.5vw, 96px); line-height: 1.02; letter-spacing: -.0275em; max-width: 22ch; margin: 28px auto 32px; }
 .studio-hero-bottom { justify-content: center; }
 .studio-interior-hero .studio-hero-bottom > p { max-width: 660px; margin-inline: auto; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.5; }
 .studio-contact-page .studio-hero { padding-bottom: 80px; }
-.studio-page h2:not(.studio-section-heading h2) { letter-spacing: -.045em; }
+.studio-page h2:not(.studio-section-heading h2) { letter-spacing: -.0225em; }
 
 /* Keep the restored image-trail hero centered and active over the type. */
 .original-hero { min-height: calc(90svh - 72px); background: #f3f3f3; }
 .original-hero-inner { max-width: 1400px; padding: 80px var(--studio-gutter); }
-.studio-home .original-hero h1 { font-size: clamp(27px, 3.95vw, 58px); font-weight: 400; line-height: 1.15; letter-spacing: -.055em; text-wrap: balance; }
+.studio-home .original-hero h1 { font-size: clamp(27px, 3.95vw, 58px); font-weight: 400; line-height: 1.15; letter-spacing: -.0275em; text-wrap: balance; }
 .original-hero-bottom { margin-inline: var(--studio-gutter); padding: 20px 0 28px; border-top-color: #14141425; }
 .original-hero-cta { font-family: var(--editorial-mono); font-size: 12px; letter-spacing: .025em; padding-inline: 20px; background: #fff; }
 .studio-home-intro { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 30px; padding-block: var(--editorial-space); }
-.studio-home-intro > p:not(.studio-kicker) { font-size: clamp(28px, 3.2vw, 46px); line-height: 1.18; letter-spacing: -.035em; max-width: 960px; text-wrap: balance; }
+.studio-home-intro > p:not(.studio-kicker) { font-size: clamp(28px, 3.2vw, 46px); line-height: 1.18; letter-spacing: -.0175em; max-width: 960px; text-wrap: balance; }
 .studio-home-intro .studio-links { justify-content: center; }
 .studio-event { font-size: 14px; padding: 20px 0; margin-bottom: 64px; border-block: 1px solid var(--index-rule); }
 .studio-event > span { font-family: var(--editorial-mono); font-size: 11px; text-transform: none; letter-spacing: .02em; }
@@ -73,7 +73,7 @@
 .studio-projects { gap: 72px 28px; }
 .studio-projects > .work-card:nth-child(even) { margin-top: 76px; }
 .studio-projects-even > .work-card:nth-child(even) { margin-top: 0; }
-.studio-projects .work-project-name { font-size: 28px; letter-spacing: -.035em; }
+.studio-projects .work-project-name { font-size: 28px; letter-spacing: -.0175em; }
 .studio-projects .work-card h3 { font-size: 17px; line-height: 1.45; }
 .studio-projects .work-card .work-meta { font-family: var(--editorial-mono); font-size: 14px; line-height: 1.5; }
 .studio-full-link { border-radius: 0; border: 0; border-block: 1px solid var(--index-rule); padding-block: 22px; font-size: 15px; }
@@ -84,7 +84,7 @@
 /* Offers remain easy to scan, with an unmistakable open/close control. */
 .studio-services summary { grid-template-columns: 1fr 1.65fr 40px; padding-block: 34px; gap: 35px; }
 .studio-service-name { color: var(--index-muted); text-transform: none; letter-spacing: 0; }
-.studio-service-title { font-size: clamp(25px, 2.7vw, 39px); letter-spacing: -.04em; }
+.studio-service-title { font-size: clamp(25px, 2.7vw, 39px); letter-spacing: -.02em; }
 .studio-service-situation { max-width: 48ch; line-height: 1.45; }
 .studio-plus { border: 1px solid #aaa; border-radius: 50%; display: flex; align-items: center; justify-content: center; justify-self: end; width: 38px; height: 38px; line-height: 0; transition: background .2s; }
 .studio-plus svg { display: block; flex-shrink: 0; transform-origin: center; transform-box: fill-box; transition: transform .2s ease; }
@@ -95,7 +95,7 @@
 .studio-start-grid { gap: 44px; }
 .studio-start-grid article { padding-block: 30px; }
 .studio-start-grid .studio-start-featured { padding-top: 28px; }
-.studio-start-grid h3 { letter-spacing: -.04em; margin-top: 0; }
+.studio-start-grid h3 { letter-spacing: -.02em; margin-top: 0; }
 .studio-start-grid .studio-start-featured h3 { font-size: 40px; }
 .studio-start-grid p:not(.studio-kicker) { font-size: 17px; }
 .studio-links .studio-action, .studio-action { font-family: var(--editorial-mono); font-size: 12px; letter-spacing: .015em; text-transform: uppercase; min-height: 44px; padding: 12px 18px; }
@@ -108,7 +108,7 @@
 .studio-partnership-options article { padding-block: 26px; border-top: 1px solid var(--index-rule); }
 .studio-partnership-options article:first-child { padding-top: 0; border-top: 0; }
 .studio-partnership-options article:last-child { padding-bottom: 0; }
-.studio-partnership-options h3 { font-size: 25px; line-height: 1.2; letter-spacing: -.025em; margin: 0 0 12px; }
+.studio-partnership-options h3 { font-size: 25px; line-height: 1.2; letter-spacing: -.0125em; margin: 0 0 12px; }
 .studio-partnership-options p { font-size: 18px; line-height: 1.5; margin: 0 0 18px; }
 .studio-partnership-options button { font-size: 16px; }
 
@@ -133,20 +133,20 @@
 .studio-question-controls button { min-height: 44px; font-family: var(--editorial-mono); font-size: 11px; line-height: 1.5; letter-spacing: .015em; text-transform: uppercase; padding: 9px 14px; border: 1px solid var(--index-rule); border-radius: 2px; transition: background .2s, color .2s; }
 .studio-question-controls button[aria-pressed=true] { color: var(--index-paper); background: var(--index-ink); border-color: var(--index-ink); }
 .studio-question-controls button:hover:not([aria-pressed=true]) { border-color: var(--index-ink); color: var(--index-ink); }
-.studio-page .studio-question { font-family: inherit; font-size: clamp(34px, 4.7vw, 66px); line-height: 1.09; letter-spacing: -.04em; margin-block: 70px 24px; min-height: 2.4em; }
+.studio-page .studio-question { font-family: inherit; font-size: clamp(34px, 4.7vw, 66px); line-height: 1.09; letter-spacing: -.02em; margin-block: 70px 24px; min-height: 2.4em; }
 .studio-question-field { height: clamp(120px, 14vw, 210px); margin-block: 35px 50px; }
 .studio-band .studio-question-field circle { fill: #e3e3e3; }
 .studio-band .studio-question-field line { stroke: #a4a4a4; }
 .studio-question-links { padding-top: 28px; border-top: 1px solid var(--index-rule); }
 .studio-question-links a { font-size: 15px; }
-.studio-page .studio-statement { text-align: center; max-width: 1000px; margin: 60px auto; font-size: clamp(34px, 4.7vw, 66px); line-height: 1.09; letter-spacing: -.04em; text-wrap: balance; }
+.studio-page .studio-statement { text-align: center; max-width: 1000px; margin: 60px auto; font-size: clamp(34px, 4.7vw, 66px); line-height: 1.09; letter-spacing: -.02em; text-wrap: balance; }
 .studio-band .studio-process-drawing path { stroke: #eee; }
 .studio-band .studio-process-drawing path + path { stroke: #777; }
 .studio-process { margin-top: 50px; }
-.studio-process h3 { font-size: 28px; letter-spacing: -.025em; }
+.studio-process h3 { font-size: 28px; letter-spacing: -.0125em; }
 .studio-band .studio-modes svg { stroke: #c3c3c3; }
 .studio-band .studio-modes { padding-top: 32px; }
-.studio-band .studio-modes h3 { font-size: 42px; letter-spacing: -.045em; }
+.studio-band .studio-modes h3 { font-size: 42px; letter-spacing: -.0225em; }
 .studio-tool-feature.studio-band { margin-top: 130px; margin-bottom: 0; }
 .studio-tool-feature.studio-band .studio-software-media { order: 2; }
 .studio-collage { gap: 22px; }
@@ -156,7 +156,7 @@
 
 /* The same type scale and quiet metadata extend to the archive and cases. */
 .index-shell .work-heading { padding: 166px 0 80px; text-align: center; }
-.index-shell .work-heading h1 { font-size: clamp(64px, 9vw, 128px); line-height: 1; letter-spacing: -.06em; margin-block: 20px 32px; }
+.index-shell .work-heading h1 { font-size: clamp(64px, 9vw, 128px); line-height: 1; letter-spacing: -.03em; margin-block: 20px 32px; }
 .work-heading-bottom { display: flex; flex-direction: column; align-items: center; gap: 26px; }
 .index-shell .work-heading-bottom > p { font-size: 22px; max-width: 650px; line-height: 1.5; }
 .index-shell .work-filters { gap: 8px; padding-block: 14px; }
@@ -168,35 +168,35 @@
 .work-results-heading h2, .work-results-heading p { font-size: 11px; letter-spacing: .02em; }
 .index-shell .work-case-heading { padding-top: 125px; }
 .index-shell .work-case-heading > .work-eyebrow { margin-top: 64px; }
-.index-shell .work-case-heading h1 { font-size: clamp(48px, 6vw, 88px); line-height: 1.04; letter-spacing: -.05em; }
+.index-shell .work-case-heading h1 { font-size: clamp(48px, 6vw, 88px); line-height: 1.04; letter-spacing: -.025em; }
 .index-shell .work-case-summary { font-size: 22px; line-height: 1.5; }
 .index-shell .work-case-meta { margin-top: 44px; padding-block: 28px; }
 .work-result { padding-block: 36px; }
-.work-result > p { letter-spacing: -.025em; }
-.work-page .case-passage h2 { font-size: 25px; letter-spacing: -.035em; }
+.work-result > p { letter-spacing: -.0125em; }
+.work-page .case-passage h2 { font-size: 25px; letter-spacing: -.0175em; }
 .work-page .case-passage p { line-height: 1.65; }
-.index-shell .work-quote p { font-family: inherit; font-style: normal; font-weight: 400; letter-spacing: -.04em; }
+.index-shell .work-quote p { font-family: inherit; font-style: normal; font-weight: 400; letter-spacing: -.02em; }
 .index-shell .work-related-heading h2 { font-family: var(--editorial-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .045em; }
-.index-shell .work-inquiry h2 { font-size: clamp(34px, 4vw, 58px); letter-spacing: -.04em; }
+.index-shell .work-inquiry h2 { font-size: clamp(34px, 4vw, 58px); letter-spacing: -.02em; }
 
 /* Events, enquiries and the shared footer complete the site-wide system. */
 .speaking-content { padding-top: 150px; }
 .speaking-hub-hero { text-align: center; padding-block: 20px 60px; }
-.speaking-hub-hero h1 { font-size: clamp(48px, 6.5vw, 96px); line-height: 1.02; letter-spacing: -.055em; }
+.speaking-hub-hero h1 { font-size: clamp(48px, 6.5vw, 96px); line-height: 1.02; letter-spacing: -.0275em; }
 .speaking-hub-hero > p { margin-inline: auto; max-width: 680px; }
 .speaking-hub-hero .speaking-hero-links { justify-content: center; }
-.speaking-event-card h3 { font-size: clamp(30px, 3.4vw, 48px); letter-spacing: -.04em; }
+.speaking-event-card h3 { font-size: clamp(30px, 3.4vw, 48px); letter-spacing: -.02em; }
 .speaking-event-card { padding-block: 40px; }
-.speaking-content h1 { letter-spacing: -.05em; }
+.speaking-content h1 { letter-spacing: -.025em; }
 .speaking-content > .speaking-hire { margin-top: var(--editorial-space); }
-.speaking-hire h2 { color: inherit; font-size: clamp(36px, 4.6vw, 64px); letter-spacing: -.045em; }
+.speaking-hire h2 { color: inherit; font-size: clamp(36px, 4.6vw, 64px); letter-spacing: -.0225em; }
 .speaking-hire p, .speaking-hire dt { color: var(--index-muted); }
 .speaking-hire .index-button-solid { background: #f5f5f3; color: #111; border-color: #f5f5f3; }
 .speaking-hire .index-button:hover { background: #f5f5f3; color: #111; }
 .speaking-hire .index-button-solid:hover { background: #ccc; }
 .index-contact { margin-top: var(--editorial-space); padding-top: 48px; gap: 100px; }
-.index-contact h2, .studio-page .index-contact h2 { font-size: clamp(48px, 6.8vw, 96px); letter-spacing: -.055em; margin-top: 0; }
-.index-dispatch h3 { letter-spacing: -.035em; margin-top: 0; }
+.index-contact h2, .studio-page .index-contact h2 { font-size: clamp(48px, 6.8vw, 96px); letter-spacing: -.0275em; margin-top: 0; }
+.index-dispatch h3 { letter-spacing: -.0175em; margin-top: 0; }
 .index-shell .index-footer {
   --index-muted: #a7a7a7;
   --index-rule: #454545;
@@ -205,7 +205,7 @@
   background: #111; color: #f5f5f3;
 }
 .studio-footer-links { border: 0; padding-top: 0; }
-.studio-footer-links p { font-size: 24px; letter-spacing: -.025em; line-height: 1.25; }
+.studio-footer-links p { font-size: 24px; letter-spacing: -.0125em; line-height: 1.25; }
 .studio-footer-links > div { font-size: 15px; }
 .studio-footer-contact > div { line-height: 1.65; }
 .studio-footer-contact > span { margin-top: 12px; }
@@ -310,7 +310,7 @@
 .studio-footer-top .studio-footer-links > div:first-child { grid-column: auto; }
 .studio-footer-newsletter { min-width: 0; max-width: 380px; }
 .studio-footer-newsletter .index-newsletter { display: flex; flex-direction: column; gap: 16px; }
-.studio-footer-newsletter .index-newsletter > label { color: inherit; font-family: inherit; font-size: 18px; line-height: 1.3; text-transform: none; letter-spacing: -.025em; text-align: left; }
+.studio-footer-newsletter .index-newsletter > label { color: inherit; font-family: inherit; font-size: 18px; line-height: 1.3; text-transform: none; letter-spacing: -.0125em; text-align: left; }
 .studio-footer-newsletter input[type="email"] { min-width: 0; border: 1px solid #aaa; border-radius: 0; padding: 8px 10px; font-size: 14px; }
 .studio-footer-newsletter button { border: 1px solid #aaa; border-left: 0; border-radius: 0; color: inherit; background: transparent; padding: 8px 12px; font-size: 14px; }
 .studio-footer-newsletter button:hover { background: #333; }
