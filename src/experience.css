@@ -221,7 +221,7 @@ html.menu-open { overflow: hidden; }
 #root .index-shell .studio-footer-newsletter { grid-column: span 4; width: 100%; max-width: none; justify-self: stretch; }
 #root .index-shell .studio-footer-newsletter form { width: 100%; max-width: none; }
 #root .living-wordmark { position: relative; padding-top: clamp(40px, 6vw, 90px); }
-#root .living-wordmark::before { content: ''; position: absolute; left: calc(var(--x, .5) * 100%); bottom: -10%; width: 38%; height: 90%; translate: -50% 0; background: var(--loud); filter: blur(60px); border-radius: 50%; opacity: calc(var(--level, 0) * .5); }
+#root .living-wordmark::before { content: ''; position: absolute; left: calc(var(--x, .5) * 100%); bottom: -10%; width: 38%; height: 90%; translate: -50% 0; background: var(--loud); filter: blur(60px); border-radius: 50%; opacity: calc(var(--level, 0) * .16); }
 #root .living-wordmark svg { position: relative; display: block; overflow: visible; width: 100%; }
 #root .index-shell .index-footer .back-to-top { display: inline-flex; align-items: center; gap: 6px; min-height: 0 !important; height: auto; padding: 6px 0 !important; border: 0; background: none; color: inherit; cursor: pointer; }
 #root .index-shell .index-footer .back-to-top svg { transition: transform .3s var(--spring); } #root .index-shell .index-footer .back-to-top:hover svg { transform: translateY(-3px); }

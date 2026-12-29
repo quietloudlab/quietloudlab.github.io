@@ -227,10 +227,10 @@ export function useGlow<T extends HTMLElement>(options: Options = {}) {
   }, options);
 }
 
-/** Letters rise from the baseline like stems as attention passes. I and U, the liquid ones, also lean. */
+/** Letters lift slightly as attention passes; I and U, the liquid ones, lean a little. It never moves on its own. */
 export function LivingWordmark({ children }: { children: React.ReactNode }) {
   const letters = useRef<{ node: SVGPathElement; x: number; level: number; liquid: boolean }[]>([]);
-  const ref = useStage<HTMLDivElement>(({ level, x, w, arrive, t, still }, element) => {
+  const ref = useStage<HTMLDivElement>(({ level, x, w, still }, element) => {
     if (!letters.current.length) letters.current = [...element.querySelectorAll('path')].map(node => {
       const box = node.getBBox();
       return { node, x: (box.x + box.width / 2) / 246, level: 0, liquid: box.width < 5 };
@@ -238,13 +238,12 @@ export function LivingWordmark({ children }: { children: React.ReactNode }) {
     element.style.setProperty('--level', level.toFixed(3)); element.style.setProperty('--x', (x / w).toFixed(3));
     if (still) return;
     for (const letter of letters.current) {
-      const ripple = arrive > 0 && arrive < 1 ? bell(letter.x, arrive * 1.3 - .15, .1) : 0;
-      const lvl = Math.max(level * bell(letter.x, x / w, .1), ripple);
-      const s = 1 + lvl * .62 + (level > .02 ? .02 * level * Math.sin(t * 4 + letter.x * 20) : 0);
-      const lean = clamp((x / w - letter.x) * 8, -1, 1) * lvl * (letter.liquid ? 14 : 5);
+      const lvl = level * bell(letter.x, x / w, .14);
+      const s = 1 + lvl * .1;
+      const lean = clamp((x / w - letter.x) * 8, -1, 1) * lvl * (letter.liquid ? 3 : 0);
       letter.node.setAttribute('transform', `translate(${(21.43 * Math.tan(lean * Math.PI / 180)).toFixed(3)} ${(21.43 * (1 - s)).toFixed(3)}) skewX(${(-lean).toFixed(3)}) scale(1 ${s.toFixed(4)})`);
     }
-  }, { reach: 120, ghost: true });
+  }, { reach: 60 });
   return <div ref={ref} className="living-wordmark" aria-hidden="true">{children}</div>;
 }
 
