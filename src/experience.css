@@ -184,18 +184,9 @@ html.menu-open { overflow: hidden; }
 #root .index-shell .home-tools { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
 #root .index-shell .home-tools h2 { font-size: var(--t56); line-height: 1.06; margin: 0 0 22px; }
 #root .index-shell .home-tools p { max-width: 42ch; margin: 0 0 18px; color: var(--muted); }
-#root .atlas-sample { width: 100%; }
-#root .atlas-sample-layers { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-#root .index-shell :is(.atlas-sample-layers, .work-filters) button { min-height: 30px; height: 30px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 999px; background: none; color: inherit; font-size: 13px !important; font-weight: 500; letter-spacing: -.01em; cursor: pointer; transition: background-color .18s, color .18s, border-color .18s; }
-#root .index-shell :is(.atlas-sample-layers, .work-filters) button:hover { border-color: currentColor; background: none; color: inherit; }
-#root .index-shell :is(.atlas-sample-layers, .work-filters) button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
-#root .atlas-sample-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
-#root .atlas-sample-grid li { --layer: #e9e7f7; display: flex; flex-direction: column; min-height: 186px; padding: 14px; border-radius: 16px; background: var(--layer); transition: opacity .35s ease, transform .5s var(--spring), background-color .35s; }
-#root .atlas-sample-grid li[data-layer=Inbound] { --layer: #dcedf6; } #root .atlas-sample-grid li[data-layer=Internal] { --layer: #e6e0f6; } #root .atlas-sample-grid li[data-layer=Outbound] { --layer: #f8dfe6; } #root .atlas-sample-grid li[data-layer=Interactive] { --layer: #f9e4dc; }
-#root .atlas-sample-grid li[data-on=false] { opacity: .22; transform: scale(.95); background: #ececec; }
-#root .atlas-sample-grid small { font-size: 13px; color: rgb(20 20 20 / .62); }
-#root .atlas-sample-grid strong { margin-top: 34px; font-size: 18px; font-weight: 500; letter-spacing: -.02em; }
-#root .index-shell .atlas-sample-grid p { margin: 5px 0 0; max-width: none; font-size: 13px; line-height: 1.38; color: rgb(20 20 20 / .7); letter-spacing: -.005em; }
+#root .index-shell .work-filters button { min-height: 30px; height: 30px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 999px; background: none; color: inherit; font-size: 13px !important; font-weight: 500; letter-spacing: -.01em; cursor: pointer; transition: background-color .18s, color .18s, border-color .18s; }
+#root .index-shell .work-filters button:hover { border-color: currentColor; background: none; color: inherit; }
+#root .index-shell .work-filters button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
 
 /* --- Dark chapters rise into place as a sheet --- */
 @supports (animation-timeline: view()) {
@@ -315,8 +306,7 @@ html.menu-open { overflow: hidden; }
 #root .studio-loop path { fill: none; stroke: #8d8f94; stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .7s var(--ease-out); } #root .studio-loop path[data-on=true] { stroke-dashoffset: 0; }
 #root .studio-loop g { opacity: 0; transform: scale(.86); transition: opacity .3s, transform .55s var(--spring); } #root .studio-loop g[data-on=true] { opacity: 1; transform: none; }
 #root .studio-loop rect { fill: #2a2b2f; stroke: #75777d; stroke-width: 1.2; transition: stroke .4s; } #root .studio-loop g[data-now=true] rect { stroke: #fff; }
-#root .studio-loop g[data-kind=human] rect { fill: #f8dfe6; stroke: #f8dfe6; } #root .studio-loop g[data-kind=human] text { fill: #141414; } #root .studio-loop g[data-kind=ai] rect { fill: #cfc3f5; stroke: #cfc3f5; } #root .studio-loop g[data-kind=ai] text { fill: #141414; }
-#root .studio-loop g[data-kind=data] rect { fill: #d6ebf5; stroke: #d6ebf5; } #root .studio-loop g[data-kind=data] text { fill: #141414; }
+#root .studio-loop g[data-kind] rect { fill: var(--dim); stroke: var(--dim); } #root .studio-loop g[data-kind] text { fill: #141414; }
 #root .studio-loop text { font: 500 12px var(--font-sans); fill: #f5f5f3; letter-spacing: -.01em; } #root .studio-loop .studio-loop-kind { font-size: 10.5px; font-weight: 400; opacity: .66; }
 
 #root .index-shell .studio-collage { display: grid; grid-template-columns: 3fr 4fr 5fr; gap: var(--gap); align-items: end; margin: 0; }
@@ -455,11 +445,10 @@ html.menu-open { overflow: hidden; }
   #root .index-shell :is(.studio-partnership-options, .enquiry-details, .studio-evidence, .studio-service-body .studio-service-proofs) { grid-template-columns: 1fr; }
   #root .index-shell .studio-evidence figure > :is(img, video) { height: auto; } #root .index-shell .studio-evidence video { aspect-ratio: 1.2; }
   /* Choices become one row that scrolls, fading at the edge. */
-  #root .index-shell :is(.work-filters, .atlas-sample-layers, .research-choices.is-name) { display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--studio-gutter)); padding: 4px var(--studio-gutter); -webkit-mask-image: linear-gradient(90deg, #0000, #000 24px, #000 calc(100% - 48px), #0000); mask-image: linear-gradient(90deg, #0000, #000 24px, #000 calc(100% - 48px), #0000); } #root .index-shell :is(.work-filters, .atlas-sample-layers) button { flex: none; height: 36px; min-height: 36px; position: relative; } #root .index-shell :is(.work-filters, .atlas-sample-layers) button::before { content: ''; position: absolute; inset: -4px 0; } #root .index-shell .research-choices.is-name { gap: 22px; } #root .index-shell .research-choices.is-name button { flex: none; min-height: 44px; }
+  #root .index-shell :is(.work-filters, .research-choices.is-name) { display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--studio-gutter)); padding: 4px var(--studio-gutter); -webkit-mask-image: linear-gradient(90deg, #0000, #000 24px, #000 calc(100% - 48px), #0000); mask-image: linear-gradient(90deg, #0000, #000 24px, #000 calc(100% - 48px), #0000); } #root .index-shell .work-filters button { flex: none; height: 36px; min-height: 36px; position: relative; } #root .index-shell .work-filters button::before { content: ''; position: absolute; inset: -4px 0; } #root .index-shell .research-choices.is-name { gap: 22px; } #root .index-shell .research-choices.is-name button { flex: none; min-height: 44px; }
   #root .index-shell .index-browser-controls { display: block !important; } #root .index-shell .index-view-switch { display: none; }
   #root .index-shell :is(.index-button, .studio-action, .work-button, .closing .studio-links > button:first-child, form button[type=submit]) { height: 44px; min-height: 44px !important; padding: 0 20px !important; font-size: 14px !important; }
   #root .index-shell :is(.arrow-link, a.studio-text-link, .work-text-link, .studio-links > a:not(.index-button), .index-text-link)::before { inset: -10px -8px; }
-  #root .atlas-sample-grid { grid-template-columns: 1fr 1fr; } #root .atlas-sample-grid li { min-height: 168px; }
   #root .index-shell .is-full .research-choices button { display: block; font-size: 24px !important; } #root .index-shell .is-full .research-choices small { display: block; margin-bottom: 4px; font-size: 13px; }
   #root .index-shell .studio-question-field { height: 280px; }
   #root .index-shell .studio-collage { grid-template-columns: 1fr 1fr; } #root .index-shell .studio-collage figure:nth-child(n) { height: 190px; } #root .index-shell .studio-collage figure:last-child { grid-column: 1 / -1; height: 230px; order: -1; }
@@ -638,7 +627,6 @@ html.menu-open { overflow: hidden; }
 @media (max-width: 760px) { #root .partnership-drawing { height: 110px; margin-bottom: 0; } }
 /* Tools: say what it is, then show it. */
 @media (max-width: 1000px) { #root .index-shell .studio-tool-feature { grid-template-columns: minmax(0, 1fr); } #root .index-shell .studio-tool-feature .studio-software-media { order: 1; min-width: 0; } }
-@media (max-width: 760px) { #root .atlas-sample { min-width: 0; } #root .atlas-sample-grid { grid-template-columns: none; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: 44vw; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: calc(-1 * var(--studio-gutter)); padding-inline: var(--studio-gutter); scroll-padding-inline: var(--studio-gutter); } #root .atlas-sample-grid li { scroll-snap-align: start; } }
 #root .studio-loop svg { user-select: none; -webkit-user-select: none; touch-action: pan-y; } #root .studio-loop g { cursor: grab; } #root .studio-loop g[data-held=true] { cursor: grabbing; } #root .studio-loop path { transition: stroke-dashoffset .7s var(--ease-out), stroke .2s; } #root .studio-loop path[data-lit=true] { stroke: #fff; stroke-width: 2; }
 /* About */
 @media (min-width: 901px) { #root .index-shell .studio-founder-section > .studio-founder.studio-founder { display: contents; } #root .index-shell .studio-founder-section > .studio-founder h2 { grid-column: 1 / 7; } #root .index-shell .studio-founder-section > .studio-founder img { grid-column: 1 / 5; width: 100%; max-width: 380px; } #root .index-shell .studio-two-column.studio-founder-section > .studio-prose { grid-column: 7 / -1; align-self: start; margin-top: -5px; } }
@@ -675,3 +663,53 @@ html.menu-open { overflow: hidden; }
 #root .index-footer .visit-tip > [role=tooltip] { background: var(--ink-dark); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { #root .visit-tip > [role=tooltip] { transition: none; transform: none; } }
 #root .index-dialog .enquiry-modes { width: fit-content; max-width: 100%; } #root .index-dialog .enquiry-modes > button { white-space: nowrap; }
+
+/* --- The Atlas, walked: one element in the middle, what leads to it on the left, what follows on the right --- */
+#root [data-kind=ai] { --dim: #e2daf8; } #root [data-kind=human] { --dim: #d6e4f8; } #root [data-kind=system] { --dim: #e6e6e8; } #root [data-kind=data] { --dim: #f7e9c4; } #root [data-kind=constraint] { --dim: #f9d9d9; } #root [data-kind=touch] { --dim: #d5ecdf; }
+#root .index-shell .home-tools { grid-template-columns: 4fr 8fr; gap: clamp(32px, 4vw, 64px); } @media (min-width: 1181px) { #root .index-shell .home-tools h2 { font-size: min(2.9vw, 52px) !important; } }
+#root .atlas { min-width: 0; color: var(--ink); }
+#root .atlas ul, #root .atlas ol { list-style: none; margin: 0; padding: 0; }
+#root .index-shell .atlas-dimensions { display: flex; flex-wrap: wrap; gap: 6px; }
+#root .index-shell .atlas-dimensions button { height: 30px; min-height: 30px; padding: 0 11px; border: 1px solid var(--rule); border-radius: 999px; background: none; color: inherit; font-size: 13px !important; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; cursor: pointer; transition: background-color .2s, border-color .2s; }
+#root .index-shell .atlas-dimensions button:hover { border-color: currentColor; } #root .index-shell .atlas-dimensions button[aria-pressed=true] { background: var(--dim); border-color: var(--dim); }
+#root .atlas-dimensions sup { margin-left: 5px; font-size: 10px; font-weight: 400; opacity: .6; vertical-align: 4px; line-height: 0; }
+#root .atlas-stage { --flow: across; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 264px) minmax(0, 1fr); column-gap: clamp(36px, 4.4vw, 64px); align-items: center; height: 372px; margin-top: 18px; }
+#root .atlas-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#root .atlas-lines path { fill: none; stroke: rgb(20 20 20 / .24); stroke-width: 1.2; stroke-dasharray: 1; animation: atlas-draw .5s calc(.12s + var(--i) * 25ms) var(--ease-out) backwards; transition: stroke .2s, stroke-width .2s; } #root .atlas-lines path[data-lit=true] { stroke: var(--ink); stroke-width: 1.8; }
+@keyframes atlas-draw { from { stroke-dashoffset: 1; } }
+#root .atlas-slot, #root .atlas-middle { position: relative; min-width: 0; }
+#root .atlas-side { position: relative; } #root .atlas-side ul { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; } #root .atlas-slot:last-child ul { align-items: flex-start; }
+#root .atlas-side small { position: absolute; right: 0; top: calc(100% + 10px); font-size: 12px; color: var(--muted); } #root .atlas-slot:last-child small { right: auto; left: 0; }
+#root .atlas li { min-width: 0; max-width: 100%; } #root .atlas-stage li { animation: atlas-in .42s calc(.06s + var(--i) * 30ms) var(--ease-out) backwards; }
+@keyframes atlas-in { from { opacity: 0; transform: translateY(6px); } }
+#root .index-shell .atlas-chip { position: relative; display: block; max-width: 100%; min-height: 32px; padding: 7px 12px; border: 0; border-radius: 9px !important; background: var(--dim); color: var(--ink); font-size: 13px; font-weight: 500; line-height: 18px; letter-spacing: -.01em; text-align: left; cursor: pointer; transition: box-shadow .2s, transform .3s var(--spring); }
+#root .atlas-chip::before { content: ''; position: absolute; inset: -6px 0; } #root .index-shell .atlas-chip[data-kind=touch] { border-radius: 18px !important; } #root .index-shell .atlas-chip[data-lit=true] { box-shadow: 0 0 0 1.5px var(--ink); }
+#root .atlas-card { position: relative; z-index: 1; min-height: 176px; display: flex; flex-direction: column; padding: 16px 18px 18px; border-radius: 16px; background: var(--dim); outline-offset: 3px; transition: background-color .3s; }
+#root .atlas-card small { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: rgb(20 20 20 / .64); } #root .atlas-card strong { margin-top: auto; padding-top: 30px; font-size: 23px; font-weight: 500; line-height: 1.1; letter-spacing: -.025em; }
+#root .index-shell .atlas-card p { margin: 7px 0 0; max-width: none; font-size: 14px; line-height: 1.4; color: rgb(20 20 20 / .74); }
+#root .atlas-rules { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 14px !important; } #root .index-shell .atlas-rules .atlas-chip { min-height: 24px; padding: 3px 8px; border-radius: 7px !important; font-size: 12px; } #root .atlas-rules .atlas-chip::before { inset: -3px 0; }
+#root .atlas-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; min-height: 58px; padding-top: 14px; border-top: 1px solid var(--rule); }
+#root .index-shell .atlas-why { flex: 1 1 0; margin: 0; max-width: 52ch; font-size: 14px; line-height: 1.42; color: var(--muted); animation: atlas-in .25s ease backwards; }
+#root .atlas-trail { display: flex; align-items: center; min-width: 0; } #root .atlas-trail li + li::before { content: ''; display: inline-block; vertical-align: middle; width: 14px; height: 1px; margin: 0 6px; background: rgb(20 20 20 / .3); } #root .atlas-trail li { display: flex; align-items: center; white-space: nowrap; }
+#root .index-shell .atlas-trail button { min-height: 24px; padding: 2px 0; border: 0; background: none; color: var(--muted); font-size: 13px; cursor: pointer; } #root .index-shell .atlas-trail button:is(:hover, [aria-current]) { color: var(--ink); }
+#root .atlas .atlas-index { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; min-height: 172px; margin-top: 14px; }
+#root .index-shell .atlas-index button { min-height: 28px; padding: 4px 9px; border: 0; border-radius: 8px !important; background: none; color: var(--muted); font-size: 13px; line-height: 20px; cursor: pointer; transition: background-color .2s, color .2s; } #root .index-shell .atlas-index button:is(:hover, [data-linked=true]) { color: var(--ink); background: rgb(20 20 20 / .05); } #root .index-shell .atlas-index button[aria-pressed=true] { background: var(--dim); color: var(--ink); }
+#root .index-shell .studio-tool-feature.is-atlas { grid-template-columns: 8fr 4fr; gap: clamp(32px, 4vw, 64px); }
+/* Studio: the map is yours once touched. */
+#root .studio-loop g:focus { outline: none; } #root .studio-loop g:is([data-chosen=true], :focus-visible) rect { stroke: #fff; stroke-width: 2.5; }
+#root .studio-inspector { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; min-height: 112px; margin-top: 10px; padding-top: 16px; border-top: 1px solid #ffffff24; color: #f5f5f3; } #root .index-shell .studio-inspector p { margin: 0; max-width: 62ch; font-size: 14px; line-height: 1.42; color: #b9b9b6; } #root .studio-inspector strong { margin-right: 6px; font-weight: 500; color: #f5f5f3; }
+#root .studio-next { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; } #root .index-shell .studio-next button { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 5px 11px 5px 8px; border: 0; border-radius: 9px !important; background: var(--dim); color: #141414; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; } #root .studio-inspector .studio-next svg { flex: none; width: 13px; height: 13px; padding: 0; } #root .index-shell .studio-next button:hover { background: #fff; }
+#root .studio-tools { flex: none; display: flex; gap: 16px; } #root .index-shell .studio-tools button { min-height: 24px; padding: 0; border: 0; background: none; color: #b9b9b6; font-size: 13px; cursor: pointer; } #root .index-shell .studio-tools button:hover { color: #fff; }
+@media (max-width: 1180px) { #root .index-shell :is(.home-tools, .studio-tool-feature.is-atlas) { grid-template-columns: minmax(0, 1fr); } #root .index-shell .studio-tool-feature.is-atlas .studio-software-media { order: 1; min-width: 0; } }
+@media (max-width: 700px) {
+  #root .index-shell .atlas-dimensions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--studio-gutter)); padding: 4px var(--studio-gutter); } #root .index-shell .atlas-dimensions button { flex: none; height: 36px; min-height: 36px; }
+  #root .atlas-stage { --flow: down; grid-template-columns: minmax(0, 1fr); height: auto; row-gap: 22px; } #root .atlas-lines { display: none; }
+  #root .atlas-slot { min-height: 80px; display: flex; flex-direction: column; justify-content: flex-end; } #root .atlas-slot:last-child { justify-content: flex-start; }
+  #root .atlas-side ul, #root .atlas-slot:last-child ul { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; } #root .atlas-side li:nth-child(n+5), #root .atlas-side small { display: none; } #root .index-shell .atlas-chip { min-height: 36px; padding-block: 9px; } #root .atlas-chip::before { inset: -4px 0; }
+  #root .atlas-middle::before, #root .atlas-middle::after { content: ''; position: absolute; left: 50%; width: 1px; height: 22px; background: rgb(20 20 20 / .3); } #root .atlas-middle::before { bottom: 100%; } #root .atlas-middle::after { top: 100%; }
+  #root .index-shell .atlas-rules .atlas-chip { min-height: 32px; padding: 7px 10px; }
+  #root .atlas-foot { flex-direction: column; gap: 10px; min-height: 108px; margin-top: 18px; } #root .index-shell .atlas-why { flex: none; } #root .atlas-trail { flex-wrap: wrap; }
+  #root .atlas .atlas-index { flex-wrap: nowrap; min-height: 0; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--studio-gutter)); padding-inline: var(--studio-gutter); } #root .atlas-index li { flex: none; } #root .index-shell .atlas-index button { min-height: 40px; white-space: nowrap; }
+  #root .studio-inspector { min-height: 190px; flex-direction: column; gap: 14px; padding-inline: 6px; } #root .index-shell .studio-next button { min-height: 38px; } #root .index-shell .studio-tools button { min-height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { #root .atlas-lines path, #root .atlas-stage li, #root .index-shell .atlas-why { animation: none; } }

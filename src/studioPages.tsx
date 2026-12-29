@@ -6,7 +6,8 @@ import { routeLocation } from './navigation';
 import { QuestionField } from './questionField';
 import { ModesDiagram, ServiceDrawing } from './glyphs';
 import { Lines, PracticeWave, prefersReduced } from './signal';
-import { AtlasSample, StudioLoop } from './scenes';
+import { AtlasMap } from './atlas';
+import { StudioLoop } from './scenes';
 import { HorizonLine, PartnershipDrawing } from './drawings';
 import { WorkGallery } from './workGallery';
 
@@ -119,7 +120,7 @@ export function ResearchPage({ navigate }: Pick<Props, 'navigate'>) {
 export function ToolsPage({ navigate, onEnquire }: Props) {
   return <>
     <Hero label="Open work" title={<>Tools to think with.<br />Things to build upon.</>}>We develop tools and frameworks from our own investigations. Here are two you can use to make sense of the AI experiences you’re designing.</Hero>
-    <section className="studio-tool-feature"><div className="studio-software-media"><AtlasSample /></div><div><p className="studio-kicker">An open framework by quietloudlab</p><h2>AI Interaction Atlas</h2><p>A shared vocabulary for describing how people and AI work together. The Atlas helps you connect human actions, AI capabilities, data and constraints, and make the decisions behind an experience explicit.</p><div className="studio-links"><a href="https://ai-interaction.com">Explore the Atlas</a><a href="https://github.com/quietloudlab/ai-interaction-atlas">View the open source</a></div></div></section>
+    <section className="studio-tool-feature is-atlas"><div className="studio-software-media"><AtlasMap index /></div><div><p className="studio-kicker">An open framework by quietloudlab</p><h2>AI Interaction Atlas</h2><p>A shared vocabulary for describing how people and AI work together. The Atlas helps you connect human actions, AI capabilities, data and constraints, and make the decisions behind an experience explicit.</p><div className="studio-links"><a href="https://ai-interaction.com">Explore the Atlas</a><a href="https://github.com/quietloudlab/ai-interaction-atlas">View the open source</a></div></div></section>
     <section className="studio-tool-feature studio-band"><div className="studio-software-media"><StudioLoop /></div><div><p className="studio-kicker">Working software by quietloudlab</p><h2>AI Interaction Studio</h2><p>A visual workspace that brings the Atlas into a working canvas. Map an experience with your team, examine the relationships behind it, and explore how the system could work differently.</p><div className="studio-links"><a href="https://studio.ai-interaction.com">Open Studio</a><WorkLink href="/work/ai-interaction-atlas" navigate={navigate}>Read the project story</WorkLink></div></div></section>
     <section className="studio-section studio-two-column"><h2>Bring the tools<br />into your work.</h2><div className="studio-prose"><p>We also use these tools in commissioned research, interaction design and team workshops. If your team needs help mapping a system or working through its decisions, we can do that together.</p><button className="arrow-link" onClick={() => onEnquire('I’d like help using the Atlas and Studio with my team.')}>Discuss your system</button></div></section>
   </>;

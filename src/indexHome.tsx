@@ -4,7 +4,7 @@ import { WORK_PROJECTS } from './workData';
 import { SERVICES, ResearchExplorer } from './studioPages';
 import { ServiceDrawing } from './glyphs';
 import { Lines } from './signal';
-import { AtlasSample } from './scenes';
+import { AtlasMap } from './atlas';
 import { OriginalHero } from './originalHero';
 
 export function IndexHome({ navigate, contact }: { navigate: (to: string) => void; onEnquire: (intent: string) => void; contact: ReactNode }) {
@@ -32,7 +32,7 @@ export function IndexHome({ navigate, contact }: { navigate: (to: string) => voi
     </section>
     <section className="studio-section home-tools" aria-labelledby="tools-heading">
       <div><h2 id="tools-heading"><Lines text="Tools to think with. Things to build upon." /></h2><p>A shared vocabulary for describing how people and AI work together. The Atlas helps you connect human actions, AI capabilities, data and constraints, and make the decisions behind an experience explicit.</p><WorkLink href="/tools" navigate={navigate} className="arrow-link">Use our tools</WorkLink></div>
-      <AtlasSample />
+      <AtlasMap />
     </section>
     {contact}
     </div>
