@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
+import { FrictionDiagram } from './glyphs';
+import { TemplateDrawing } from './drawings';
 import type { WorkFigure, WorkGalleryGroup, WorkProject } from './workData';
 import { WorkGallery } from './workGallery';
 
@@ -13,7 +15,7 @@ type StoryChapter = {
   sections: (StorySection | 'question' | 'investigation')[];
   align?: 'center' | 'left';
   // 'project' places the project's own gallery groups at this point.
-  gallery?: 'project' | { heading: string; columns?: 2 | 3; presentation?: 'scroll'; figures: FigureRef[] };
+  gallery?: 'project' | { heading: string; columns?: 2 | 3; presentation?: WorkGalleryGroup['presentation']; bleed?: boolean; figures: FigureRef[] };
 };
 type Story = { investigation: string; chapters: StoryChapter[]; closing: StorySection[] };
 
@@ -52,7 +54,7 @@ const STORIES: Record<string, Story> = {
   'lore': {
     investigation: 'Rediscover, rather than retrieve.',
     chapters: [
-      { sections: ['question'], gallery: { heading: 'The experience', figures: ['/images/lore/import-sequence.webp', { src: '/images/lore/screens-explore.webp', layout: 'half' }, { src: '/images/lore/screens-memory.webp', layout: 'half' }] } },
+      { sections: ['question'], gallery: { heading: 'The experience', bleed: true, figures: ['/images/lore/import-sequence.webp', { src: '/images/lore/screens-explore.webp', layout: 'half' }, { src: '/images/lore/screens-memory.webp', layout: 'half' }] } },
       { sections: ['investigation'], align: 'left', gallery: { heading: 'Research & framing', figures: [{ src: '/images/lore/prototype-anchors.webp', layout: 'wide' }, '/images/lore/mental-spaces.webp'] } },
       { sections: [{ id: 'structure', title: 'Library. Memory. Lore.', text: [
         'The product model gives personal and shared material different places. The Library is a person’s own collection. A Memory gathers the photos from one experience and the people who were part of it. Lore is the context those people add around it: stories, comments, audio, places and prompts. Personal collections stay personal, while everyone who was there can help reconstruct what an experience meant.',
@@ -62,7 +64,7 @@ const STORIES: Record<string, Story> = {
       { sections: [{ id: 'learning', title: 'An invitation needs to feel like one.', text: [
         'In a formative walkthrough, one participant read adding someone as tagging them, rather than inviting them into a shared space.',
         'It was a single observation, but it exposed a general problem. An unfamiliar participation model presented through a familiar control inherits that control’s meaning: adding a person looks like tagging, so people expect tagging. The model had to be legible in the interaction itself, through its language and sequence, rather than explained afterward.',
-      ] }], align: 'left', gallery: { heading: 'Interface & details', figures: [{ src: '/images/lore/light-dark-screens.webp', layout: 'full' }, { src: '/images/lore/light-dark-details.webp', layout: 'full' }] } },
+      ] }], align: 'left', gallery: { heading: 'Interface & details', bleed: true, figures: [{ src: '/images/lore/globe.webp', layout: 'full' }, { src: '/images/lore/light-dark-screens.webp', layout: 'half' }, { src: '/images/lore/light-dark-details.webp', layout: 'half' }] } },
     ],
     closing: [
       { id: 'next', title: 'What came next', text: 'The handoff gave the founder a product model, participation rules, an interactive Figma prototype and specific questions to carry into further development.' },
@@ -76,7 +78,7 @@ const STORIES: Record<string, Story> = {
       { sections: [{ id: 'recall', title: '01 · Designing for the conditions of recall', text: [
         'Dreams fade within minutes of waking, which is also when software is hardest to operate. Capture asks for no decisions: speak or type, save, go back to sleep. Titles, elements and questions arrive later, if at all.',
         'The voice screen is deliberately dim, and the whole screen stops a recording. An interruption keeps the words already recognized, and an unfinished dream can be resumed. If the microphone is declined or speech recognition is unavailable, writing is a complete path rather than a fallback.',
-      ] }], align: 'left', gallery: { heading: 'Capture at the edge of sleep', columns: 3, figures: ['/images/otherside/first-morning.webp', '/images/otherside/capture-chooser.webp', '/images/otherside/voice-listening.webp'] } },
+      ] }], align: 'left', gallery: { heading: 'Capture at the edge of sleep', columns: 3, presentation: 'sequence', bleed: true, figures: ['/images/otherside/first-morning.webp', '/images/otherside/capture-chooser.webp', '/images/otherside/voice-listening.webp'] } },
       { sections: [{ id: 'original', title: '02 · Preserving the original experience', text: [
         'A dream exists only in the dreamer’s account of it, so the record has to survive every later transformation. The voice transcript is kept verbatim beside the entry. Automatic cleanup is limited to capitalization and spacing; titles and elements must come from the dreamer’s own words, and any edit the dreamer makes stays exactly as they left it.',
         'Imports follow the same rule. Entries from another journal are committed only from text that can be verified against the source, and exports carry the original wording wherever an entry was edited. The design deliberately gives up fluent rewriting in exchange for fidelity.',
@@ -88,7 +90,7 @@ const STORIES: Record<string, Story> = {
       { sections: [{ id: 'agency', title: '04 · Preserving interpretive agency', text: [
         'Instead of interpreting a dream, Otherside asks one open question about a passage the app selects from the dreamer’s own words. The model writes the question but never supplies the quotation. Questions are checked against the current text and withheld when they can’t be grounded, including when a detail is uncertain or explicitly denied.',
         'The dreamer can answer, ask for another question or let one go. An answer stays with the dream as their reflection, and an optional evening notification can invite it. That a grounded question supports reflection better than an interpretation is the project’s design hypothesis; it has not yet been tested with people outside the project.',
-      ] }, { id: 'roles', title: 'Who does what', text: <OthersideRoles /> }], align: 'left', gallery: { heading: 'A question, not an interpretation', columns: 3, figures: ['/images/otherside/question.webp', '/images/otherside/answered.webp', '/images/otherside/reflect-elements.webp'] } },
+      ] }, { id: 'roles', title: 'Who does what', text: <OthersideRoles /> }], align: 'left', gallery: { heading: 'A question, not an interpretation', columns: 3, presentation: 'sequence', bleed: true, figures: ['/images/otherside/question.webp', '/images/otherside/answered.webp', '/images/otherside/reflect-elements.webp'] } },
       { sections: [{ id: 'privacy', title: '05 · Designing for privacy and ownership', text: [
         'People write their most honest material only into a container they trust, so privacy is treated as part of the dreamer’s agency rather than a settings screen. In the current build, transcription, titles, elements and questions are produced by Apple’s on-device speech and language models. The journal is stored on the device with complete file protection, and the app has no servers, accounts or analytics.',
         'Ownership is something the dreamer can exercise: a passcode or Face ID lock, full export as JSON, Markdown or PDF, and a single erase action. Interrupted recordings, failed saves and erasure were each treated as design problems, so that no path silently loses a dream or brings an erased one back.',
@@ -136,7 +138,7 @@ const STORIES: Record<string, Story> = {
   'postnl': {
     investigation: 'Start with the work.',
     chapters: [
-      { sections: ['question', 'investigation'], align: 'left', gallery: 'project' },
+      { sections: ['question', 'investigation'], align: 'left' },
       { sections: [{ id: 'learning', title: 'Find the friction before choosing a tool.', text: [
         'The opportunities clustered around four problems in the team’s work: knowledge fragmented across people and documents, analysis that became a bottleneck, difficulty demonstrating the value of the team’s work, and organizational learning loops that were slow to close.',
         'None of these is solved by a feature on its own. Each describes something the team could not yet do easily, which a capability might support. Workflow mapping and the Atlas let participants connect a human activity to a possible AI capability, the information it would require and the constraints on implementing it.',
@@ -203,7 +205,7 @@ function resolveGroup(project: WorkProject, gallery: StoryChapter['gallery']): W
     if (!found) { console.warn(`Case study figure not found: ${src}`); return []; }
     return [typeof ref === 'string' ? found : { ...found, layout: ref.layout }];
   });
-  return figures.length ? [{ heading: gallery.heading, columns: gallery.columns, presentation: gallery.presentation, figures }] : [];
+  return figures.length ? [{ heading: gallery.heading, columns: gallery.columns, presentation: gallery.presentation, bleed: gallery.bleed, figures }] : [];
 }
 
 export function CaseStory({ project }: { project: WorkProject }) {
@@ -212,6 +214,7 @@ export function CaseStory({ project }: { project: WorkProject }) {
   const renderSection = (section: StoryChapter['sections'][number]) => {
     if (section === 'question') return <section key="question" id="question" tabIndex={-1}><p className="case-question">{project.question}</p></section>;
     if (section === 'investigation') return <Section key="investigation" section={{ id: 'investigation', title: story.investigation, text: project.intervention }} />;
+    if (project.slug === 'postnl' && section.id === 'learning') return <Fragment key={section.id}><Section section={section} /><FrictionDiagram /></Fragment>;
     return <Section key={section.id} section={section} />;
   };
 
@@ -222,6 +225,7 @@ export function CaseStory({ project }: { project: WorkProject }) {
   let pending: ReactNode[] = [];
   story.chapters.forEach((chapter, i) => {
     pending.push(<div key={`passage-${i}`} className={`case-passage is-${chapter.align ?? 'center'}`}>{chapter.sections.map(renderSection)}</div>);
+    if (project.slug === 'postnl' && i === 0) pending.push(<TemplateDrawing key="templates" />);
     const resolved = resolveGroup(project, chapter.gallery);
     resolved.forEach((group, j) => { groups.push(group); before.push(j === 0 ? pending : []); });
     if (resolved.length) pending = [];
@@ -232,4 +236,30 @@ export function CaseStory({ project }: { project: WorkProject }) {
     {pending}
     <div className="case-passage is-left">{story.closing.map(section => <Section key={section.id} section={section} />)}</div>
   </div>;
+}
+
+/* Where you are in the story. It lives in the empty margin and steps aside for anything full width. */
+export function CaseIndex() {
+  const nav = useRef<HTMLElement>(null);
+  const [entries, setEntries] = useState<{ id: string; title: string }[]>([]);
+  const [current, setCurrent] = useState(-1);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const page = nav.current!.closest('.work-detail')!;
+    const sections = [...page.querySelectorAll<HTMLElement>('.case-passage section[id]')].filter(section => section.querySelector('h2'));
+    setEntries(sections.map(section => ({ id: section.id, title: section.querySelector('h2')!.textContent! })));
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const box = nav.current!.getBoundingClientRect();
+      const facts = page.querySelector('.case-project-details')!.lastElementChild!.getBoundingClientRect(), end = page.querySelector('.work-inquiry')!.getBoundingClientRect();
+      const wide = [...page.querySelectorAll('.work-gallery, .template-drawing, #roles')].some(node => { const rect = node.getBoundingClientRect(); return rect.top < box.bottom + 24 && rect.bottom > box.top - 24; });
+      setShown(facts.bottom < box.top - 24 && end.top > box.bottom + 24 && !wide);
+      setCurrent(sections.reduce((last, section, i) => section.getBoundingClientRect().top < window.innerHeight * .45 ? i : last, -1));
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(read); };
+    queue(); window.addEventListener('scroll', queue, { passive: true }); window.addEventListener('resize', queue);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); };
+  }, []);
+  return <nav ref={nav} className="case-index" data-on={shown} inert={!shown} aria-label="In this project">{entries.map((entry, i) => <button key={entry.id} type="button" aria-current={i === current ? 'location' : undefined} onClick={() => { const section = document.getElementById(entry.id)!; window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - 110, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); section.focus({ preventScroll: true }); }}>{entry.title}</button>)}</nav>;
 }

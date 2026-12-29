@@ -1,110 +1,91 @@
-import { useEffect } from 'react';
-import { motion, useReducedMotion, useSpring, useTransform, type MotionValue } from 'framer-motion';
+import { useRef } from 'react';
+import { bell, bloom, ease, mix, toward, useStage } from './signal';
 import './questionField.css';
 
-const POSITIONS = Array.from({ length: 100 }, (_, index) => index * 10 + 5);
-const BASELINE = 132;
-const SPRING = { stiffness: 90, damping: 25, mass: 1 };
-
-type Lobe = { center: number; width: number; height: number };
-type MovingLobe = { [Key in keyof Lobe]: MotionValue<number> };
-type Field = { lobes: MovingLobe[]; contribution: MovingLobe };
-
-// Editorial metaphors, not data. Each state uses the same marks and baseline.
+// Editorial metaphors, not data. Each question is answered by how the same marks behave:
+// 0 legible systems: attention raises stems and reveals what is connected to what.
+// 1 co-creativity: one curve is yours; the dashed one replies a moment later.
+// 2 collective intelligence: separate peaks gather around the point of attention.
+// 3 thoughtful work: restless marks settle and slow down.
 const PROFILES = [
-  { name: 'relationships', lobes: [{ center: 225, width: 105, height: 76 }, { center: 495, width: 100, height: 52 }, { center: 775, width: 110, height: 94 }], contribution: { center: 620, width: 150, height: 0 } },
-  { name: 'contributions', lobes: [{ center: 390, width: 155, height: 96 }, { center: 495, width: 100, height: 0 }, { center: 775, width: 110, height: 0 }], contribution: { center: 610, width: 155, height: 96 } },
-  { name: 'collective', lobes: [{ center: 350, width: 135, height: 65 }, { center: 500, width: 140, height: 98 }, { center: 650, width: 135, height: 75 }], contribution: { center: 610, width: 155, height: 0 } },
-  { name: 'clusters', lobes: [{ center: 235, width: 48, height: 52 }, { center: 505, width: 62, height: 98 }, { center: 775, width: 48, height: 72 }], contribution: { center: 610, width: 155, height: 0 } },
+  { name: 'relationships', values: [.22, .1, .62, .5, .1, .42, .78, .11, .78], links: 1, reply: 0, calm: 0 },
+  { name: 'contributions', values: [.36, .14, .74, .5, .1, 0, .78, .11, 0], links: 0, reply: 1, calm: 0 },
+  { name: 'collective', values: [.24, .1, .52, .5, .11, .7, .76, .1, .58], links: .6, reply: 0, calm: 0 },
+  { name: 'clusters', values: [.22, .16, .44, .5, .2, .6, .78, .16, .5], links: 0, reply: 0, calm: 1 },
 ];
 
-function useFieldSpring(target: number, reducedMotion: boolean | null) {
-  const value = useSpring(target, SPRING);
-  useEffect(() => {
-    if (reducedMotion) value.jump(target);
-    else value.set(target);
-  }, [target, reducedMotion, value]);
-  return value;
-}
-
-function useLobe(lobe: Lobe, reducedMotion: boolean | null): MovingLobe {
-  return {
-    center: useFieldSpring(lobe.center, reducedMotion),
-    width: useFieldSpring(lobe.width, reducedMotion),
-    height: useFieldSpring(lobe.height, reducedMotion),
-  };
-}
-
-function sampleLobe(x: number, lobe: MovingLobe) {
-  return lobe.height.get() * Math.exp(-Math.pow((x - lobe.center.get()) / lobe.width.get(), 2));
-}
-
-function sampleField(x: number, field: Field) {
-  return 4 + Math.max(...field.lobes.map(lobe => sampleLobe(x, lobe)));
-}
-
-function FieldMark({ x, field, contributionOpacity }: { x: number; field: Field; contributionOpacity: MotionValue<number> }) {
-  const top = useTransform(() => BASELINE - sampleField(x, field));
-  const contributionTop = useTransform(() => BASELINE - 4 - sampleLobe(x, field.contribution));
-  const radius = useTransform(() => 1.2 + Math.max(sampleField(x, field), sampleLobe(x, field.contribution)) / 38);
-
-  return <g>
-    <motion.line className="question-field-stem" x1={x} x2={x} y1={top} y2={BASELINE} />
-    <motion.line className="question-field-contribution" x1={x + 1.5} x2={x + 1.5} y1={contributionTop} y2={BASELINE} style={{ opacity: contributionOpacity }} />
-    <motion.circle cx={x} cy={140} r={radius} />
-  </g>;
-}
-
-function Relationship({ from, to, field }: { from: MovingLobe; to: MovingLobe; field: Field }) {
-  const path = useTransform(() => {
-    const x1 = from.center.get();
-    const x2 = to.center.get();
-    const y1 = BASELINE - sampleField(x1, field);
-    const y2 = BASELINE - sampleField(x2, field);
-    const arch = Math.max(8, Math.min(y1, y2) - 28);
-    return `M${x1} ${y1} C${x1 + (x2 - x1) / 3} ${arch} ${x2 - (x2 - x1) / 3} ${arch} ${x2} ${y2}`;
-  });
-  return <motion.path className="question-field-connection" d={path} />;
-}
-
-function RelationshipNode({ lobe, field }: { lobe: MovingLobe; field: Field }) {
-  const top = useTransform(() => BASELINE - sampleField(lobe.center.get(), field));
-  return <motion.circle className="question-field-node" cx={lobe.center} cy={top} r={3.2} />;
-}
-
-function ContributionTraces({ field }: { field: Field }) {
-  const first = useTransform(() => POSITIONS.map((x, i) => `${i ? 'L' : 'M'}${x} ${BASELINE - sampleField(x, field)}`).join(' '));
-  const second = useTransform(() => POSITIONS.map((x, i) => `${i ? 'L' : 'M'}${x} ${BASELINE - 4 - sampleLobe(x, field.contribution)}`).join(' '));
-  return <>
-    <motion.path className="question-field-trace" d={first} />
-    <motion.path className="question-field-trace question-field-trace-secondary" d={second} />
-  </>;
-}
-
 export function QuestionField({ focus }: { focus: number }) {
-  const profile = PROFILES[focus] ?? PROFILES[0];
-  const reducedMotion = useReducedMotion();
-  const first = useLobe(profile.lobes[0], reducedMotion);
-  const second = useLobe(profile.lobes[1], reducedMotion);
-  const third = useLobe(profile.lobes[2], reducedMotion);
-  const contribution = useLobe(profile.contribution, reducedMotion);
-  const relationships = useFieldSpring(focus === 0 || focus === 2 ? 1 : 0, reducedMotion);
-  const contributions = useFieldSpring(focus === 1 ? 1 : 0, reducedMotion);
-  const collective = useFieldSpring(focus === 2 ? 1 : 0, reducedMotion);
-  const field = { lobes: [first, second, third], contribution };
+  const index = PROFILES[focus] ? focus : 0;
+  const active = useRef(index);
+  active.current = index;
+  const state = useRef({ v: [...PROFILES[index].values], links: PROFILES[index].links, reply: PROFILES[index].reply, calm: PROFILES[index].calm, answer: .64, modes: [0, 1, 2, 3].map((i): number => i === index ? 1 : 0) });
+  const point = useRef(.5);
+  const ref = useStage<HTMLCanvasElement>(({ ctx, w, h, x, level, t, dt, arrive, still }, element) => {
+    if (!ctx) return;
+    const s = state.current, profile = PROFILES[active.current];
+    const pace = still ? 1e-4 : active.current === 3 ? 1.5 : .8;
+    s.v = s.v.map((v, i) => toward(v, profile.values[i], dt || 1, pace));
+    s.links = toward(s.links, profile.links, dt || 1, pace); s.reply = toward(s.reply, profile.reply, dt || 1, pace); s.calm = toward(s.calm, profile.calm, dt || 1, pace);
+    s.modes = s.modes.map((m, i) => toward(m, i === active.current ? 1 : 0, dt || 1, pace));
+    const [legible, together, gather] = s.modes;
+    const light = getComputedStyle(element).getPropertyValue('--field-ink').trim() === '#282828';
+    const ink = light ? '40,40,40' : '236,236,234';
+    const fx = x / w, grow = ease(arrive), base = h * .84, scale = h * .74;
+    const breathe = still ? 1 : 1 + .04 * Math.sin(t * Math.PI * 2 / 6);
+    const lobes = [0, 1, 2].map(i => ({
+      c: mix(mix(s.v[i * 3], fx, i === 0 ? together * level * .9 : 0), fx + (i - 1) * .085, gather * level * .82),
+      w: s.v[i * 3 + 1], h: s.v[i * 3 + 2] * (1 + gather * level * .22) * (1 - s.calm * level * .55),
+    }));
+    // The reply trails by about a quarter of a second, and never quite copies.
+    s.answer = toward(s.answer, mix(.64, Math.min(.9, Math.max(.1, lobes[0].c + (lobes[0].c > .62 ? -.2 : .2))), level), dt || 1, .75);
+    const reply = (px: number) => s.reply * (.58 + .2 * level) * bell(px, s.answer, .15);
+    const field = (px: number) => {
+      const restless = still ? 0 : s.calm * (1 - level) * .1 * Math.sin(px * 58 + t * 2.4) * Math.sin(px * 23 - t * 1.6);
+      const settled = s.calm * level * .72 * bell(px, fx, .2);
+      return grow * breathe * Math.max(.012, Math.max(...lobes.map(l => l.h * bell(px, l.c, l.w)), settled) + restless + legible * level * .34 * bell(px, fx, .055));
+    };
+    const X = (px: number) => px * w, Y = (v: number) => base - v * scale;
+    bloom(ctx, x, base - h * .24, Math.min(h * .95, w * .4), level * .85);
 
-  return <svg className="studio-question-field" data-theme={profile.name} viewBox="0 0 1000 155" preserveAspectRatio="none" aria-hidden="true">
-    <motion.g style={{ opacity: relationships }}>
-      <Relationship from={first} to={second} field={field} />
-      <Relationship from={second} to={third} field={field} />
-    </motion.g>
-    {POSITIONS.map(x => <FieldMark key={x} x={x} field={field} contributionOpacity={contributions} />)}
-    <motion.g style={{ opacity: contributions }}><ContributionTraces field={field} /></motion.g>
-    <motion.g style={{ opacity: collective }}><Relationship from={first} to={third} field={field} /></motion.g>
-    <motion.g style={{ opacity: relationships }}>
-      <RelationshipNode lobe={first} field={field} />
-      <RelationshipNode lobe={second} field={field} />
-      <RelationshipNode lobe={third} field={field} />
-    </motion.g>
-  </svg>;
+    const step = w < 600 ? 9 : 12;
+    ctx.lineWidth = 1;
+    for (let sx = step / 2; sx < w; sx += step) {
+      const px = sx / w, v = field(px), near = level * bell(px, fx, .12);
+      ctx.strokeStyle = `rgba(${ink},${.42 + .5 * near})`;
+      ctx.beginPath(); ctx.moveTo(sx, base); ctx.lineTo(sx, Y(v)); ctx.stroke();
+      const r = reply(px) * grow;
+      if (r > .02) { ctx.setLineDash([2, 4]); ctx.strokeStyle = `rgba(${ink},.55)`; ctx.beginPath(); ctx.moveTo(sx + 3, base); ctx.lineTo(sx + 3, Y(r)); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.fillStyle = `rgba(${ink},.95)`;
+      ctx.beginPath(); ctx.arc(sx, base + 13, 1 + Math.max(v, r) * 3.4, 0, 6.283); ctx.fill();
+    }
+    const curve = (fn: (px: number) => number, dash: number[], alpha: number) => {
+      if (alpha < .02) return;
+      ctx.setLineDash(dash); ctx.strokeStyle = `rgba(${ink},${alpha})`; ctx.lineWidth = 1.2; ctx.beginPath();
+      for (let sx = 0; sx <= w; sx += 5) { const y = Y(fn(sx / w)); if (sx) ctx.lineTo(sx, y); else ctx.moveTo(sx, y); }
+      ctx.stroke(); ctx.setLineDash([]);
+    };
+    curve(field, [], .85 * s.reply); curve(px => Math.max(.012, reply(px) * grow), [4, 5], .85 * s.reply);
+    const arc = (from: number, to: number, alpha: number) => {
+      const y1 = Y(field(from)), y2 = Y(field(to)), top = Math.max(6, Math.min(y1, y2) - h * .16);
+      ctx.strokeStyle = `rgba(${ink},${alpha})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(from), y1);
+      ctx.bezierCurveTo(X(mix(from, to, .33)), top, X(mix(from, to, .67)), top, X(to), y2); ctx.stroke();
+    };
+    const linked = s.links * grow;
+    if (linked > .02) {
+      arc(lobes[0].c, lobes[1].c, linked * (.3 + .5 * level)); arc(lobes[1].c, lobes[2].c, linked * (.3 + .5 * level));
+      if (level > .02) for (const lobe of lobes) if (Math.abs(lobe.c - fx) > .05) arc(fx, lobe.c, legible * level * .8);
+      ctx.fillStyle = `rgba(${ink},${linked})`;
+      for (const lobe of lobes) { ctx.beginPath(); ctx.arc(X(lobe.c), Y(field(lobe.c)), 3 + level * 1.5, 0, 6.283); ctx.fill(); }
+    }
+  }, { reach: 60, ghost: true, scroll: .35, deps: [index] });
+  const move = (next: number) => { point.current = Math.max(0, Math.min(1, next)); ref.nudge(point.current); const el = ref.current; el?.setAttribute('aria-valuenow', String(Math.round(point.current * 100))); };
+
+  return <canvas ref={ref} className="studio-question-field" data-theme={PROFILES[index].name} role="slider" tabIndex={0}
+    aria-label="Move your attention across the diagram" aria-valuemin={0} aria-valuemax={100} aria-valuenow={50}
+    onFocus={event => { if (event.currentTarget.matches(':focus-visible')) move(point.current); }}
+    onKeyDown={event => {
+      const by = { ArrowRight: .05, ArrowUp: .05, ArrowLeft: -.05, ArrowDown: -.05 }[event.key];
+      if (by) { event.preventDefault(); move(point.current + by); }
+      if (event.key === 'Home' || event.key === 'End') { event.preventDefault(); move(event.key === 'Home' ? 0 : 1); }
+    }} />;
 }

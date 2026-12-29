@@ -1,35 +1,77 @@
-import { Fragment, useEffect, useRef, useState, type MouseEvent } from 'react';
-import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
+import { Pause, Play } from 'lucide-react';
+import { DotField, setPaused, useGlow, usePaused } from './signal';
 import './originalHero.css';
 
 // Restored from the live quietloudlab homepage, with the current positioning.
 const HEADLINE = 'quietloudlab is an applied research and design studio.';
-const MEDIA = ['img0.png', 'img1.png', 'gif1.webm', 'img2.jpg', 'img3.jpg', 'gif2.webm', 'img4.png', 'img8.png', 'gif5.webm', 'img5.jpg', 'gif3.webm', 'img6.png', 'img9.png', 'img7.png', 'gif6.webm'];
-const VIDEOS = MEDIA.filter(file => file.endsWith('.webm'));
-const mediaPath = (file: string) => `/images/trail/${file}`;
-type TrailItem = { id: number; x: number; y: number; rotation: number; file: string };
+type Media = { file: string; ratio: number; video?: boolean };
+const MEDIA: Media[] = [
+  { file: 'gif5', ratio: 1, video: true }, { file: 'img2', ratio: 1 }, { file: 'img0', ratio: 1 }, { file: 'gif2', ratio: 1, video: true }, { file: 'img5', ratio: 4 / 3 },
+  { file: 'gif3', ratio: 9 / 16, video: true }, { file: 'img4', ratio: 1 }, { file: 'gif1', ratio: 1, video: true }, { file: 'img9', ratio: 1 }, { file: 'img3', ratio: 1 },
+  { file: 'gif6', ratio: 1, video: true }, { file: 'img6', ratio: 1 }, { file: 'img8', ratio: 1 }, { file: 'img7', ratio: 2048 / 1754 }, { file: 'img1', ratio: 1 },
+];
+const CLIPS = ['gif5', 'gif2', 'gif1', 'gif3', 'gif6'];
+const still = (file: string) => `/images/trail/${file}.webp`;
+const clip = (file: string) => `/images/trail/${file}.webm`;
+type TrailItem = { id: number; x: number; y: number; width: number; rotation: number; media: Media };
+
+// Placed clear of the words. Four are always on screen; every few seconds the oldest gives way to the next.
+const STILL: [number, number, number, number][] = [[.2, .19, 170, 2], [.52, .17, 220, 5], [.86, .26, 260, 0], [.7, .8, 300, 3], [.4, .85, 190, 4], [.93, .72, 170, 9]];
+
+function useDecoded(enabled: boolean) {
+  const ready = useRef(new Set<string>());
+  useEffect(() => {
+    if (!enabled) return;
+    let live = true;
+    void (async () => { for (const media of MEDIA) { if (!live) return; const image = new Image(); image.src = still(media.file); try { await image.decode(); ready.current.add(media.file); } catch { /* Never spawn it. */ } } })();
+    return () => { live = false; };
+  }, [enabled]);
+  return ready;
+}
+
+function PhoneFootage({ reduced, visible, paused }: { reduced: boolean; visible: boolean; paused: boolean }) {
+  const [index, setIndex] = useState(0);
+  const box = useRef<HTMLDivElement>(null);
+  const move = (by: number) => setIndex(current => (current + by + CLIPS.length) % CLIPS.length);
+  const start = useRef<number | null>(null);
+  useEffect(() => {
+    if (reduced || paused || !visible) return;
+    const timer = setTimeout(() => move(1), 2800);
+    return () => clearTimeout(timer);
+  }, [index, reduced, paused, visible]);
+  useEffect(() => {
+    box.current?.querySelectorAll('video').forEach(video => { if (Number(video.dataset.index) === index && visible && !reduced && !paused) void video.play().catch(() => {}); else video.pause(); });
+  }, [index, visible, reduced, paused]);
+  return <div ref={box} className="hero-footage" aria-hidden="true" onPointerDown={event => { start.current = event.clientX; }} onPointerMove={event => {
+    if (start.current !== null && Math.abs(event.clientX - start.current) > 44) { move(event.clientX < start.current ? 1 : -1); start.current = event.clientX; }
+  }} onPointerUp={() => { start.current = null; }} onPointerCancel={() => { start.current = null; }}>
+    {CLIPS.map((file, i) => {
+      const near = i === index || i === (index + 1) % CLIPS.length;
+      return <video key={file} data-index={i} data-on={i === index} src={near && !reduced ? clip(file) : undefined} poster={still(file)} muted loop playsInline preload={near ? 'auto' : 'none'} />;
+    })}
+  </div>;
+}
+
+let introduced = false;
 
 export function OriginalHero(_props: { navigate: (to: string) => void }) {
   const ref = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const lastPosition = useRef<{ x: number; y: number } | null>(null);
-  const nextId = useRef(0);
-  const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const reducedMotion = useReducedMotion();
+  const reduced = !!useReducedMotion();
+  const paused = usePaused();
   const visible = useInView(ref);
   const [mobile, setMobile] = useState(() => window.innerWidth < 768);
   const [trail, setTrail] = useState<TrailItem[]>([]);
-  const [videoIndex, setVideoIndex] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const headlineY = useTransform(scrollYProgress, [0, 1], [0, 80]);
-
-  useEffect(() => () => { if (idleTimer.current) clearTimeout(idleTimer.current); }, []);
-
-  const clearTrail = () => {
-    if (idleTimer.current) clearTimeout(idleTimer.current);
-    setTrail([]);
-    lastPosition.current = null;
-  };
+  const ready = useDecoded(!mobile);
+  const nextId = useRef(0), nextMedia = useRef(0);
+  const lastPoint = useRef<{ x: number; y: number; at: number } | null>(null);
+  const [placed, setPlaced] = useState<{ slot: number; media: Media; delay: number }[]>([]);
+  const slotCount = useRef(7);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const glow = useGlow<HTMLSpanElement>({ host: 'header', reach: 1 });
+  const [first] = useState(() => !introduced && !reduced);
+  useEffect(() => { introduced = true; }, []);
 
   useEffect(() => {
     const query = window.matchMedia('(max-width: 767px)');
@@ -38,49 +80,81 @@ export function OriginalHero(_props: { navigate: (to: string) => void }) {
     return () => query.removeEventListener('change', update);
   }, []);
 
+  // Nothing appears twice: skip what is on screen and the last two that left.
+  const onScreen = useRef<string[]>([]), gone = useRef<string[]>([]);
   useEffect(() => {
-    if (!visible || mobile || reducedMotion) {
-      setTrail([]);
-      lastPosition.current = null;
+    // Before the residents arrive, their pictures are already spoken for.
+    const now = [...(placed.length ? placed : [0, 2, 3, 5].map(slot => ({ media: MEDIA[STILL[slot][3]] }))), ...trail].map(item => item.media.file);
+    const left = onScreen.current.filter(file => !now.includes(file));
+    if (left.length) gone.current = [...gone.current, ...left].slice(-2);
+    onScreen.current = now;
+  }, [placed, trail]);
+  const pick = useCallback(() => {
+    for (let i = 0; i < MEDIA.length; i++) {
+      const candidate = MEDIA[nextMedia.current++ % MEDIA.length];
+      if (ready.current.has(candidate.file) && !onScreen.current.includes(candidate.file) && !gone.current.includes(candidate.file)) { onScreen.current = [...onScreen.current, candidate.file]; return candidate; }
     }
-  }, [visible, mobile, reducedMotion]);
+    return null;
+  }, [ready]);
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (visible && !reducedMotion) void video.play().catch(() => {});
-    else video.pause();
-  }, [visible, reducedMotion, mobile, videoIndex]);
-
-  const onMove = (event: MouseEvent<HTMLElement>) => {
-    if (mobile || reducedMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    if (idleTimer.current) clearTimeout(idleTimer.current);
-    idleTimer.current = setTimeout(clearTrail, 1600);
-    const previous = lastPosition.current;
-    if (previous && Math.hypot(event.clientX - previous.x, event.clientY - previous.y) < 150) return;
-    lastPosition.current = { x: event.clientX, y: event.clientY };
-    const bounds = event.currentTarget.getBoundingClientRect();
+  const spawn = useCallback((x: number, y: number, width: number, hold: number) => {
+    const media = pick();
+    if (!media) return;
     const id = nextId.current++;
-    const item = { id, x: event.clientX - bounds.left - 88, y: event.clientY - bounds.top - 88, rotation: Math.random() * 10 - 5, file: MEDIA[id % MEDIA.length] };
-    setTrail(current => [...current.slice(-8), item]);
+    const item = { id, x, y, width: media.ratio < .8 ? width * .72 : width, rotation: ((id * 37) % 9) - 4, media };
+    setTrail(current => [...current.slice(-7), item]);
+    timers.current.push(setTimeout(() => setTrail(current => current.filter(other => other.id !== id)), hold));
+  }, [pick]);
+
+  // The hero opens with evidence of making, before anyone touches it.
+  useEffect(() => {
+    if (mobile || reduced || paused || !visible) return;
+    const take = (slot: number, delay = 0) => ({ slot, delay, media: MEDIA[STILL[slot % STILL.length][3]] });
+    const begin = placed.length ? undefined : setTimeout(() => { setPlaced([0, 2, 3, 5].map((slot, i) => take(slot, i * .08))); }, first ? 650 : 0);
+    const repeat = setInterval(() => { if (document.hidden) return; const media = pick(); if (media) setPlaced(current => {
+      const busy = current.map(item => item.slot % STILL.length);
+      let slot = slotCount.current++; while (busy.includes(slot % STILL.length)) slot = slotCount.current++;
+      return [...current.slice(1), { slot, delay: 0, media }];
+    }); }, 2800);
+    return () => { clearTimeout(begin); clearInterval(repeat); };
+  }, [mobile, reduced, paused, visible, first]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  const onMove = (event: PointerEvent<HTMLElement>) => {
+    if (mobile || reduced) return;
+    const now = performance.now(), previous = lastPoint.current;
+    if (event.pointerType !== 'mouse' && !event.buttons) return;
+    const distance = previous ? Math.hypot(event.clientX - previous.x, event.clientY - previous.y) : 0;
+    if (previous && distance < 130) return;
+    lastPoint.current = { x: event.clientX, y: event.clientY, at: now };
+    if (!previous) return;
+    // Slow is small and quiet; fast is large and loud.
+    const speed = distance / Math.max(16, now - previous.at);
+    const bounds = event.currentTarget.getBoundingClientRect();
+    spawn(event.clientX - bounds.left, event.clientY - bounds.top, speed < .7 ? 160 : speed < 1.7 ? 220 : 300, 1500);
   };
 
-  return <header ref={ref} className="original-hero" aria-label="Introduction" onMouseMove={onMove} onMouseLeave={clearTrail}>
-    <div className="original-hero-media" aria-hidden="true">
-      {mobile ? reducedMotion
-        ? <img className="original-hero-mobile-media" src={mediaPath('img0.png')} alt="" />
-        : <video ref={videoRef} key={videoIndex} className="original-hero-mobile-media" src={mediaPath(VIDEOS[videoIndex])} poster={mediaPath('img0.png')} muted playsInline preload="metadata" onEnded={() => setVideoIndex(current => (current + 1) % VIDEOS.length)} />
-        : <AnimatePresence>{trail.map(item => <motion.div key={item.id} className="original-hero-trail-item" style={{ left: item.x, top: item.y, rotate: item.rotation }} initial={{ opacity: 0, scale: .95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .96 }} transition={{ duration: .25 }}>
-          {item.file.endsWith('.webm') ? <video src={mediaPath(item.file)} muted playsInline autoPlay loop /> : <img src={mediaPath(item.file)} alt="" decoding="async" />}
-        </motion.div>)}</AnimatePresence>}
-    </div>
+  return <header ref={ref} className="original-hero" aria-label="Introduction" onPointerMove={onMove} onPointerLeave={() => { lastPoint.current = null; }}>
+    {mobile ? <PhoneFootage reduced={reduced} visible={visible} paused={paused} /> : <>
+      <DotField />
+      <div className="original-hero-media" aria-hidden="true">
+        {reduced ? STILL.map(([x, y, width, index]) => <div key={index} className="original-hero-trail-item" style={{ left: `${x * 100}%`, top: `${y * 100}%`, width, translate: '-50% -50%', aspectRatio: MEDIA[index].ratio }}><img src={still(MEDIA[index].file)} alt="" /></div>)
+          : <><AnimatePresence>{placed.map(({ slot, media, delay }) => { const [x, y, width] = STILL[slot % STILL.length]; return <motion.div key={slot} className="original-hero-trail-item" style={{ left: `${x * 100}%`, top: `calc(50% + ${((y - .5) * 100).toFixed(1)}% * var(--spread, 1))`, width: `calc(clamp(120px, ${width / 14.4}vw, ${width * 1.2}px) * var(--tile, 1))`, aspectRatio: media.ratio, x: '-50%', y: '-50%' }}
+            initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1, transition: { duration: .6, delay, ease: [.2, .7, .2, 1] } }} exit={{ opacity: 0, filter: 'blur(10px)', transition: { duration: .6 } }}>
+            <img src={still(media.file)} alt="" />{media.video && <video src={clip(media.file)} poster={still(media.file)} muted playsInline autoPlay loop />}
+          </motion.div>; })}</AnimatePresence>
+          <AnimatePresence>{trail.map(item => <motion.div key={item.id} className="original-hero-trail-item" style={{ left: item.x - item.width / 2, top: item.y - item.width / item.media.ratio / 2, width: item.width, aspectRatio: item.media.ratio, rotate: item.rotation }}
+            initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1, transition: { duration: .26, ease: [.2, .7, .2, 1] } }} exit={{ opacity: 0, filter: 'blur(10px)', transition: { duration: .5 } }}>
+            <img src={still(item.media.file)} alt="" />{item.media.video && <video src={clip(item.media.file)} poster={still(item.media.file)} muted playsInline autoPlay loop />}
+          </motion.div>)}</AnimatePresence></>}
+      </div>
+    </>}
     <div className="original-hero-inner">
-      <motion.div className="original-hero-headline" style={{ y: reducedMotion ? 0 : headlineY }}>
-        <h1 className="hero-stroke-title" tabIndex={-1} aria-label={HEADLINE}>
-          <motion.span className="hero-stroke" aria-hidden="true" initial={{ opacity: reducedMotion ? 1 : 0 }} animate={{ opacity: 1 }} transition={{ duration: reducedMotion ? 0 : .8, ease: [.16, 1, .3, 1] }} />
-          <span className="hero-stroke-text" aria-hidden="true">{HEADLINE.split(' ').map((word, index) => <Fragment key={word}><span className="original-hero-word-mask"><motion.span initial={{ y: reducedMotion ? 0 : '14%', opacity: reducedMotion ? 1 : .4 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: reducedMotion ? 0 : .5, ease: [.16, 1, .3, 1], delay: reducedMotion ? 0 : index * .035 }}>{word}</motion.span></span>{' '}</Fragment>)}</span>
-        </h1>
-      </motion.div>
+      <h1 className="hero-stroke-title" tabIndex={-1}>
+        <span ref={glow} className="hero-stroke" data-first={first} aria-hidden="true" />
+        <span className="hero-stroke-text">{HEADLINE}</span>
+      </h1>
     </div>
+    {!reduced && <button type="button" className="hero-pause" aria-label={paused ? 'Play motion' : 'Pause motion'} onClick={() => setPaused(!paused)}>{paused ? <Play size={13} fill="currentColor" strokeWidth={0} /> : <Pause size={13} fill="currentColor" strokeWidth={0} />}</button>}
   </header>;
 }

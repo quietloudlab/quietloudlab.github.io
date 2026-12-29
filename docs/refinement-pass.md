@@ -10,3 +10,15 @@ All styling is in `src/refinement.css`, loaded last. Removing that import restor
 - **Dots:** a faint 22px field on the hero and the three service tiles only.
 - **Navigation:** inset hairline. The bar turns dark over dark chapters (`useNavTone` in `src/main.tsx`).
 - **Rhythm:** one gap between the contact invitation and the footer, not two.
+
+## Experience pass (three design reviews)
+
+One idea: quiet at rest, loud with attention. Each round was reviewed by a designer who saw only the running site. The review found 77, 40 and 36 improvements.
+
+- **Signal:** `src/signal.tsx` holds one 0 to 1 attention signal and one frame loop. Every drawing reads it: `glyphs.tsx`, `questionField.tsx`, `drawings.tsx`, the hero, the closing light and the footer wordmark.
+- **Styling:** `src/experience.css`, loaded last, in three passes.
+- **Navigation:** `src/navigation.ts` owns routes, view transitions and scroll memory.
+- **Round 1:** living drawings, art-directed covers, page transitions, closing scene, rebuilt case studies and contact form.
+- **Round 2:** hero never empty, accordion without jumps, less repeated photography, calmer case studies, tablet and phone layouts.
+- **Round 3:** openings for Research, About, Talks and Work, a contact light that grows with the message, a viewer that enlarges and pans, story index, redrawn PostNL canvases, one focus ring.
+- **Behaviour change:** "Include visit details" is now unticked by default.

@@ -92,7 +92,6 @@
 /* Project cards: same frame, same crop, caption on a shared baseline grid. */
 #root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) { gap: 20px; align-items: stretch; }
 #root .index-shell :is(.studio-projects, .work-index .work-grid) .work-card { margin: 0; overflow: hidden; transition: background-color .2s ease; }
-#root .index-shell :is(.studio-projects, .work-index .work-grid) .work-card:has(.work-card-link:hover) { background-color: var(--tile-hover); }
 #root .index-shell .work-index .work-card-link:hover { background: transparent; }
 #root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) .work-card .work-visual {
   width: calc(100% - var(--tile-inset) * 2); margin: var(--tile-inset) var(--tile-inset) 0;
