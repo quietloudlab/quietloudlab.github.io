@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { WorkLink, ProjectCard } from './work';
 import { WORK_PROJECTS } from './workData';
-import { SERVICES, ResearchExplorer } from './studioPages';
+import { SERVICES, ResearchExplorer, ServiceDrawing } from './studioPages';
 import { OriginalHero } from './originalHero';
 
 export function IndexHome({ navigate, contact }: { navigate: (to: string) => void; onEnquire: (intent: string) => void; contact: ReactNode }) {
@@ -20,7 +20,7 @@ export function IndexHome({ navigate, contact }: { navigate: (to: string) => voi
     </section>
     <section id="working-together" className="studio-section studio-home-practice" aria-labelledby="together-heading">
       <div><h2 id="together-heading">We help teams discover what their technology could enable people to do that isn’t possible today.</h2><WorkLink href="/practice" navigate={navigate} className="studio-text-link">How we work together</WorkLink></div>
-      <div className="studio-practice-paths">{SERVICES.map(service => <WorkLink key={service.id} href={`/practice#${service.id}`} navigate={navigate}><h3>{service.name}</h3><p>{service.title}</p></WorkLink>)}</div>
+      <div className="studio-practice-paths">{SERVICES.map(service => <WorkLink key={service.id} href={`/practice#${service.id}`} navigate={navigate}><ServiceDrawing kind={service.id} /><h3>{service.name}</h3><p>{service.title}</p></WorkLink>)}</div>
     </section>
     <section id="practice" className="studio-section studio-band" aria-labelledby="questions-heading">
       <ResearchExplorer navigate={navigate} compact heading={<h2 id="questions-heading">Research tracks</h2>} introduction={

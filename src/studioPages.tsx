@@ -13,7 +13,7 @@ export const SERVICES = [
   { id: 'workshops', name: 'Workshops & team learning', title: 'Expand what your team can imagine and create.', situation: 'Your team is working with unfamiliar technology and needs new ways of identifying opportunities, exploring possibilities or designing interactions.', description: 'We bring our research and design methods into practical learning experiences. Together, we investigate real questions, explore alternative futures and develop concepts your team can take forward.', outputs: ['Shared methods and understanding', 'New concepts, scenarios and opportunity areas', 'Specific directions for further experimentation'], proofs: [{ slug: 'postnl', label: 'Commissioned workshop' }, { slug: 'designing-with-futures', label: 'Public workshop' }], invitation: 'I’d like to plan a workshop to help my team identify opportunities and explore what we could create with unfamiliar technology.' },
 ];
 
-function ServiceDrawing({ kind }: { kind: string }) {
+export function ServiceDrawing({ kind }: { kind: string }) {
   return <svg className="studio-service-drawing" viewBox="0 0 160 68" aria-hidden="true">
     {kind === 'prototypes' ? <>
       <path d="M8 34 C42 34 48 10 78 10 S118 34 152 34" className="drawing-alternative" />

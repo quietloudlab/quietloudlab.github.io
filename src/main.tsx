@@ -19,6 +19,7 @@ import './studioAudit.css';
 import './workReferences.css';
 import './heroStroke.css';
 import './reviewTweaks.css';
+import './refinement.css';
 import { AlternativeNavigation, AlternativePractice } from './alternativePages';
 import { AlternativeLore } from './alternativeLore';
 import { pushRoute, routeHref, routeLocation } from './navigation';
@@ -564,6 +565,32 @@ const NewsletterForm = () => {
 
 // --- Sections ---
 
+/* The bar takes the tone of whatever is beneath it, so it never sits as a white strip on a dark chapter. */
+const DARK_CHAPTERS = '#main-content .studio-band, .index-footer';
+const useNavTone = (path: string) => {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const line = 30;
+      setDark([...document.querySelectorAll(DARK_CHAPTERS)].some(element => {
+        const { top, bottom } = element.getBoundingClientRect();
+        // The opening chapter starts just below the bar; treat it as already underneath.
+        return top <= (window.scrollY < 4 ? 64 : line) && bottom > line;
+      }));
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
+    schedule();
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); };
+  }, [path]);
+  return dark;
+};
+
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const nav = useRef<HTMLElement>(null);
@@ -576,8 +603,9 @@ const Navigation = () => {
     return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape); };
   }, [isOpen]);
   const path = usePath();
+  const dark = useNavTone(path);
   const items = [['Work', '/work'], ['Practice', '/practice'], ['Workshops', '/speaking'], ['Research', '/research'], ['About', '/about']];
-  return <nav className="index-nav" aria-label="Main" ref={nav}>
+  return <nav className="index-nav" data-tone={dark ? 'dark' : 'light'} aria-label="Main" ref={nav}>
     <div className="index-nav-inner"><div className="index-brand"><PageLink to="/" aria-label="quietloudlab home" onClick={() => setIsOpen(false)}><Logo dark /></PageLink></div>
       <div className="studio-desktop-nav">{items.map(([label, to]) => <PageLink key={to} to={to} aria-current={path.startsWith(to) ? 'page' : undefined}>{label}</PageLink>)}</div>
       <PageLink to="/contact" className="studio-nav-contact" onClick={() => setIsOpen(false)}>Work with us</PageLink>
