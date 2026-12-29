@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef, useId } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
-import { ArrowUp, CircleAlert, X, Check, Loader2, Users, Compass, Code2, Building2, Plus, type LucideIcon } from 'lucide-react';
+import { ArrowUp, CircleAlert, Info, X, Check, Loader2, Users, Compass, Code2, Building2, Plus, type LucideIcon } from 'lucide-react';
 import { submitForm } from './formSubmission';
 import { WorkPage } from './work';
 import { IndexHome } from './indexHome';
@@ -461,7 +461,25 @@ const CheckedField = ({ id, name, label, type = 'text', ...rest }: { id: string;
   </div>;
 };
 
-const VisitDetailsChoice = ({ id }: { id: string }) => <div className="studio-form-notice"><label htmlFor={id}><input id={id} type="checkbox" name="include_visit" value="yes" /><span>Include visit details to help us understand how you found us.</span></label></div>;
+// The words match what captureVisit() collects in attribution.ts; keep the two in step.
+const VisitDetailsChoice = ({ id }: { id: string }) => {
+  const box = useRef<HTMLSpanElement>(null);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: globalThis.PointerEvent) => { if (!box.current?.contains(event.target as Node)) setOpen(false); };
+    document.addEventListener('pointerdown', outside);
+    return () => document.removeEventListener('pointerdown', outside);
+  }, [open]);
+  return <div className="studio-form-notice">
+    <label htmlFor={id}><input id={id} type="checkbox" name="include_visit" value="yes" /><span>Include visit details to help us understand how you found us.</span></label>
+    <span ref={box} className="visit-tip" onPointerEnter={event => { if (event.pointerType === 'mouse') setOpen(true); }} onPointerLeave={event => { if (event.pointerType === 'mouse') setOpen(false); }}>
+      <button type="button" aria-label="What visit details include" aria-describedby={`${id}-tip`} onClick={() => setOpen(true)} onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}
+        onKeyDown={event => { if (event.key === 'Escape' && open) { event.preventDefault(); event.stopPropagation(); setOpen(false); } }}><Info size={15} strokeWidth={1.75} aria-hidden="true" /></button>
+      <span id={`${id}-tip`} role="tooltip" data-open={open}>The first page you opened, the site you came from, when you arrived and any campaign labels in the link you followed.</span>
+    </span>
+  </div>;
+};
 
 // Hidden from keyboard users and screen readers; discourage browser autofill.
 // Keep it in FormData so the JSON payload actually reaches Formspark's check.
