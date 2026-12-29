@@ -57,11 +57,9 @@ html.menu-open { overflow: hidden; }
   position: relative; isolation: isolate; overflow: hidden; background: var(--ink); border: 1px solid var(--ink); color: #fff; border-radius: 999px; text-decoration: none;
 }
 #root .index-shell :is(.studio-band, .index-footer) :is(.index-button, .studio-action, .work-button, .studio-links > button, form button[type=submit]), #root .index-nav[data-tone=dark] .studio-nav-contact { background: var(--ink-dark); border-color: var(--ink-dark); color: var(--ink); }
-#root .index-shell :is(.index-button, .studio-action, .work-button, .closing .studio-links > button:first-child, form button[type=submit])::before, #root .index-nav .studio-nav-contact::before {
-  content: ''; position: absolute; inset: -40% -10%; z-index: -1; background: var(--loud); filter: blur(7px); opacity: 0; transform: translateX(-22%); transition: opacity .9s ease, transform .9s var(--spring);
-}
-#root .index-shell :is(.index-button, .studio-action, .work-button, .closing .studio-links > button:first-child, form button[type=submit]):not(:disabled):is(:hover, :focus-visible)::before, #root .index-nav .studio-nav-contact:is(:hover, :focus-visible)::before { opacity: 1; transform: none; transition-duration: .18s, .6s; }
-#root .index-shell :is(.index-button, .studio-action, .work-button, .closing .studio-links > button:first-child, form button[type=submit]):not(:disabled):is(:hover, :focus-visible), #root .index-nav .studio-nav-contact:is(:hover, :focus-visible) { color: #fff; background: #5a1a86; border-color: transparent; }
+/* Hover is one plain step in tone, never colour. */
+#root .index-shell :is(.index-button, .studio-action, .work-button, form button[type=submit]):not(:disabled):is(:hover, :focus-visible), #root .index-nav .studio-nav-contact:not(:disabled):is(:hover, :focus-visible) { background: #3d3d3d; border-color: #3d3d3d; color: #fff; }
+#root .index-shell :is(.studio-band, .index-footer) :is(.index-button, .studio-action, .work-button, .studio-links > button, form button[type=submit]):not(:disabled):is(:hover, :focus-visible), #root .index-nav[data-tone=dark] .studio-nav-contact:not(:disabled):is(:hover, :focus-visible) { background: #d4d4d0; border-color: #d4d4d0; color: var(--ink); }
 #root .index-shell :is(.arrow-link, a.studio-text-link, .work-text-link, .studio-links > a:not(.index-button), .index-text-link) {
   display: inline-flex; align-items: center; gap: 7px; position: relative; width: fit-content; min-height: 0 !important; height: auto; padding: 4px 0 !important; margin: 0; border: 0; background: none; color: inherit;
   font: inherit; font-size: 14px !important; font-weight: 500 !important; line-height: 1.4 !important; letter-spacing: -.01em; text-decoration: none; cursor: pointer; border-radius: 6px;
@@ -663,7 +661,7 @@ html.menu-open { overflow: hidden; }
   #root .hero-stroke { scale: 1; }
 }
 
-#root .index-shell :is(.speaking-hire .index-button:not(.index-button-solid), .studio-contact-grid .studio-links > button) { background: none; border: 1px solid rgb(20 20 20 / .3); color: var(--ink); border-radius: 999px; }
+#root .index-shell :is(.speaking-hire .index-button:not(.index-button-solid), .studio-contact-grid .studio-links > button) { background: none; border: 1px solid rgb(20 20 20 / .3); color: var(--ink); border-radius: 999px; } #root .index-shell :is(.speaking-hire .index-button:not(.index-button-solid), .studio-contact-grid .studio-links > button):is(:hover, :focus-visible) { background: rgb(20 20 20 / .06); border-color: var(--ink); color: var(--ink); }
 #root .index-shell .speaking-content > .speaking-hire { display: grid; grid-template-columns: 7fr 5fr; gap: var(--gap); margin: var(--space-l) 0 0; padding: 0; background: none; color: var(--ink); border: 0; align-items: start; } #root .index-shell .speaking-hire dl { margin: 0; border-bottom: 1px solid var(--rule); } #root .index-shell .speaking-hire dl > div { display: flex; justify-content: space-between; padding: 16px 0; border-top: 1px solid var(--rule); font-size: 15px; } #root .index-shell:has(.speaking-content > .speaking-hire) .index-footer { margin-top: var(--space-l) !important; border: 0; }
 @media (max-width: 760px) { #root .index-shell .speaking-content > .speaking-hire { grid-template-columns: 1fr; gap: 32px; } }
 #root .index-shell .closing .studio-links > button + button { background: none; border: 1px solid rgb(245 245 243 / .4); color: inherit; border-radius: 999px; transition: background-color .2s, color .2s; } #root .index-shell .closing .studio-links > button + button:hover { background: var(--ink-dark); color: var(--ink); }
