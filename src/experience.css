@@ -132,6 +132,7 @@ html.menu-open { overflow: hidden; }
 /* Live diagrams stand in for artwork where the work was a conversation. */
 #root .work-visual-diagram { display: flex; flex-direction: column; container-type: inline-size; }
 #root .index-shell .work-visual-diagram.is-postnl { background: #ececea; color: var(--ink); }
+#root .index-shell .work-visual-diagram.is-bridge { background: #e6e9ee; color: var(--ink); }
 #root .index-shell .work-visual-diagram.is-pathology { background: #17171a; color: var(--ink-dark); }
 #root .work-diagram { flex: 1; width: 100%; min-height: 0; display: block; }
 #root .work-diagram-steps { display: flex; justify-content: space-between; gap: 16px; padding: 0 22px 18px; font-size: 13px; letter-spacing: -.005em; opacity: .7; }

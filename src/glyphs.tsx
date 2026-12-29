@@ -131,6 +131,32 @@ export function UpstreamDiagram() {
   return <canvas ref={ref} className="work-diagram" />;
 }
 
+/* The Bridge: requests reach out from one side; only an accepted one becomes a crossing. Position never means rank. */
+export function ConnectionDiagram() {
+  const ref = useStage<HTMLCanvasElement>(({ ctx, w, h, level, t, arrive, still }) => {
+    if (!ctx) return;
+    const grow = ease(arrive), left = w * .12, right = w * .88, top = h * .14, tall = h * .66, r = Math.max(4, w / 170);
+    const buyers = [.2, .5, .8], firms = [0, 1, 2, 3, 4, 5, 6];
+    const cycle = still ? 0 : Math.floor(t / 8), beat = still ? 1 : (t % 8) / 8;
+    // Each cycle deals the same businesses into new places.
+    const place = (n: number, turn: number) => (n * 3 + turn * 2) % 7;
+    const settle = ease(clamp(beat * 5)), fade = still ? 1 : 1 - clamp((beat - .92) / .08);
+    const firmY = (n: number) => top + tall * mix(place(n, Math.max(0, cycle - 1)), place(n, cycle), settle) / 6;
+    const from = top + tall * buyers[cycle % 3], matches = [0, 2, 5].map(n => (n + cycle) % 7), accepted = matches[cycle % 3];
+    const curve = (n: number, p: number): [number, number] => { const s = p * p * (3 - 2 * p); return [mix(left, right, p), mix(from, firmY(n), s) - Math.sin(p * Math.PI) * h * .05]; };
+    ctx.lineCap = 'round';
+    const trace = (n: number, until: number) => { ctx.beginPath(); for (let i = 0; i <= 90 * until; i++) { const [px, py] = curve(n, i / 90); if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); } ctx.stroke(); };
+    const reach = still ? 1 : ease(clamp((beat - .03) / .2)), join = still ? 1 : ease(clamp((beat - .34) / .16));
+    ctx.lineWidth = Math.max(1.2, w / 700); ctx.setLineDash([2, 7]); ctx.strokeStyle = `rgba(20,20,20,${.6 * fade * grow})`;
+    matches.forEach(n => trace(n, reach)); ctx.setLineDash([]);
+    if (join > 0) { ctx.lineWidth = Math.max(1.8, w / 420) * (1 + level * .4); ctx.strokeStyle = `rgba(20,20,20,${.92 * fade * grow})`; trace(accepted, join); }
+    const dot = (px: number, py: number, solid: boolean) => { ctx.beginPath(); ctx.arc(px, py, r * grow, 0, 6.283); ctx.fillStyle = solid ? '#141414' : '#e6e9ee'; ctx.fill(); ctx.lineWidth = 1.3; ctx.strokeStyle = 'rgba(20,20,20,.9)'; ctx.stroke(); };
+    buyers.forEach((b, i) => dot(left, top + tall * b, i === cycle % 3));
+    firms.forEach(n => dot(right, firmY(n), n === accepted && join > .95 && fade > .5));
+  }, { host: 'a, figure', reach: 1 });
+  return <canvas ref={ref} className="work-diagram" />;
+}
+
 /* The four kinds of friction, as knots on one line. The one you attend to comes undone. */
 const FRICTION = ['Knowledge fragmented across people and documents', 'Analysis that became a bottleneck', 'Difficulty demonstrating the value of the team’s work', 'Learning loops that were slow to close'];
 export function FrictionDiagram() {

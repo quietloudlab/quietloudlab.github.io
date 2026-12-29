@@ -32,7 +32,7 @@ export type WorkProject = {
   period: string;
   role: string;
   needs: WorkNeed[];
-  visual: 'image' | 'postnl' | 'pathology';
+  visual: 'image' | 'postnl' | 'pathology' | 'bridge';
   image?: string;
   imageWidth?: number;
   imageHeight?: number;
@@ -361,6 +361,19 @@ export const WORK_PROJECTS: WorkProject[] = [
     video: '/images/work/canvas-clustering.mp4', related: ['designing-with-futures', 'ai-interaction-atlas'],
   },
   {
+    slug: 'the-bridge', result: 'A live directory connecting certified small businesses with buyers across 16 North Central Texas counties, without ranking anyone.', name: 'The Bridge',
+    title: 'Helping businesses get found without deciding who wins.',
+    summary: 'The Bridge connects certified small businesses with the buyers looking for them. We designed and built a platform where AI helps people find each other, and people make every decision that follows.',
+    credit: 'quietloudlab, with CrossRoads IT Group · For the North Central Texas Regional Certification Agency (NCTRCA)', type: 'Product design & development', period: '2026 · Live',
+    role: 'Workshop design & facilitation, product & interaction design, lead development', needs: ['product', 'experience'],
+    visual: 'bridge', caption: 'How a connection forms: a buyer describes a need, matching businesses appear in no particular order, and contact details are shared only when a business accepts.',
+    question: 'How can AI help a buyer find the right business without quietly choosing one for them?',
+    intervention: 'NCTRCA certifies small businesses across North Central Texas. Certification establishes that a business qualifies, but it doesn’t help a buyer discover it. I planned and facilitated working sessions with NCTRCA’s staff, prime contractors and business owners to understand how the two sides find each other today. I then mapped a journey for each group, prototyped the whole platform in low fidelity, and led its design and development.',
+    outcome: 'The Bridge is live, with profiles, natural-language search, connection requests, a cited question-and-answer assistant and tools for NCTRCA’s staff.',
+    outputs: ['Discovery workshops & user journeys', 'Interaction design & design system', 'Production web platform', 'Natural-language search & cited assistant', 'Administration tools for NCTRCA staff'],
+    cta: 'Design a product people on every side can trust', sources: [{ label: 'Visit The Bridge', url: 'https://bridge.nctrca.org' }], related: ['ai-interaction-atlas', 'lore'],
+  },
+  {
     slug: 'postnl', result: 'Mapped workflow friction and selected AI opportunities and next steps with the team.', name: 'PostNL', title: "Exploring what AI could enable a design team to do.",
     summary: "We combined a masterclass and applied workshop to investigate how AI could support the everyday work of PostNL’s service-design team.",
     credit: 'quietloudlab · For PostNL', type: 'Team learning & workflow discovery', period: 'September 2026',
@@ -508,7 +521,7 @@ export type ResearchTrack = { id: string; name: string; question: string; detail
 // Research tracks connect independent research to commissioned and prior work.
 // Each case study links back to the tracks that list it.
 export const RESEARCH_TRACKS: ResearchTrack[] = [
-  { id: 'legible-systems', name: 'Legible systems', question: 'How can people understand and meaningfully influence the intelligent systems they rely on?', detail: 'We explore ways to make a system’s behavior, assumptions and responsibilities visible to the people working with it.', projects: ['ai-interaction-atlas', 'sugar-creek', 'pathology'] },
+  { id: 'legible-systems', name: 'Legible systems', question: 'How can people understand and meaningfully influence the intelligent systems they rely on?', detail: 'We explore ways to make a system’s behavior, assumptions and responsibilities visible to the people working with it.', projects: ['ai-interaction-atlas', 'the-bridge', 'sugar-creek', 'pathology'] },
   { id: 'human-ai-co-creativity', name: 'Human–AI co-creativity', question: 'How can intelligent systems expand creative capabilities while preserving human judgment, authorship and control?', detail: 'We investigate how people explore, contribute and make decisions together when computational systems become part of the process.', projects: ['collaboration-canvas', 'ai-interaction-atlas'] },
   { id: 'collective-intelligence', name: 'Collective intelligence & co-creation', question: 'How can technology expand what groups are capable of understanding and creating together?', detail: 'We explore how groups combine knowledge, negotiate differences and create together, and how technology can support that process without flattening individual perspectives.', projects: ['designing-with-futures', 'collaboration-canvas', 'lore'] },
   { id: 'tools-for-thoughtful-work', name: 'Tools for thoughtful work', question: 'What new ways of thinking, learning and reflecting could technology make possible?', detail: 'We make tools and prototypes to investigate how technology can support attention, interpretation and shared understanding.', projects: ['otherside-journal', 'lore', 'postnl'] },
