@@ -98,3 +98,7 @@
 /* Pale product screenshots need an edge against the page. */
 #root .work-gallery-grid img[src*="images/bridge/"] { outline: 1px solid rgb(17 17 17 / .1); outline-offset: -1px; }
 @media (min-width: 900px) { #root .work-gallery-grid figure:has(img[src*="bridge/profile"]) { width: 100%; max-width: 720px; justify-self: center; } }
+#root .index-shell .connection-figure { margin: 40px 0 0; }
+#root .index-shell .connection-figure .work-visual { width: 100%; height: clamp(240px, 26vw, 360px); aspect-ratio: auto; }
+#root .index-shell .connection-figure figcaption { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+#root .index-shell .work-case-figure .work-visual.work-visual-image.work-visual-the-bridge { aspect-ratio: 2400 / 1252; }

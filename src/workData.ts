@@ -32,7 +32,7 @@ export type WorkProject = {
   period: string;
   role: string;
   needs: WorkNeed[];
-  visual: 'image' | 'postnl' | 'pathology' | 'bridge';
+  visual: 'image' | 'postnl' | 'pathology';
   image?: string;
   imageWidth?: number;
   imageHeight?: number;
@@ -366,7 +366,9 @@ export const WORK_PROJECTS: WorkProject[] = [
     summary: 'The Bridge connects certified small businesses with the buyers looking for them. We designed and built a platform where AI helps people find each other, and people make every decision that follows.',
     credit: 'quietloudlab, with CrossRoads IT Group · For the North Central Texas Regional Certification Agency (NCTRCA)', type: 'Product design & development', period: '2026 · Live',
     role: 'Workshop design & facilitation, product & interaction design, lead development', needs: ['product', 'experience'],
-    visual: 'bridge', caption: 'How a connection forms: a buyer describes a need, matching businesses appear in no particular order, and contact details are shared only when a business accepts.',
+    visual: 'image', image: '/images/bridge/homepage.webp', imageWidth: 2400, imageHeight: 1252, alt: 'The Bridge homepage: “Where opportunity meets enterprise” and a plain-language search field over a lit bridge and the Dallas skyline at dusk',
+    cover: { src: '/images/covers/bridge.webp', width: 1800, height: 1251, alt: 'The Bridge homepage: “Where opportunity meets enterprise” above a plain-language search field' },
+    caption: 'The homepage as we designed it. The live version has since changed.',
     question: 'How can AI help a buyer find the right business without quietly choosing one for them?',
     intervention: 'NCTRCA certifies small businesses across North Central Texas. Certification establishes that a business qualifies, but it doesn’t help a buyer discover it. I planned and facilitated working sessions with NCTRCA’s staff, prime contractors and business owners to understand how the two sides find each other today. I then mapped a journey for each group, prototyped the whole platform in low fidelity, and led its design and development.',
     outcome: 'The Bridge is live, with profiles, natural-language search, connection requests, a cited question-and-answer assistant and tools for NCTRCA’s staff.',

@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
-import { FrictionDiagram } from './glyphs';
+import { ConnectionDiagram, FrictionDiagram } from './glyphs';
 import { TemplateDrawing } from './drawings';
 import type { WorkFigure, WorkGalleryGroup, WorkProject } from './workData';
 import { WorkGallery } from './workGallery';
@@ -147,12 +147,12 @@ const STORIES: Record<string, Story> = {
   'the-bridge': {
     investigation: 'Understand both sides of the introduction.',
     chapters: [
-      { sections: ['question', 'investigation'], align: 'left', gallery: { heading: 'The directory', figures: [bridgeFigure('directory', 2400, 1318, 'full', 'The Bridge directory: a plain-language search field above county filters and a list of certified businesses, each with its certifications, location and experience.', 'The directory. The page tells buyers that results are randomized, never ranked.')] } },
+      { sections: ['question', 'investigation'], align: 'left', gallery: { heading: 'Two sides of one introduction', figures: [bridgeFigure('audiences', 2400, 1526, 'full', 'Homepage section with two cards: “Certified business? Everything you need to win work” and “Looking to hire? Everything you need to find the right firm”.', 'The homepage speaks to each side of the introduction in turn.')] } },
       { sections: [{ id: 'neutrality', title: 'Find a match without ranking it.', text: [
         'A buyer can describe a need in their own words, such as paving contractors in Fort Worth, and the search interprets it. Most search products then sort the results, and the order becomes a recommendation. For a certifying agency, whose credibility depends on treating every business fairly, that would be the wrong thing for software to decide.',
         'So relevance determines which businesses appear, and never which appears first. Results come back in random order, with no scores, badges for best match or paid placement. The buyer has to read and compare, so we designed the results and profiles to make that comparison easier.',
-      ] }], align: 'left', gallery: { heading: 'Natural-language search', figures: [bridgeFigure('search', 2400, 393, 'full', 'A search for “SBE certified paving contractor in Dallas County”, with Dallas and SBE applied as removable filters.', 'The search shows how it read a request. Buyers can remove a filter or see every business that matches.')] } },
-      { sections: [{ id: 'roles', title: 'Who decides what', text: BRIDGE_ROLES }], align: 'left' },
+      ] }], align: 'left', gallery: { heading: 'Search and directory', figures: [bridgeFigure('describe', 2400, 1090, 'full', 'Homepage section reading “Describe what you need. No codes to memorize, no spreadsheets to dig through”, with a sample search and three matching businesses.', 'The homepage shows what a plain-language search does before anyone registers.'), bridgeFigure('search', 2400, 393, 'full', 'A search for “SBE certified paving contractor in Dallas County”, with Dallas and SBE applied as removable filters.', 'The search shows how it read a request. Buyers can remove a filter or see every business that matches.'), bridgeFigure('directory', 2400, 1318, 'full', 'The Bridge directory: a plain-language search field above county filters and a list of certified businesses, each with its certifications, location and experience.', 'The directory. The page tells buyers that results are randomized, never ranked.')] } },
+      { sections: [{ id: 'roles', title: 'Who decides what', text: BRIDGE_ROLES }], align: 'left', gallery: { heading: 'Approvals', figures: [bridgeFigure('approvals', 2231, 544, 'full', 'The administrator’s “Needs your attention” list, with three prime contractors waiting for review.', 'NCTRCA’s staff see who is waiting for a decision.')] } },
       { sections: [{ id: 'consent', title: 'Let the business open the door.', text: [
         'Being easy to find can also mean being easy to bother. Contact details are hidden by default. A buyer sends a request, the business accepts or declines, and only an accepted request shares contact details.',
         'A request doesn’t name the buyer until it is accepted, so businesses don’t filter requests by who sent them. We left out open messaging on purpose: The Bridge makes the introduction, and the working relationship happens elsewhere.',
@@ -238,6 +238,14 @@ function resolveGroup(project: WorkProject, gallery: StoryChapter['gallery']): W
   return figures.length ? [{ heading: gallery.heading, columns: gallery.columns, presentation: gallery.presentation, bleed: gallery.bleed, figures }] : [];
 }
 
+const CONNECTION_STEPS = ['Describe a need', 'See who fits, unranked', 'Ask to connect', 'Meet when they accept'];
+function ConnectionFigure() {
+  return <figure className="connection-figure">
+    <div className="work-visual work-visual-diagram is-bridge" role="img" aria-label="How a connection forms: describe a need, see who fits in no particular order, ask to connect, and meet when the business accepts."><ConnectionDiagram /><div className="work-diagram-steps" aria-hidden="true">{CONNECTION_STEPS.map(step => <span key={step}>{step}</span>)}</div></div>
+    <figcaption>How a connection forms: matching businesses appear in no particular order, and contact details are shared only when one accepts.</figcaption>
+  </figure>;
+}
+
 export function CaseStory({ project }: { project: WorkProject }) {
   const story = STORIES[project.slug];
   if (!story) return null;
@@ -245,6 +253,7 @@ export function CaseStory({ project }: { project: WorkProject }) {
     if (section === 'question') return <section key="question" id="question" tabIndex={-1}><p className="case-question">{project.question}</p></section>;
     if (section === 'investigation') return <Section key="investigation" section={{ id: 'investigation', title: story.investigation, text: project.intervention }} />;
     if (project.slug === 'postnl' && section.id === 'learning') return <Fragment key={section.id}><Section section={section} /><FrictionDiagram /></Fragment>;
+    if (project.slug === 'the-bridge' && section.id === 'consent') return <Fragment key={section.id}><Section section={section} /><ConnectionFigure /></Fragment>;
     return <Section key={section.id} section={section} />;
   };
 

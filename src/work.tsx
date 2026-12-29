@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { RESEARCH_TRACKS, WORK_ARCHIVE, WORK_FILTERS, WORK_PROJECTS, type WorkNeed, type WorkProject } from './workData';
 import { CaseIndex, CaseStory } from './caseStory';
-import { ConnectionDiagram, UpstreamDiagram, WorkflowDiagram } from './glyphs';
+import { UpstreamDiagram, WorkflowDiagram } from './glyphs';
 import { hasNavigated, pushRoute, routeHref, routeLocation } from './navigation';
 import { Lines, useFollower } from './signal';
 import './work.css';
@@ -29,7 +29,6 @@ function readNeed() { return validNeed(routeLocation().searchParams.get('view'))
 const DIAGRAMS = {
   postnl: { Drawing: WorkflowDiagram, steps: ['Map the workflow', 'Find the friction', 'Consider an AI role', 'Choose a next step'], label: 'Workshop approach: map the work, find the friction, consider an AI role, choose a next step.' },
   pathology: { Drawing: UpstreamDiagram, steps: ['Order data', 'Lab preparation', 'Report coding', 'Submission review'], label: 'Four opportunities: complete order data, flag preparation needs, support report coding, review before submission.' },
-  bridge: { Drawing: ConnectionDiagram, steps: ['Describe a need', 'See who fits, unranked', 'Ask to connect', 'Meet when they accept'], label: 'How a connection forms: describe a need, see who fits in no particular order, ask to connect, and meet when the business accepts.' },
 };
 
 /* Cards and references use one art-directed crop; the case study opens on the full artwork. */
