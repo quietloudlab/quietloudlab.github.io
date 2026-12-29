@@ -57,6 +57,8 @@ const BRIDGE_ROLES = <RolesTable caption="Who does what in The Bridge" person="P
   ['Connecting', 'The business accepts or declines', 'Carries the request and shares contact details only on acceptance'],
 ]} />;
 
+const bridgeFigure = (name: string, width: number, height: number, layout: WorkFigure['layout'], alt: string, caption: string): WorkFigure => ({ src: `/images/bridge/${name}.webp`, width, height, layout, alt, caption });
+
 const STORIES: Record<string, Story> = {
   'lore': {
     investigation: 'Rediscover, rather than retrieve.',
@@ -145,16 +147,18 @@ const STORIES: Record<string, Story> = {
   'the-bridge': {
     investigation: 'Understand both sides of the introduction.',
     chapters: [
-      { sections: ['question', 'investigation'], align: 'left' },
+      { sections: ['question', 'investigation'], align: 'left', gallery: { heading: 'The directory', figures: [bridgeFigure('directory', 2400, 1318, 'full', 'The Bridge directory: a plain-language search field above county filters and a list of certified businesses, each with its certifications, location and experience.', 'The directory. The page tells buyers that results are randomized, never ranked.')] } },
       { sections: [{ id: 'neutrality', title: 'Find a match without ranking it.', text: [
         'A buyer can describe a need in their own words, such as paving contractors in Fort Worth, and the search interprets it. Most search products then sort the results, and the order becomes a recommendation. For a certifying agency, whose credibility depends on treating every business fairly, that would be the wrong thing for software to decide.',
         'So relevance determines which businesses appear, and never which appears first. Results come back in random order, with no scores, badges for best match or paid placement. The buyer has to read and compare, so we designed the results and profiles to make that comparison easier.',
-      ] }, { id: 'roles', title: 'Who decides what', text: BRIDGE_ROLES }], align: 'left' },
+      ] }], align: 'left', gallery: { heading: 'Natural-language search', figures: [bridgeFigure('search', 2400, 393, 'full', 'A search for “SBE certified paving contractor in Dallas County”, with Dallas and SBE applied as removable filters.', 'The search shows how it read a request. Buyers can remove a filter or see every business that matches.')] } },
+      { sections: [{ id: 'roles', title: 'Who decides what', text: BRIDGE_ROLES }], align: 'left' },
       { sections: [{ id: 'consent', title: 'Let the business open the door.', text: [
         'Being easy to find can also mean being easy to bother. Contact details are hidden by default. A buyer sends a request, the business accepts or declines, and only an accepted request shares contact details.',
         'A request doesn’t name the buyer until it is accepted, so businesses don’t filter requests by who sent them. We left out open messaging on purpose: The Bridge makes the introduction, and the working relationship happens elsewhere.',
-      ] }, { id: 'time', title: 'Ask for a little at a time.', text: 'The two sides want different things from a profile. Buyers want detail they can trust, while owners are busy running a business and have little time to write about it. A profile can start with the essentials and grow, and a business can preview what a buyer will see before publishing it.' }], align: 'left' },
-      { sections: [{ id: 'assistant', title: 'Answer from the source.', text: 'Businesses also need help with what comes after certification. Ask the Bridge answers questions using NCTRCA’s published website, cites the pages it used and says when it doesn’t have an answer. It points people to NCTRCA’s staff rather than speaking for them.' }], align: 'left' },
+      ] }], align: 'left', gallery: { heading: 'Connection requests', figures: [bridgeFigure('connections', 2320, 826, 'full', 'A buyer’s Connections page with two pending requests, each showing a short message, a proposed way to meet and a date.', 'A buyer’s requests stay pending until the business replies.')] } },
+      { sections: [{ id: 'time', title: 'Ask for a little at a time.', text: 'The two sides want different things from a profile. Buyers want detail they can trust, while owners are busy running a business and have little time to write about it. A profile can start with the essentials and grow, and a business can preview what a buyer will see before publishing it.' }], align: 'left', gallery: { heading: 'Building a profile', figures: [bridgeFigure('profile', 1253, 358, 'inset', 'A business owner’s next step, “Start your profile so buyers can find you”, with buttons to edit the profile or preview it as a prime sees it.', 'One next step at a time, with a preview of what a prime contractor will see.')] } },
+      { sections: [{ id: 'assistant', title: 'Answer from the source.', text: 'Businesses also need help with what comes after certification. Ask the Bridge answers questions using NCTRCA’s published website, cites the pages it used and says when it doesn’t have an answer. It points people to NCTRCA’s staff rather than speaking for them.' }], align: 'left', gallery: { heading: 'Ask the Bridge', figures: [bridgeFigure('assistant', 2400, 1524, 'inset', 'Ask the Bridge answering a question about SBE certification, with a “Verify with NCTRCA staff” label, three linked sources and suggested follow-up questions.', 'An answer with its sources and a reminder to verify it with NCTRCA’s staff.')] } },
     ],
     closing: [
       { id: 'status', title: 'Where it stands', text: 'The Bridge is live and serves 16 North Central Texas counties. It is still new, so we make no claim yet about the contracts or relationships it leads to. What we would look for next is whether buyers find businesses they didn’t already know.' },

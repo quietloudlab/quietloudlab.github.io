@@ -94,3 +94,7 @@
 .work-page .case-section-body > p + p, .work-page .case-section-body > * + div { margin-top: 20px; }
 /* The Otherside composite sits on the app's own night background, so taller card frames read as one surface. */
 .index-shell .work-visual-image.work-visual-otherside-journal { background: #150c23; display: flex; align-items: center; }
+
+/* Pale product screenshots need an edge against the page. */
+#root .work-gallery-grid img[src*="images/bridge/"] { outline: 1px solid rgb(17 17 17 / .1); outline-offset: -1px; }
+@media (min-width: 900px) { #root .work-gallery-grid figure:has(img[src*="bridge/profile"]) { width: 100%; max-width: 720px; justify-self: center; } }
