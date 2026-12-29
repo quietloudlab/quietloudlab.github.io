@@ -16,8 +16,9 @@ const still = (file: string) => `/images/trail/${file}.webp`;
 const clip = (file: string) => `/images/trail/${file}.webm`;
 type TrailItem = { id: number; x: number; y: number; width: number; rotation: number; media: Media };
 
-// Placed clear of the words. Four are always on screen; every few seconds the oldest gives way to the next.
-const STILL: [number, number, number, number][] = [[.2, .19, 170, 2], [.52, .17, 220, 5], [.86, .26, 260, 0], [.7, .8, 300, 3], [.4, .85, 190, 4], [.93, .72, 170, 9]];
+// One picture per corner, clear of the words. Every few seconds the oldest gives way to the next, in that corner's other spot.
+const CORNERS = 4;
+const STILL: [number, number, number, number][] = [[.2, .19, 170, 2], [.86, .24, 260, 0], [.72, .81, 300, 3], [.24, .79, 190, 9], [.33, .17, 220, 5], [.73, .2, 190, 4], [.87, .77, 230, 8], [.13, .82, 220, 6]];
 
 function useDecoded(enabled: boolean) {
   const ready = useRef(new Set<string>());
@@ -42,7 +43,6 @@ export function OriginalHero(_props: { navigate: (to: string) => void }) {
   const nextId = useRef(0), nextMedia = useRef(0);
   const lastPoint = useRef<{ x: number; y: number; at: number } | null>(null);
   const [placed, setPlaced] = useState<{ slot: number; media: Media; delay: number }[]>([]);
-  const slotCount = useRef(7);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const glow = useGlow<HTMLSpanElement>({ host: 'header', reach: 1 });
   const [first] = useState(() => !introduced && !reduced);
@@ -52,7 +52,7 @@ export function OriginalHero(_props: { navigate: (to: string) => void }) {
   const onScreen = useRef<string[]>([]), gone = useRef<string[]>([]);
   useEffect(() => {
     // Before the residents arrive, their pictures are already spoken for.
-    const now = [...(placed.length ? placed : [0, 2, 3, 5].map(slot => ({ media: MEDIA[STILL[slot][3]] }))), ...trail].map(item => item.media.file);
+    const now = [...(placed.length ? placed : [0, 1, 2, 3].map(slot => ({ media: MEDIA[STILL[slot][3]] }))), ...trail].map(item => item.media.file);
     const left = onScreen.current.filter(file => !now.includes(file));
     if (left.length) gone.current = [...gone.current, ...left].slice(-2);
     onScreen.current = now;
@@ -78,10 +78,10 @@ export function OriginalHero(_props: { navigate: (to: string) => void }) {
   useEffect(() => {
     if (reduced || paused || !visible) return;
     const take = (slot: number, delay = 0) => ({ slot, delay, media: MEDIA[STILL[slot % STILL.length][3]] });
-    const begin = placed.length ? undefined : setTimeout(() => { setPlaced([0, 2, 3, 5].map((slot, i) => take(slot, i * .08))); }, first ? 650 : 0);
+    const begin = placed.length ? undefined : setTimeout(() => { setPlaced([0, 1, 2, 3].map((slot, i) => take(slot, i * .08))); }, first ? 650 : 0);
     const repeat = setInterval(() => { if (document.hidden) return; const media = pick(); if (media) setPlaced(current => {
-      const busy = current.map(item => item.slot % STILL.length);
-      let slot = slotCount.current++; while (busy.includes(slot % STILL.length)) slot = slotCount.current++;
+      if (!current.length) return current;
+      const slot = (current[0].slot + CORNERS) % STILL.length;
       return [...current.slice(1), { slot, delay: 0, media }];
     }); }, 2800);
     return () => { clearTimeout(begin); clearInterval(repeat); };
@@ -105,8 +105,8 @@ export function OriginalHero(_props: { navigate: (to: string) => void }) {
   return <header ref={ref} className="original-hero" aria-label="Introduction" onPointerMove={onMove} onPointerLeave={() => { lastPoint.current = null; }}>
     <DotField />
       <div className="original-hero-media" aria-hidden="true">
-        {reduced ? STILL.map(([x, y, width, index]) => <div key={index} className="original-hero-trail-item" style={{ left: `${x * 100}%`, top: `${y * 100}%`, width: `calc(clamp(120px, ${width / 14.4}vw, ${width * 1.2}px) * var(--shot, 1))`, translate: '-50% -50%', aspectRatio: MEDIA[index].ratio }}><img src={still(MEDIA[index].file)} alt="" /></div>)
-          : <><AnimatePresence>{placed.map(({ slot, media, delay }) => { const [x, y, width] = STILL[slot % STILL.length]; return <motion.div key={slot} className="original-hero-trail-item" style={{ left: `${x * 100}%`, top: `calc(50% + ${((y - .5) * 100).toFixed(1)}% * var(--spread, 1))`, width: `calc(clamp(120px, ${width / 14.4}vw, ${width * 1.2}px) * var(--shot, 1))`, aspectRatio: media.ratio, x: '-50%', y: '-50%' }}
+        {reduced ? STILL.slice(0, CORNERS).map(([x, y, width, index]) => <div key={index} className="original-hero-trail-item" style={{ left: `${x * 100}%`, top: `calc(50% + ${((y - .5) * 100).toFixed(1)}% * var(--spread, 1))`, width: `calc(clamp(120px, ${width / 14.4}vw, ${width * 1.2}px) * var(--shot, 1))`, translate: '-50% -50%', aspectRatio: MEDIA[index].ratio }}><img src={still(MEDIA[index].file)} alt="" /></div>)
+          : <><AnimatePresence>{placed.map(({ slot, media, delay }) => { const [x, y, size] = STILL[slot % STILL.length], width = media.ratio < .8 ? size * .62 : size; return <motion.div key={slot} className="original-hero-trail-item" style={{ left: `${x * 100}%`, top: `calc(50% + ${((y - .5) * 100).toFixed(1)}% * var(--spread, 1))`, width: `calc(clamp(${media.ratio < .8 ? 78 : 120}px, ${width / 14.4}vw, ${width * 1.2}px) * var(--shot, 1))`, aspectRatio: media.ratio, x: '-50%', y: '-50%' }}
             initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1, transition: { duration: .6, delay, ease: [.2, .7, .2, 1] } }} exit={{ opacity: 0, filter: 'blur(10px)', transition: { duration: .6 } }}>
             <img src={still(media.file)} alt="" />{media.video && <video src={clip(media.file)} poster={still(media.file)} muted playsInline autoPlay loop />}
           </motion.div>; })}</AnimatePresence>
