@@ -26,15 +26,17 @@ const countFor = (need: WorkNeed) => WORK_PROJECTS.filter(project => need === 'a
 
 function readNeed() { return validNeed(routeLocation().searchParams.get('view')); }
 
-const POSTNL_STEPS = ['Map the workflow', 'Find the friction', 'Consider an AI role', 'Choose a next step'];
-const PATHOLOGY_STEPS = ['Order data', 'Lab preparation', 'Report coding', 'Submission review'];
+const DIAGRAMS = {
+  postnl: { Drawing: WorkflowDiagram, steps: ['Map the workflow', 'Find the friction', 'Consider an AI role', 'Choose a next step'], label: 'Workshop approach: map the work, find the friction, consider an AI role, choose a next step.' },
+  pathology: { Drawing: UpstreamDiagram, steps: ['Order data', 'Lab preparation', 'Report coding', 'Submission review'], label: 'Four opportunities: complete order data, flag preparation needs, support report coding, review before submission.' },
+};
 
 /* Cards and references use one art-directed crop; the case study opens on the full artwork. */
 function WorkVisual({ project, large = false }: { project: WorkProject; large?: boolean }) {
   if (project.visual !== 'image') {
-    const steps = project.visual === 'postnl' ? POSTNL_STEPS : PATHOLOGY_STEPS;
-    return <div data-cover={project.slug} className={`work-visual work-visual-diagram is-${project.visual}`} role="img" aria-label={project.visual === 'postnl' ? 'Workshop approach: map the work, find the friction, consider an AI role, choose a next step.' : 'Four opportunities: complete order data, flag preparation needs, support report coding, review before submission.'}>
-      {project.visual === 'postnl' ? <WorkflowDiagram /> : <UpstreamDiagram />}
+    const { Drawing, steps, label } = DIAGRAMS[project.visual];
+    return <div data-cover={project.slug} className={`work-visual work-visual-diagram is-${project.visual}`} role="img" aria-label={label}>
+      <Drawing />
       <div className="work-diagram-steps" aria-hidden="true">{steps.map(step => <span key={step}>{step}</span>)}</div>
     </div>;
   }
@@ -47,6 +49,7 @@ const CARD_DESCRIPTIONS: Record<string, string> = {
   'otherside-journal': 'An independent product exploring computational assistance without delegated interpretation.',
   'ai-interaction-atlas': 'An open framework and working canvas for understanding and designing human–AI interactions.',
   'collaboration-canvas': 'Exploring how AI can contribute to collective creativity while keeping authorship visible.',
+  'the-bridge': 'A live platform where AI helps buyers find certified small businesses, and people make every decision.',
   postnl: 'Investigating what AI could enable a service-design team to do within its everyday practice.',
   'sugar-creek': 'Connecting production data to human decisions in an IBM/Bosch project that reduced brewery losses.',
   pathology: 'Investigating upstream information problems across a fragmented professional workflow.',
@@ -100,7 +103,7 @@ export function WorkBrowser({ onNavigate, embedded = false, onFilterChange }: { 
   }, [embedded, onFilterChange]);
   const opened = useRef<WorkNeed | null>(filter);
   useEffect(() => { if (opened.current !== filter) opened.current = null; }, [filter]);
-  const order = ['lore', 'otherside-journal', 'ai-interaction-atlas', 'postnl', 'sugar-creek', 'designing-with-futures', 'collaboration-canvas', 'pathology'];
+  const order = ['lore', 'otherside-journal', 'ai-interaction-atlas', 'the-bridge', 'postnl', 'sugar-creek', 'designing-with-futures', 'collaboration-canvas', 'pathology'];
   const filtered = WORK_PROJECTS.filter(project => filter === 'all' || project.needs.includes(filter)).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
   const update = (need: WorkNeed, view: 'list' | 'grid') => {
     setFilter(need); setLayout(view); onFilterChange?.(need);
@@ -136,6 +139,7 @@ const CASE_ENGAGEMENTS: Record<string, { href: string; label: string }> = {
   'otherside-journal': { href: '/practice#prototypes', label: 'Experimental product R&D' },
   'collaboration-canvas': { href: '/practice#prototypes', label: 'Experimental product R&D' },
   'ai-interaction-atlas': { href: '/practice#product-interaction', label: 'Product design & development' },
+  'the-bridge': { href: '/practice#product-interaction', label: 'Product design & development' },
   postnl: { href: '/practice#workshops', label: 'Workshops & team learning' },
   'sugar-creek': { href: '/practice#starting-points', label: 'Workflow discovery' },
   pathology: { href: '/practice#starting-points', label: 'Workflow discovery' },
@@ -148,7 +152,7 @@ function CasePage({ project, onNavigate, onEnquire }: Omit<WorkProps, 'path' | '
   const related = project.related.map(slug => WORK_PROJECTS.find(item => item.slug === slug)!);
   const engagement = CASE_ENGAGEMENTS[project.slug];
   const tracks = RESEARCH_TRACKS.filter(track => track.projects.includes(project.slug));
-  const liveLinks = project.slug === 'ai-interaction-atlas' ? project.sources.slice(0, 2) : [];
+  const liveLinks = ['ai-interaction-atlas', 'the-bridge'].includes(project.slug) ? project.sources.slice(0, 2) : [];
   const furtherSources = project.sources.filter(source => !liveLinks.includes(source));
   return <article className={`work-page work-detail work-detail-${project.slug}`}>
     <header className="work-case-heading"><WorkLink href={back} navigate={onNavigate} className="work-text-link">Browse {from === 'all' ? 'all work' : WORK_FILTERS.find(item => item.id === from)!.label.toLowerCase()}</WorkLink><h1 tabIndex={-1}>{project.title}</h1><p className="work-case-summary">{project.summary}</p></header>

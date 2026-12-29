@@ -14,6 +14,7 @@ export const ROUTE_METADATA: Record<string, [string, string]> = {
   '/work': ['Work · quietloudlab', 'Commissioned product definition and workshops, independent products and tools, and selected prior work by Brandon Harwood at IBM.'],
   '/work/lore': ['Lore · quietloudlab', 'Designing a new way to remember together: a commissioned product model, participation rules and interactive prototype for shared memories.'],
   '/work/otherside-journal': ['Otherside Journal · quietloudlab', 'An independently developed iOS dream journal investigating how on-device assistance can support reflection without interpreting experiences for people.'],
+  '/work/the-bridge': ['The Bridge · quietloudlab', 'Designing and building a live platform where AI helps buyers find certified small businesses across North Central Texas, without ranking them.'],
   '/work/postnl': ['PostNL · quietloudlab', 'A masterclass and applied workshop with Matthijs Zwinderman, mapping AI opportunities in the service-design team’s everyday work.'],
   '/work/ai-interaction-atlas': ['AI Interaction Atlas & Studio · quietloudlab', 'An open interaction vocabulary and working canvas for mapping the people, AI capabilities, data and constraints behind an experience.'],
   '/work/sugar-creek': ['Sugar Creek Brewing · quietloudlab', 'Research and dashboard design for a brewery’s production process. Prior work by Brandon Harwood at IBM, with Bosch.'],

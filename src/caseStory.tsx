@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
-import { FrictionDiagram } from './glyphs';
+import { ConnectionDiagram, FrictionDiagram } from './glyphs';
 import { TemplateDrawing } from './drawings';
 import type { WorkFigure, WorkGalleryGroup, WorkProject } from './workData';
 import { WorkGallery } from './workGallery';
@@ -36,19 +36,28 @@ const FUTURES_TIMELINE: WorkGalleryGroup = { heading: 'From observations to a ti
   { src: '/images/futures-workshop/timeline-result.webp', width: 2400, height: 1623, layout: 'inset', alt: 'The shared timeline assembled from participant sticky notes', caption: 'The participant-built timeline: working backward from 2033 to decisions in the present.' },
 ] };
 
-function OthersideRoles() {
-  const rows = [
-    ['Capture', 'Recounts the dream, by voice or in writing', 'Transcribes on the device and keeps the original words'],
-    ['Recognition', 'Decides what matters and corrects any element', 'Suggests symbols, people, places and emotions drawn from the dreamer’s words'],
-    ['Exploration', 'Examines how dreams relate', 'Counts recurrences and shows which elements appear together'],
-    ['Reflection', 'Answers, if they choose, and makes the meaning', 'Asks one open question about a passage from the dream'],
-  ];
+function RolesTable({ caption, person, system, rows }: { caption: string; person: string; system: string; rows: [string, string, string][] }) {
   return <table className="case-roles">
-    <caption>Who does what in Otherside</caption>
-    <thead><tr><th scope="col">Activity</th><th scope="col">The dreamer</th><th scope="col">The app</th></tr></thead>
-    <tbody>{rows.map(([activity, person, system]) => <tr key={activity}><th scope="row">{activity}</th><td>{person}</td><td>{system}</td></tr>)}</tbody>
+    <caption>{caption}</caption>
+    <thead><tr><th scope="col">Activity</th><th scope="col">{person}</th><th scope="col">{system}</th></tr></thead>
+    <tbody>{rows.map(([activity, people, software]) => <tr key={activity}><th scope="row">{activity}</th><td data-label={`${person}: `}>{people}</td><td data-label={`${system}: `}>{software}</td></tr>)}</tbody>
   </table>;
 }
+
+const OTHERSIDE_ROLES = <RolesTable caption="Who does what in Otherside" person="The dreamer" system="The app" rows={[
+  ['Capture', 'Recounts the dream, by voice or in writing', 'Transcribes on the device and keeps the original words'],
+  ['Recognition', 'Decides what matters and corrects any element', 'Suggests symbols, people, places and emotions drawn from the dreamer’s words'],
+  ['Exploration', 'Examines how dreams relate', 'Counts recurrences and shows which elements appear together'],
+  ['Reflection', 'Answers, if they choose, and makes the meaning', 'Asks one open question about a passage from the dream'],
+]} />;
+const BRIDGE_ROLES = <RolesTable caption="Who does what in The Bridge" person="People" system="The platform" rows={[
+  ['Joining', 'NCTRCA’s staff review and approve every account', 'Holds a profile back until it is approved'],
+  ['Searching', 'A buyer describes what they need', 'Finds businesses that fit and shows them in random order'],
+  ['Evaluating', 'The buyer reads profiles and decides who to approach', 'Presents each business’s own account of its work, without a score'],
+  ['Connecting', 'The business accepts or declines', 'Carries the request and shares contact details only on acceptance'],
+]} />;
+
+const bridgeFigure = (name: string, width: number, height: number, layout: WorkFigure['layout'], alt: string, caption: string): WorkFigure => ({ src: `/images/bridge/${name}.webp`, width, height, layout, alt, caption });
 
 const STORIES: Record<string, Story> = {
   'lore': {
@@ -90,7 +99,7 @@ const STORIES: Record<string, Story> = {
       { sections: [{ id: 'agency', title: '04 · Preserving interpretive agency', text: [
         'Instead of interpreting a dream, Otherside asks one open question about a passage the app selects from the dreamer’s own words. The model writes the question but never supplies the quotation. Questions are checked against the current text and withheld when they can’t be grounded, including when a detail is uncertain or explicitly denied.',
         'The dreamer can answer, ask for another question or let one go. An answer stays with the dream as their reflection, and an optional evening notification can invite it. That a grounded question supports reflection better than an interpretation is the project’s design hypothesis; it has not yet been tested with people outside the project.',
-      ] }, { id: 'roles', title: 'Who does what', text: <OthersideRoles /> }], align: 'left', gallery: { heading: 'A question, not an interpretation', columns: 3, presentation: 'sequence', bleed: true, figures: ['/images/otherside/question.webp', '/images/otherside/answered.webp', '/images/otherside/reflect-elements.webp'] } },
+      ] }, { id: 'roles', title: 'Who does what', text: OTHERSIDE_ROLES }], align: 'left', gallery: { heading: 'A question, not an interpretation', columns: 3, presentation: 'sequence', bleed: true, figures: ['/images/otherside/question.webp', '/images/otherside/answered.webp', '/images/otherside/reflect-elements.webp'] } },
       { sections: [{ id: 'privacy', title: '05 · Designing for privacy and ownership', text: [
         'People write their most honest material only into a container they trust, so privacy is treated as part of the dreamer’s agency rather than a settings screen. In the current build, transcription, titles, elements and questions are produced by Apple’s on-device speech and language models. The journal is stored on the device with complete file protection, and the app has no servers, accounts or analytics.',
         'Ownership is something the dreamer can exercise: a passcode or Face ID lock, full export as JSON, Markdown or PDF, and a single erase action. Interrupted recordings, failed saves and erasure were each treated as design problems, so that no path silently loses a dream or brings an erased one back.',
@@ -133,6 +142,27 @@ const STORIES: Record<string, Story> = {
     closing: [
       { id: 'next', title: 'What came next', text: 'IBM teams used the collaborative whiteboard in co-creation workshops. The prototypes shown here are research prototypes from that process, not a record of deployed features.' },
       { id: 'implication', title: 'A participant, not the center.', text: 'AI can contribute to collective thinking without becoming the central actor in the creative process.' },
+    ],
+  },
+  'the-bridge': {
+    investigation: 'Understand both sides of the introduction.',
+    chapters: [
+      { sections: ['question', 'investigation'], align: 'left', gallery: { heading: 'Two sides of one introduction', figures: [bridgeFigure('audiences', 2400, 1526, 'full', 'Homepage section with two cards: “Certified business? Everything you need to win work” and “Looking to hire? Everything you need to find the right firm”.', 'The homepage speaks to each side of the introduction in turn.')] } },
+      { sections: [{ id: 'neutrality', title: 'Find a match without ranking it.', text: [
+        'A buyer can describe a need in their own words, such as paving contractors in Fort Worth, and the search interprets it. Most search products then sort the results, and the order becomes a recommendation. For a certifying agency, whose credibility depends on treating every business fairly, that would be the wrong thing for software to decide.',
+        'So relevance determines which businesses appear, and never which appears first. Results come back in random order, with no scores, badges for best match or paid placement. The buyer has to read and compare, so we designed the results and profiles to make that comparison easier.',
+      ] }], align: 'left', gallery: { heading: 'Search and directory', figures: [bridgeFigure('describe', 2400, 1090, 'full', 'Homepage section reading “Describe what you need. No codes to memorize, no spreadsheets to dig through”, with a sample search and three matching businesses.', 'The homepage shows what a plain-language search does before anyone registers.'), bridgeFigure('search', 2400, 393, 'full', 'A search for “SBE certified paving contractor in Dallas County”, with Dallas and SBE applied as removable filters.', 'The search shows how it read a request. Buyers can remove a filter or see every business that matches.'), bridgeFigure('directory', 2400, 1318, 'full', 'The Bridge directory: a plain-language search field above county filters and a list of certified businesses, each with its certifications, location and experience.', 'The directory. The page tells buyers that results are randomized, never ranked.')] } },
+      { sections: [{ id: 'roles', title: 'Who decides what', text: BRIDGE_ROLES }], align: 'left', gallery: { heading: 'Approvals', figures: [bridgeFigure('approvals', 2231, 544, 'full', 'The administrator’s “Needs your attention” list, with three prime contractors waiting for review.', 'NCTRCA’s staff see who is waiting for a decision.')] } },
+      { sections: [{ id: 'consent', title: 'Let the business open the door.', text: [
+        'Being easy to find can also mean being easy to bother. Contact details are hidden by default. A buyer sends a request, the business accepts or declines, and only an accepted request shares contact details.',
+        'A request doesn’t name the buyer until it is accepted, so businesses don’t filter requests by who sent them. We left out open messaging on purpose: The Bridge makes the introduction, and the working relationship happens elsewhere.',
+      ] }], align: 'left', gallery: { heading: 'Connection requests', figures: [bridgeFigure('connections', 2320, 826, 'full', 'A buyer’s Connections page with two pending requests, each showing a short message, a proposed way to meet and a date.', 'A buyer’s requests stay pending until the business replies.')] } },
+      { sections: [{ id: 'time', title: 'Ask for a little at a time.', text: 'The two sides want different things from a profile. Buyers want detail they can trust, while owners are busy running a business and have little time to write about it. A profile can start with the essentials and grow, and a business can preview what a buyer will see before publishing it.' }], align: 'left', gallery: { heading: 'Building a profile', figures: [bridgeFigure('profile', 1253, 358, 'inset', 'A business owner’s next step, “Start your profile so buyers can find you”, with buttons to edit the profile or preview it as a prime sees it.', 'One next step at a time, with a preview of what a prime contractor will see.')] } },
+      { sections: [{ id: 'assistant', title: 'Answer from the source.', text: 'Businesses also need help with what comes after certification. Ask the Bridge answers questions using NCTRCA’s published website, cites the pages it used and says when it doesn’t have an answer. It points people to NCTRCA’s staff rather than speaking for them.' }], align: 'left', gallery: { heading: 'Ask the Bridge', figures: [bridgeFigure('assistant', 2400, 1524, 'inset', 'Ask the Bridge answering a question about SBE certification, with a “Verify with NCTRCA staff” label, three linked sources and suggested follow-up questions.', 'An answer with its sources and a reminder to verify it with NCTRCA’s staff.')] } },
+    ],
+    closing: [
+      { id: 'status', title: 'Where it stands', text: 'The Bridge is live and serves 16 North Central Texas counties. It is still new, so we make no claim yet about the contracts or relationships it leads to. What we would look for next is whether buyers find businesses they didn’t already know.' },
+      { id: 'implication', title: 'An order is an opinion.', text: 'When AI helps people find each other, small interface decisions carry judgments: what comes first, who can see whom and who has to say yes. Deciding which of those judgments belong to people, before choosing a model, was the central design work of this project.' },
     ],
   },
   'postnl': {
@@ -208,6 +238,14 @@ function resolveGroup(project: WorkProject, gallery: StoryChapter['gallery']): W
   return figures.length ? [{ heading: gallery.heading, columns: gallery.columns, presentation: gallery.presentation, bleed: gallery.bleed, figures }] : [];
 }
 
+const CONNECTION_STEPS = ['Describe a need', 'See who fits, unranked', 'Ask to connect', 'Meet when they accept'];
+function ConnectionFigure() {
+  return <figure className="connection-figure">
+    <div className="work-visual work-visual-diagram is-bridge" role="img" aria-label="How a connection forms: describe a need, see who fits in no particular order, ask to connect, and meet when the business accepts."><ConnectionDiagram /><div className="work-diagram-steps" aria-hidden="true">{CONNECTION_STEPS.map(step => <span key={step}>{step}</span>)}</div></div>
+    <figcaption>How a connection forms: matching businesses appear in no particular order, and contact details are shared only when one accepts.</figcaption>
+  </figure>;
+}
+
 export function CaseStory({ project }: { project: WorkProject }) {
   const story = STORIES[project.slug];
   if (!story) return null;
@@ -215,6 +253,7 @@ export function CaseStory({ project }: { project: WorkProject }) {
     if (section === 'question') return <section key="question" id="question" tabIndex={-1}><p className="case-question">{project.question}</p></section>;
     if (section === 'investigation') return <Section key="investigation" section={{ id: 'investigation', title: story.investigation, text: project.intervention }} />;
     if (project.slug === 'postnl' && section.id === 'learning') return <Fragment key={section.id}><Section section={section} /><FrictionDiagram /></Fragment>;
+    if (project.slug === 'the-bridge' && section.id === 'consent') return <Fragment key={section.id}><Section section={section} /><ConnectionFigure /></Fragment>;
     return <Section key={section.id} section={section} />;
   };
 
