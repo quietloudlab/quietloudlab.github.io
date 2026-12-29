@@ -22,3 +22,4 @@ One idea: quiet at rest, loud with attention. Each round was reviewed by a desig
 - **Round 2:** hero never empty, accordion without jumps, less repeated photography, calmer case studies, tablet and phone layouts.
 - **Round 3:** openings for Research, About, Talks and Work, a contact light that grows with the message, a viewer that enlarges and pans, story index, redrawn PostNL canvases, one focus ring.
 - **Behaviour change:** "Include visit details" is now unticked by default.
+- **After Brandon's comment ("too zoomed in"):** hero headline and stroke are about 40% smaller and close to the Figma proportions. Phones use the same scattered photographs instead of cropped full-screen footage.

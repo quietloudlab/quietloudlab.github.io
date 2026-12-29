@@ -84,21 +84,22 @@ html.menu-open { overflow: hidden; }
 #root .index-shell .original-hero::before { display: none; }
 #root .dot-field { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(#0000, #000 14%, #000 80%, #0000); mask-image: linear-gradient(#0000, #000 14%, #000 80%, #0000); }
 #root .index-shell .original-hero-inner { max-width: none; width: 100%; padding: 0 var(--bleed-pad); justify-content: flex-start; }
-#root .index-shell .original-hero h1.hero-stroke-title { display: block; width: min(100%, 27ch); font-size: clamp(34px, 4.6vw, 76px); line-height: 1.04; letter-spacing: -.042em; font-weight: 500; text-wrap: balance; }
-#root .hero-stroke { left: -1em; right: auto; top: 50%; bottom: auto; width: calc(100vw - var(--bleed-pad) + 3em); height: clamp(230px, 22vw, 350px); translate: 0 -50%; filter: blur(clamp(24px, 2.3vw, 38px)); scale: calc(1 + var(--level, 0) * .015) calc(1 + var(--level, 0) * .16); transform-origin: 20% 50%; }
+#root .index-shell .original-hero h1.hero-stroke-title { display: block; width: min(100%, 27ch); font-size: clamp(28px, 2.7vw, 50px); line-height: 1.12; letter-spacing: -.03em; font-weight: 500; text-wrap: balance; }
+#root .hero-stroke { left: -1em; right: auto; top: 50%; bottom: auto; width: calc(100vw - var(--bleed-pad) + 3em); height: 6em; translate: 0 -50%; filter: blur(1em); scale: calc(1 + var(--level, 0) * .015) calc(1 + var(--level, 0) * .16); transform-origin: 20% 50%; }
 /* The red is held at a depth that keeps white text at 4.5:1 for its whole length; the fade begins after the last word. */
 #root .hero-stroke::before { background-image: linear-gradient(90deg, #d31f3c 0%, #4a00be 33.333%, #d31f3c 66.667%, #4a00be 100%); -webkit-mask-image: linear-gradient(90deg, #000 65%, rgb(0 0 0 / .5) 83%, rgb(0 0 0 / .06) 100%); mask-image: linear-gradient(90deg, #000 65%, rgb(0 0 0 / .5) 83%, rgb(0 0 0 / .06) 100%); }
 #root .hero-stroke::after { background-image: linear-gradient(180deg, #3ddcff 0%, #ff5255 33.333%, #3ddcff 66.667%, #ff5255 100%); -webkit-mask-image: linear-gradient(90deg, #0000 64%, rgb(0 0 0 / .5) 86%, rgb(0 0 0 / .3)); mask-image: linear-gradient(90deg, #0000 64%, rgb(0 0 0 / .5) 86%, rgb(0 0 0 / .3)); }
 #root .hero-stroke[data-first=true] { animation: stroke-in 1.1s var(--spring) both; }
 @keyframes stroke-in { from { clip-path: inset(-60% 100% -60% -10%); } to { clip-path: inset(-60% -20% -60% -10%); } }
+#root .original-hero-media { --shot: .85; }
 #root .index-shell .original-hero-trail-item > :is(img, video) { position: absolute; inset: 0; border-radius: var(--image-radius); box-shadow: 0 14px 34px rgb(20 12 40 / .14); }
 #root .hero-pause { position: absolute; right: var(--bleed-pad); bottom: 22px; z-index: 3; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: rgb(20 20 20 / .07); color: var(--ink); cursor: pointer; transition: background-color .2s; }
 #root .hero-pause::before { content: ''; position: absolute; inset: -5px; }
 #root .hero-pause:hover { background: rgb(20 20 20 / .14); }
-#root .hero-footage, #root .hero-footage video { position: absolute; inset: 0; width: 100%; height: 100%; }
-#root .hero-footage { touch-action: pan-y; overflow: hidden; background: #ddd; }
-#root .hero-footage video { object-fit: cover; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
-#root .hero-footage video[data-on=true] { opacity: 1; }
+
+
+
+
 
 /* --- Home chapters --- */
 #root .index-shell .studio-section { margin-top: var(--space-l); }
@@ -448,9 +449,9 @@ html.menu-open { overflow: hidden; }
 }
 @media (max-width: 760px) {
   :root { --image-radius: 14px; --studio-gutter: 24px; --sheet: 8px; }
-  #root .index-shell .original-hero h1.hero-stroke-title { font-size: clamp(29px, 8.4vw, 40px); width: 100%; }
-  #root .hero-stroke { height: 270px; } #root .hero-stroke::before { -webkit-mask-image: none; mask-image: none; }
-  #root .hero-pause { background: rgb(255 255 255 / .8); }
+  #root .index-shell .original-hero h1.hero-stroke-title { font-size: clamp(23px, 6.4vw, 30px); width: 100%; }
+  #root .hero-stroke { height: 7.4em; } #root .original-hero-media { --shot: 1.15; --spread: .86; } #root .original-hero { touch-action: pan-y; } #root .hero-stroke::before { -webkit-mask-image: none; mask-image: none; }
+
   #root .index-shell :is(.studio-projects, .work-grid) .work-card:is(.is-5, .is-7, .is-6, .is-12) { grid-column: 1 / -1; } #root .index-shell :is(.studio-projects, .work-index .work-grid) { row-gap: 36px; }
   #root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) .work-card:is(.is-5, .is-7, .is-6, .is-12) .work-visual { height: auto; aspect-ratio: 1.22; }
   #root .index-shell .studio-practice-paths.studio-practice-paths > a, #root .index-shell .studio-practice-paths.studio-practice-paths > a + a { padding: 26px 0; border-left: 0; min-height: 0; } #root .index-shell .studio-practice-paths.studio-practice-paths > a + a { border-top: 1px solid var(--rule); } #root .index-shell .studio-practice-paths .studio-service-drawing { width: 72%; margin: 14px 0 30px; }
@@ -582,7 +583,7 @@ html.menu-open { overflow: hidden; }
 }
 /* Hero: tablets keep the layering, phones start with the light already there. */
 @media (min-width: 700px) and (max-width: 1000px) {
-  #root .original-hero-media { --tile: 1.6; --spread: .74; } #root .index-shell .original-hero h1.hero-stroke-title { font-size: clamp(48px, 6.8vw, 64px); } #root .hero-stroke { height: clamp(290px, 40vw, 360px); }
+  #root .original-hero-media { --shot: 1.6; --spread: .74; } #root .index-shell .original-hero h1.hero-stroke-title { font-size: clamp(32px, 4.6vw, 44px); } #root .hero-stroke { height: 6.4em; }
 }
 @media (max-width: 767px) { #root .hero-stroke[data-first=true] { animation: stroke-swell .6s var(--spring) both; } @keyframes stroke-swell { from { transform: scaleY(.7); opacity: .85; } to { transform: none; opacity: 1; } } }
 /* Contact answers the message: the light grows and changes as it is written. */
