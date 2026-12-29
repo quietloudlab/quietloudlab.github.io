@@ -1,8 +1,9 @@
 import './tailwind.css';
 import React, { useState, useEffect, useRef, useId } from 'react';
+import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
-import { X, Check, Loader2, Users, Compass, Code2, Building2, Plus, type LucideIcon } from 'lucide-react';
+import { ArrowUp, CircleAlert, X, Check, Loader2, Users, Compass, Code2, Building2, Plus, type LucideIcon } from 'lucide-react';
 import { submitForm } from './formSubmission';
 import { WorkPage } from './work';
 import { IndexHome } from './indexHome';
@@ -19,11 +20,15 @@ import './studioAudit.css';
 import './workReferences.css';
 import './heroStroke.css';
 import './reviewTweaks.css';
+import './refinement.css';
+import './experience.css';
 import { AlternativeNavigation, AlternativePractice } from './alternativePages';
 import { AlternativeLore } from './alternativeLore';
-import { pushRoute, routeHref, routeLocation } from './navigation';
+import { hasNavigated, openRoute, routeHref, routeLocation, startRouting, subscribeRoute } from './navigation';
+import { LivingWordmark, SignalLine, useGlow } from './signal';
 import { applyPageMetadata, canonicalPath, ROUTE_METADATA } from './metadata';
 import { captureVisit, enquiryPayload } from './attribution';
+import { ForkLine } from './drawings';
 import { PrivacyPage } from './privacy';
 
 const visitAttribution = captureVisit(routeLocation().href, document.referrer, Object.keys(ROUTE_METADATA));
@@ -128,9 +133,9 @@ const usePath = () => {
   const [path, setPath] = useState(() => routeLocation().pathname);
   useEffect(() => {
     const onChange = () => setPath(routeLocation().pathname);
-    window.addEventListener('popstate', onChange);
     window.addEventListener('hashchange', onChange);
-    return () => { window.removeEventListener('popstate', onChange); window.removeEventListener('hashchange', onChange); };
+    const stop = subscribeRoute(onChange);
+    return () => { stop(); window.removeEventListener('hashchange', onChange); };
   }, []);
   return path;
 };
@@ -145,14 +150,7 @@ const navigateTo = (to: string) => {
     }
     return;
   }
-  pushRoute(to);
-  requestAnimationFrame(() => {
-    if (hash) {
-      document.getElementById(hash)?.scrollIntoView({ behavior: 'auto' });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    }
-  });
+  openRoute(to);
 };
 
 const PageLink = ({
@@ -384,12 +382,19 @@ const ContactForm = ({ contactIntent }: { contactIntent: ContactIntent | null })
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error' | 'rejected'>('idle');
   const submittingRef = useRef(false);
   const [message, setMessage] = useState('');
+  const field = useGlow<HTMLSpanElement>({ host: 'form', reach: 200, ghost: true });
   const formId = useId();
   const [leadId] = useState(() => crypto.randomUUID());
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submittingRef.current) return;
+    if (!e.currentTarget.checkValidity()) {
+      // Each field announces its own message; focus goes to the first that needs attention.
+      e.currentTarget.querySelectorAll<HTMLInputElement>('input[required]').forEach(input => input.dispatchEvent(new CustomEvent('check')));
+      e.currentTarget.querySelector<HTMLInputElement>('input:invalid')?.focus();
+      return;
+    }
     submittingRef.current = true;
     setStatus('submitting');
 
@@ -414,86 +419,67 @@ const ContactForm = ({ contactIntent }: { contactIntent: ContactIntent | null })
 
   if (status === 'success') {
     return (
-      <div
-        role="alert"
-        className="bg-lab-black/5 border border-lab-accent/30 p-8 rounded-sm text-center py-20 h-full flex flex-col items-center justify-center"
-      >
-        <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-lab-accent/20 text-lab-accent mb-4">
-          <Check size={24} aria-hidden="true" />
-        </div>
-        <h3 className="font-sans text-xl text-lab-black mb-2 font-medium">Message received</h3>
-        <p className="font-serif text-gray-600">Thanks for getting in touch. Brandon will reply to your email.</p>
-      </div>
+      <div role="alert" className="enquiry-sent"><span className="enquiry-sent-light" aria-hidden="true" /><h3>Message received</h3><p>Thanks for getting in touch. Brandon will reply to your email.</p></div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="index-form space-y-6">
+    <form onSubmit={onSubmit} className="index-form enquiry-form" noValidate style={{ '--swell': Math.min(1, message.length / 300) } as React.CSSProperties}>
+      <span ref={field} className="enquiry-field" aria-hidden="true" />
       <FormHoneypot />
-      <div>
-        <label htmlFor={`${formId}-name`} className="block font-mono text-sm uppercase tracking-widest text-gray-600 mb-2">Name *</label>
-        <input
-          type="text"
-          name="name"
-          id={`${formId}-name`}
-          required
-          aria-required="true"
-          placeholder="Your name"
-          className="w-full bg-white border border-lab-black/10 rounded-sm p-3 text-lab-black placeholder-gray-400 focus:border-lab-accent focus:outline-none transition-colors"
-        />
-      </div>
-
-      <div>
-        <label htmlFor={`${formId}-email`} className="block font-mono text-sm uppercase tracking-widest text-gray-600 mb-2">Email *</label>
-        <input
-          type="email"
-          name="email"
-          id={`${formId}-email`}
-          required
-          aria-required="true"
-          placeholder="your.email@example.com"
-          className="w-full bg-white border border-lab-black/10 rounded-sm p-3 text-lab-black placeholder-gray-400 focus:border-lab-accent focus:outline-none transition-colors"
-        />
-      </div>
-
-      <div>
-        <label htmlFor={`${formId}-message`} className="block font-mono text-sm uppercase tracking-widest text-gray-600 mb-2">What would you like to work on?</label>
-        <textarea
-
-          name="message"
-          id={`${formId}-message`}
-          rows={4}
-          value={message}
+      <div className="enquiry-message">
+        <label htmlFor={`${formId}-message`}>What would you like to work on?</label>
+        <textarea name="message" id={`${formId}-message`} rows={3} value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell us what you’re developing, what you’re trying to figure out and where existing approaches are falling short."
-          className="w-full bg-white border border-lab-black/10 rounded-sm p-3 text-lab-black placeholder-gray-400 focus:border-lab-accent focus:outline-none transition-colors resize-none"
-        ></textarea>
+          placeholder="Tell us what you’re developing, what you’re trying to figure out and where existing approaches are falling short." />
+        <span className="enquiry-line" aria-hidden="true" />
       </div>
-
+      <div className="enquiry-details">
+        <CheckedField id={`${formId}-name`} name="name" label="Name *" placeholder="Your name" autoComplete="name" />
+        <CheckedField id={`${formId}-email`} name="email" type="email" label="Email *" placeholder="your.email@example.com" autoComplete="email" />
+      </div>
       <VisitDetailsChoice id={`${formId}-visit`} />
-
-      <button
-        type="submit"
-        disabled={status === 'submitting'}
-        className="w-full bg-lab-black hover:bg-lab-accent text-white font-mono text-sm uppercase tracking-widest py-4 rounded-sm transition-colors flex justify-center items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed focus:ring-2 focus:ring-lab-accent focus:ring-offset-2 focus:ring-offset-white"
-      >
-        {status === 'submitting' ? (
-          <>
-            <Loader2 size={16} className="animate-spin" aria-hidden="true" /> Sending...
-          </>
-        ) : (
-          "Send message"
-        )}
-      </button>
-
+      <div className="enquiry-actions"><button type="submit" disabled={status === 'submitting'} className="studio-action enquiry-submit">
+        {status === 'submitting' ? <><Loader2 size={14} className="animate-spin" aria-hidden="true" /> Sending...</> : 'Send message'}
+      </button></div>
       {(status === 'error' || status === 'rejected') && (
-        <p role="alert" className="text-red-600 font-mono text-xs text-center">{status === 'rejected' ? 'Your message could not be accepted. Please email brandon@quietloudlab.com instead.' : 'Your message was not confirmed. Please try again or email brandon@quietloudlab.com.'}</p>
+        <p role="alert" className="field-error"><CircleAlert size={14} aria-hidden="true" />{status === 'rejected' ? 'Your message could not be accepted. Please email brandon@quietloudlab.com instead.' : 'Your message was not confirmed. Please try again or email brandon@quietloudlab.com.'}</p>
       )}
     </form>
   );
 };
 
-const VisitDetailsChoice = ({ id }: { id: string }) => <div className="studio-form-notice"><label htmlFor={id}><input id={id} type="checkbox" name="include_visit" value="yes" defaultChecked /><span>Include visit details to help us understand how you found us.</span></label></div>;
+const CheckedField = ({ id, name, label, type = 'text', ...rest }: { id: string; name: string; label: string; type?: string; placeholder: string; autoComplete: string }) => {
+  const [error, setError] = useState('');
+  const input = useRef<HTMLInputElement>(null);
+  const check = () => { const { validity } = input.current!; setError(validity.valueMissing ? `Please add your ${name}.` : validity.typeMismatch ? 'Please check this email address.' : ''); };
+  useEffect(() => { const node = input.current!; node.addEventListener('check', check); return () => node.removeEventListener('check', check); }, []);
+  return <div className="checked-field" data-invalid={!!error}>
+    <label htmlFor={id}>{label}</label>
+    <input ref={input} id={id} name={name} type={type} required aria-required="true" aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} onBlur={check} onChange={() => { if (error) check(); }} {...rest} />
+    {error && <p id={`${id}-error`} className="field-error"><CircleAlert size={14} aria-hidden="true" />{error}</p>}
+  </div>;
+};
+
+// The words match what captureVisit() collects in attribution.ts; keep the two in step.
+const VisitDetailsChoice = ({ id }: { id: string }) => {
+  const box = useRef<HTMLSpanElement>(null);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: globalThis.PointerEvent) => { if (!box.current?.contains(event.target as Node)) setOpen(false); };
+    document.addEventListener('pointerdown', outside);
+    return () => document.removeEventListener('pointerdown', outside);
+  }, [open]);
+  return <div className="studio-form-notice">
+    <label htmlFor={id}><input id={id} type="checkbox" name="include_visit" value="yes" /><span>Include{' '}
+      <span ref={box} className="visit-tip" onPointerEnter={event => { if (event.pointerType === 'mouse') setOpen(true); }} onPointerLeave={event => { if (event.pointerType === 'mouse') setOpen(false); }}>
+        <button type="button" aria-describedby={`${id}-tip`} onClick={() => setOpen(true)} onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}
+          onKeyDown={event => { if (event.key === 'Escape' && open) { event.preventDefault(); event.stopPropagation(); setOpen(false); } }}>visit details</button>
+      </span>{' '}to help us understand how you found us.</span></label>
+    <span id={`${id}-tip`} className="visit-tip-text" role="tooltip" data-open={open}>The first page you opened, the site you came from, when you arrived and any campaign labels in the link you followed.</span>
+  </div>;
+};
 
 // Hidden from keyboard users and screen readers; discourage browser autofill.
 // Keep it in FormData so the JSON payload actually reaches Formspark's check.
@@ -508,10 +494,17 @@ const NewsletterForm = () => {
   const [leadId] = useState(() => crypto.randomUUID());
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error' | 'rejected'>('idle');
   const submittingRef = useRef(false);
+  const [error, setError] = useState('');
+  const check = (input: HTMLInputElement) => {
+    setError(input.validity.valueMissing ? 'Please add your email.' : input.validity.typeMismatch ? 'Please check this email address.' : '');
+    if (!input.validity.valid) input.focus();
+    return input.validity.valid;
+  };
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submittingRef.current) return;
+    if (!check(e.currentTarget.elements.namedItem('email') as HTMLInputElement)) return;
     submittingRef.current = true;
     setStatus('submitting');
 
@@ -534,7 +527,7 @@ const NewsletterForm = () => {
   }
 
   return (
-    <form onSubmit={onSubmit} className="index-newsletter flex flex-col gap-2">
+    <form onSubmit={onSubmit} className="index-newsletter flex flex-col gap-2" data-invalid={!!error} noValidate>
       <FormHoneypot />
       <label htmlFor={`${formId}-newsletter-email`} className="font-mono text-xs uppercase tracking-widest text-gray-600 text-center">Sign up for the quietloudlab newsletter</label>
       <div className="flex gap-0">
@@ -544,6 +537,9 @@ const NewsletterForm = () => {
           id={`${formId}-newsletter-email`}
           required
           aria-required="true"
+          aria-invalid={!!error}
+          aria-describedby={error ? `${formId}-newsletter-error` : undefined}
+          onChange={event => { if (error) check(event.currentTarget); }}
           placeholder="Email address"
           className="bg-white border border-lab-black/10 border-r-0 rounded-l-sm p-2 text-sm text-lab-black placeholder-gray-400 focus:border-lab-accent focus:outline-none transition-colors w-full"
         />
@@ -556,6 +552,7 @@ const NewsletterForm = () => {
           {status === 'submitting' ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <span>Subscribe</span>}
         </button>
       </div>
+      {error && <p id={`${formId}-newsletter-error`} role="alert" className="field-error"><CircleAlert size={14} aria-hidden="true" />{error}</p>}
       <VisitDetailsChoice id={`${formId}-visit`} />
       {(status === 'error' || status === 'rejected') && <p role="alert" className="text-red-600 font-mono text-xs">{status === 'rejected' ? 'Your subscription could not be accepted. Please email brandon@quietloudlab.com for help.' : 'Your subscription was not confirmed. Please try again.'}</p>}
     </form>
@@ -563,6 +560,56 @@ const NewsletterForm = () => {
 };
 
 // --- Sections ---
+
+/* The bar takes the tone of whatever is beneath it, so it never sits as a white strip on a dark chapter. */
+const DARK_CHAPTERS = '#main-content .studio-band, .index-footer';
+const useNavTone = (path: string) => {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const line = 30;
+      setDark([...document.querySelectorAll(DARK_CHAPTERS)].some(element => {
+        const { top, bottom } = element.getBoundingClientRect();
+        // The opening chapter starts just below the bar; treat it as already underneath.
+        return top <= (window.scrollY < 4 ? 64 : line) && bottom > line;
+      }));
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
+    schedule();
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); };
+  }, [path]);
+  return dark;
+};
+
+/* The bar steps aside while reading down and returns on the way up. */
+const useNavBar = () => {
+  const [bar, setBar] = useState({ hidden: false, raised: false });
+  useEffect(() => {
+    let last = window.scrollY, travel = 0;
+    const onScroll = () => {
+      const y = window.scrollY, step = y - last;
+      last = y;
+      travel = Math.sign(step) === Math.sign(travel) ? travel + step : step;
+      setBar(current => {
+        const hidden = y < 120 ? false : travel > 24 ? true : travel < -12 ? false : current.hidden;
+        const raised = y > 8;
+        return hidden === current.hidden && raised === current.raised ? current : { hidden, raised };
+      });
+    };
+    const reveal = (event: FocusEvent) => { if ((event.target as Element).closest?.('.index-nav')) setBar(current => ({ ...current, hidden: false })); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('focusin', reveal);
+    return () => { window.removeEventListener('scroll', onScroll); document.removeEventListener('focusin', reveal); };
+  }, []);
+  return bar;
+};
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -573,17 +620,20 @@ const Navigation = () => {
     const outside = (event: PointerEvent) => { if (!nav.current?.contains(event.target as Node)) setIsOpen(false); };
     const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { setIsOpen(false); toggle.current?.focus(); } };
     document.addEventListener('pointerdown', outside); document.addEventListener('keydown', escape);
-    return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape); };
+    document.documentElement.classList.add('menu-open');
+    return () => { document.documentElement.classList.remove('menu-open'); document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape); };
   }, [isOpen]);
   const path = usePath();
-  const items = [['Work', '/work'], ['Practice', '/practice'], ['Workshops', '/speaking'], ['Research', '/research'], ['About', '/about']];
-  return <nav className="index-nav" aria-label="Main" ref={nav}>
+  const dark = useNavTone(path);
+  const bar = useNavBar();
+  const items = [['Work', '/work'], ['Practice', '/practice'], ['Workshops', '/speaking'], ['Research', '/research'], ['Open work', '/tools'], ['About', '/about']];
+  return <nav className="index-nav" data-tone={dark || isOpen ? 'dark' : 'light'} data-hidden={bar.hidden && !isOpen} data-raised={bar.raised} data-open={isOpen} aria-label="Main" ref={nav}>
     <div className="index-nav-inner"><div className="index-brand"><PageLink to="/" aria-label="quietloudlab home" onClick={() => setIsOpen(false)}><Logo dark /></PageLink></div>
       <div className="studio-desktop-nav">{items.map(([label, to]) => <PageLink key={to} to={to} aria-current={path.startsWith(to) ? 'page' : undefined}>{label}</PageLink>)}</div>
       <PageLink to="/contact" className="studio-nav-contact" onClick={() => setIsOpen(false)}>Work with us</PageLink>
       <button type="button" ref={toggle} className="index-menu-button" aria-label={isOpen ? 'Close menu' : 'Open menu'} aria-expanded={isOpen} aria-controls="index-menu" onClick={() => setIsOpen(!isOpen)}>{isOpen ? <X size={20} /> : <span>Menu</span>}</button>
     </div>
-    <div id="index-menu" className="index-menu" data-open={isOpen} inert={!isOpen}>{[...items, ['Open work', '/tools'], ['Contact', '/contact']].map(([label, to]) => <PageLink key={to} to={to} aria-current={path === to ? 'page' : undefined} onClick={() => setIsOpen(false)}>{label}</PageLink>)}<TimeDisplay /></div>
+    <div id="index-menu" className="index-menu" data-open={isOpen} inert={!isOpen}>{[...items, ['Contact', '/contact']].map(([label, to], i) => <PageLink key={to} to={to} style={{ '--i': i } as React.CSSProperties} aria-current={path === to ? 'page' : undefined} onClick={() => setIsOpen(false)}>{label}</PageLink>)}<TimeDisplay /></div>
   </nav>;
 };
 
@@ -659,21 +709,22 @@ const ContactDialog = ({ mode, onMode, contactIntent }: { mode: 'call' | 'messag
     return () => { document.body.style.overflow = previousOverflow; };
   }, [isOpen]);
   return <dialog ref={ref} onClose={() => onMode(null)} onCancel={() => onMode(null)} aria-labelledby="enquiry-heading" className="index-dialog w-[calc(100%-2rem)] max-w-2xl max-h-[90dvh] m-auto bg-lab-white text-lab-black p-0 border border-lab-black/20 backdrop:bg-black/50">
-    <div className="p-6 md:p-8">
+    <div className="enquiry-sheet">
       <div className="studio-dialog-heading"><h2 id="enquiry-heading" className="text-3xl font-sans tracking-tight">What are you exploring?</h2><button type="button" onClick={() => onMode(null)} aria-label="Close enquiry" className="studio-dialog-close"><X size={22} aria-hidden="true" /></button></div>
-      {contactIntent ? <p className="mt-4 p-4 bg-lab-accent/10 border-l-2 border-lab-accent font-serif text-lg">{contactIntent.text}</p> : <p className="mt-3 font-serif text-lg text-gray-600">Have a difficult interaction problem, an emerging technological capability or a product opportunity you’d like to explore?</p>}
-      <div className="flex gap-6 border-b border-lab-black/15 my-6" role="group" aria-label="Choose how to get in touch">{(['message', 'call'] as const).map(item => <button type="button" key={item} aria-pressed={mode === item} onClick={() => onMode(item)} className={`pb-3 font-mono text-sm border-b-2 ${mode === item ? 'border-lab-accent text-lab-black' : 'border-transparent text-gray-600'}`}>{item === 'message' ? "Send a message" : 'Book a conversation'}</button>)}</div>
+      {contactIntent ? <p className="enquiry-context">{contactIntent.text}</p> : <p className="enquiry-context">Have a difficult interaction problem, an emerging technological capability or a product opportunity you’d like to explore?</p>}
+      <div className="enquiry-modes" role="group" aria-label="Choose how to get in touch">{(['message', 'call'] as const).map(item => <button type="button" key={item} aria-pressed={mode === item} onClick={() => onMode(item)}>{item === 'message' ? "Send a message" : 'Book a conversation'}</button>)}</div>
       <div hidden={mode !== 'message'}><ContactForm contactIntent={contactIntent} /></div>
       {mode === 'call' && <div><CalBooking /><p className="mt-5"><HomeLink href="https://cal.com/quietloudlab/chat">Open the booking page</HomeLink></p></div>}
     </div>
   </dialog>;
 };
 
-const Contact = ({ onEnquire }: { onEnquire: (mode: 'call' | 'message') => void }) => (
-  <section id="contact" className="index-contact" aria-labelledby="contact-heading"><h2 id="contact-heading">What are you exploring?</h2><div><p>Have a difficult interaction problem, an emerging technological capability or a product opportunity you’d like to explore?</p><div className="studio-links"><button type="button" className="studio-action" onClick={() => onEnquire('message')}>Send a message</button><button type="button" onClick={() => onEnquire('call')}>Book a conversation</button></div></div></section>
-);
+const Contact = ({ onEnquire }: { onEnquire: (mode: 'call' | 'message') => void }) => {
+  const field = useGlow<HTMLDivElement>({ host: 'section', reach: 1, ghost: true });
+  return <section id="contact" className="index-contact studio-band closing" aria-labelledby="contact-heading"><div ref={field} className="closing-field" aria-hidden="true" /><h2 id="contact-heading">What are you exploring?</h2><div><p>Have a difficult interaction problem, an emerging technological capability or a product opportunity you’d like to explore?</p><div className="studio-links"><button type="button" className="studio-action" onClick={() => onEnquire('message')}>Send a message</button><button type="button" onClick={() => onEnquire('call')}>Book a conversation</button></div></div></section>;
+};
 
-const Footer = () => <footer className="index-footer"><div className="studio-footer-top"><div className="studio-footer-contact"><div>Contact:<br /><a href="mailto:hello@quietloudlab.com">hello@quietloudlab.com</a></div><span>Designed in Dallas</span></div><div className="studio-footer-links"><div>{[['Work', '/work'], ['Practice', '/practice'], ['Research', '/research'], ['About', '/about']].map(([label, to]) => <PageLink key={to} to={to}>{label}</PageLink>)}</div><div><PageLink to="/tools">Open work</PageLink><PageLink to="/speaking">Talks & workshops</PageLink><PageLink to="/contact">Contact</PageLink><PageLink to="/privacy">Privacy</PageLink></div><div><a href="https://www.linkedin.com/company/quietloudlab">LinkedIn</a><a href="https://github.com/quietloudlab">GitHub</a><a href="mailto:hello@quietloudlab.com">Email</a></div></div><div className="studio-footer-newsletter"><NewsletterForm /></div></div><LogoSvg className="index-footer-wordmark" aria-hidden="true" /><div className="index-footer-bottom"><span>© 2026 quietloudlab</span><button type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>Back to top</button></div></footer>;
+const Footer = () => <footer className="index-footer"><div className="studio-footer-top"><div className="studio-footer-contact"><div>Contact:<br /><a href="mailto:hello@quietloudlab.com">hello@quietloudlab.com</a></div><span>Designed in Dallas</span></div><div className="studio-footer-links"><div>{[['Work', '/work'], ['Practice', '/practice'], ['Research', '/research'], ['About', '/about']].map(([label, to]) => <PageLink key={to} to={to}>{label}</PageLink>)}</div><div><PageLink to="/tools">Open work</PageLink><PageLink to="/speaking">Talks & workshops</PageLink><PageLink to="/contact">Contact</PageLink><PageLink to="/privacy">Privacy</PageLink></div><div><a href="https://www.linkedin.com/company/quietloudlab">LinkedIn</a><a href="https://github.com/quietloudlab">GitHub</a><a href="mailto:hello@quietloudlab.com">Email</a></div></div><div className="studio-footer-newsletter"><NewsletterForm /></div></div><LivingWordmark><LogoSvg className="index-footer-wordmark" aria-hidden="true" /></LivingWordmark><div className="index-footer-bottom"><span>© 2026 quietloudlab</span><button type="button" className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>Back to top <ArrowUp size={13} aria-hidden="true" /></button></div></footer>;
 
 // --- Speaking: shared primitives ---
 
@@ -751,7 +802,9 @@ const isPastCard = (card: SpeakingCard, today: string) => card.sortDate < today;
 
 // --- Speaking: hub components ---
 
-const SpeakingHubHero = () => <header className="speaking-hub-hero"><h1>Talks & workshops</h1><p>We combine discussion, practical exercises and shared experiments to help you explore emerging technology and develop new ways of working.</p></header>;
+const SpeakingHubHero = ({ quiet }: { quiet: boolean }) => <><header className="speaking-hub-hero"><h1>Talks & workshops</h1><p>We combine discussion, practical exercises and shared experiments to help you explore emerging technology and develop new ways of working.</p>{quiet && <p className="speaking-quiet" id="upcoming"><span className="sr-only">Upcoming: </span>No public sessions scheduled. <a href="#hire" onClick={event => { event.preventDefault(); document.getElementById('hire')?.scrollIntoView({ behavior: 'smooth' }); }}>Get in touch to plan one with your team.</a></p>}</header>
+  <ForkLine />
+  <figure className="speaking-lead-photo"><img src="/images/futures-workshop/timeline-building.webp" width="2400" height="1807" alt="Participants adding evidence-supported developments to the shared 2026 to 2033 timeline" fetchPriority="high" /></figure></>;
 
 type HubCardVariant = 'upcoming' | 'open-window';
 
@@ -778,19 +831,27 @@ const SpeakingUpcoming = ({ cards }: { cards: Array<{ card: SpeakingCard; varian
   </section>
 );
 
-const SpeakingPast = ({ events }: { events: SpeakingCard[] }) => (
-  <section id="past" className="py-16 md:py-24 px-6 md:px-12 max-w-screen-xl mx-auto" aria-labelledby="past-heading">
+// Only photographs known to come from, or be used for, that session.
+const PAST_IMAGES: Record<string, { src: string; alt: string }> = {
+  'ai-as-design-material-online-2026': { src: '/images/workshop_photos/ai_actions.png', alt: '' },
+  'designing-with-futures-ixdf-dallas-2026': { src: '/images/covers/futures.webp', alt: '' },
+  'ai-as-design-material-2026': { src: '/images/workshop_photos/amsterdam.jpg', alt: '' },
+};
+
+const SpeakingPast = ({ events }: { events: SpeakingCard[] }) => {
+  return <section id="past" className="py-16 md:py-24 px-6 md:px-12 max-w-screen-xl mx-auto" aria-labelledby="past-heading">
     <SectionHeader title="Past sessions" id="past-heading" />
-    <RevealText>
-      <div className="border-t border-lab-black/15">
-        {events.map((event) => {
-          const content = <><div className="speaking-past-meta"><p>{event.date}</p><p>{event.location}{event.venue ? ` · ${event.venue}` : ''}</p></div><div><p className="font-mono text-xs uppercase tracking-widest text-lab-accent mb-1">{event.formatTag}</p><h3 className="font-sans text-lg md:text-xl font-medium tracking-tight text-lab-black">{event.title}</h3></div></>;
-          return event.href ? <PageLink key={event.id} to={event.href} onClick={() => trackEvent(`Speaking Past: ${event.id}`)} className="speaking-past-row">{content}</PageLink> : <div key={event.id} className="speaking-past-row">{content}</div>;
-        })}
-      </div>
-    </RevealText>
-  </section>
-);
+    <div className="speaking-past-list">
+      {events.map((event) => {
+        const image = PAST_IMAGES[event.id];
+        // The format line already names an online venue.
+        const repeated = !!event.venue && event.formatTag.includes(event.venue);
+        const content = <><div className="speaking-past-meta"><p>{event.date}</p>{!repeated && <p>{event.location}{event.venue ? ` · ${event.venue}` : ''}</p>}</div><div><p>{event.formatTag}</p><h3>{event.title}</h3></div>{image && <img className="speaking-past-inline" src={image.src} alt={image.alt} loading="lazy" />}</>;
+        return event.href ? <PageLink key={event.id} to={event.href} onClick={() => trackEvent(`Speaking Past: ${event.id}`)} className="speaking-past-row">{content}</PageLink> : <div key={event.id} className="speaking-past-row">{content}</div>;
+      })}
+    </div>
+  </section>;
+};
 
 const SpeakingHireCTA = () => <section id="hire" className="speaking-hire" aria-labelledby="hire-heading"><div><h2 id="hire-heading">Bring quietloudlab to your team.</h2><p>We can build a talk, workshop or working session around your team’s questions, using examples and exercises that connect to your work.</p><div className="speaking-hero-links"><a href="https://cal.com/quietloudlab/speaking-event-collaborations" className="index-button index-button-solid">Book a conversation</a><a href="mailto:brandon@quietloudlab.com?subject=Speaking%20%2F%20Workshop%20Inquiry" className="index-button">Send an email</a></div></div><dl><div><dt>Talk</dt><dd>45–60 minutes</dd></div><div><dt>Workshop</dt><dd>3 hours to a full day</dd></div><div><dt>Private session</dt><dd>Scoped with your team</dd></div></dl></section>;
 
@@ -807,8 +868,8 @@ const SpeakingPage = () => {
   const showPast = pastEvents.length > 0;
   return (
     <PageShell>
-      <SpeakingHubHero />
-      <SpeakingUpcoming cards={upcomingCards} />
+      <SpeakingHubHero quiet={upcomingCards.length === 0} />
+      {upcomingCards.length > 0 && <SpeakingUpcoming cards={upcomingCards} />}
       {showPast ? <SpeakingPast events={pastEvents} /> : null}
       <SpeakingHireCTA />
     </PageShell>
@@ -2306,13 +2367,13 @@ const PageShell = ({ children }: { children?: React.ReactNode }) => {
   const path = usePath();
   const speaking = path.startsWith('/speaking');
   useEffect(() => {
-    if (!speaking) return;
+    if (!speaking || !hasNavigated()) return;
     const frame = requestAnimationFrame(() => { const heading = document.querySelector<HTMLElement>('.speaking-content h1'); heading?.setAttribute('tabindex', '-1'); heading?.focus({ preventScroll: true }); });
     return () => cancelAnimationFrame(frame);
   }, [path, speaking]);
   return (
   <div className="index-shell w-full bg-lab-white min-h-screen relative">
-    <a href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); document.getElementById('main-content')?.scrollIntoView(); }} className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-lab-black focus:text-lab-white focus:p-4 focus:font-mono focus:text-sm">Skip to content</a>
+    <a href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); document.getElementById('main-content')?.scrollIntoView(); }} className="skip-link">Skip to content</a>
     <Navigation />
     <main key={path} id="main-content" tabIndex={-1} className={speaking ? "speaking-content focus:outline-none" : "focus:outline-none"}>{children}</main>
     <Footer />
@@ -2326,16 +2387,17 @@ const StudioRoute = ({ path }: { path: string }) => {
   const enquire = (text: string) => { setContactIntent({ text, id: Date.now() }); setContactMode('message'); trackEvent('Studio enquiry'); };
   const contact = <Contact onEnquire={mode => { setContactIntent(null); setContactMode(mode); }} />;
   useEffect(() => {
+    if (!hasNavigated()) return;
     const frame = requestAnimationFrame(() => document.querySelector<HTMLElement>('.studio-page h1')?.focus({ preventScroll: true }));
     return () => cancelAnimationFrame(frame);
   }, [path]);
   const shared = { navigate: navigateTo, onEnquire: enquire };
   let content: React.ReactNode;
   if (path === '/') content = <IndexHome {...shared} contact={contact} />;
-  else if (path === '/contact') content = <div className="studio-page studio-contact-page"><header className="studio-hero"><h1 tabIndex={-1}>What are you<br />exploring?</h1></header><div className="studio-contact-grid"><div className="studio-prose"><p>Have a difficult interaction problem, an emerging technological capability or a product opportunity you’d like to explore?</p><p>Tell us a little about what you’re working on. We can arrange an initial conversation to understand the opportunity, explore how we might help and agree on a useful place to begin.</p><p>You’ll speak directly with Brandon.</p><div className="studio-links"><a href="mailto:brandon@quietloudlab.com">brandon@quietloudlab.com</a><button onClick={() => setContactMode('call')}>Book a conversation</button></div></div><ContactForm contactIntent={null} /></div></div>;
+  else if (path === '/contact') content = <div className="studio-page studio-contact-page"><div className="studio-contact-grid"><div className="studio-prose"><h1 tabIndex={-1}>What are you<br />exploring?</h1><p>Have a difficult interaction problem, an emerging technological capability or a product opportunity you’d like to explore?</p><p>Tell us a little about what you’re working on. We can arrange an initial conversation to understand the opportunity, explore how we might help and agree on a useful place to begin.</p><p>You’ll speak directly with Brandon.</p><div className="studio-links"><a href="mailto:brandon@quietloudlab.com">brandon@quietloudlab.com</a><button onClick={() => setContactMode('call')}>Book a conversation</button></div></div><ContactForm contactIntent={null} /></div></div>;
   else {
     const Page = path === '/practice' ? PracticePage : path === '/research' ? ResearchPage : path === '/tools' ? ToolsPage : path === '/about' ? AboutPage : path === '/privacy' ? PrivacyPage : null;
-    content = <div className={`studio-page${path === '/research' ? ' studio-research-page' : ''}`}>{Page ? <Page {...shared} /> : <header className="studio-hero"><p className="studio-kicker">Page not found</p><h1 tabIndex={-1}>That page isn’t here.</h1><PageLink to="/work" className="studio-text-link">Explore the work</PageLink></header>}{path !== '/practice' && contact}</div>;
+    content = <div className={`studio-page${path === '/research' ? ' studio-research-page' : ''}`}>{Page ? <Page {...shared} /> : <header className="studio-hero studio-missing"><SignalLine /><p className="studio-kicker">Page not found</p><h1 tabIndex={-1}>That page isn’t here.</h1><PageLink to="/work" className="studio-text-link">Explore the work</PageLink></header>}{path !== '/practice' && contact}</div>;
   }
   return <PageShell>{content}<ContactDialog mode={contactMode} onMode={setContactMode} contactIntent={contactIntent} /></PageShell>;
 };
@@ -2349,7 +2411,7 @@ const WorkRoute = ({ path }: { path: string }) => {
     trackEvent('Work enquiry');
   };
   return <PageShell>
-    <WorkPage path={path} onNavigate={navigateTo} onEnquire={enquire} />
+    <WorkPage path={path} onNavigate={navigateTo} onEnquire={enquire} closing={intent => <Contact onEnquire={mode => { if (mode === 'message') enquire(intent); else { setContactIntent(null); setContactMode('call'); } }} />} />
     <ContactDialog mode={contactMode} onMode={setContactMode} contactIntent={contactIntent} />
   </PageShell>;
 };
@@ -2360,6 +2422,7 @@ const AlternativeRoute = ({ path }: { path: string }) => {
   const page = path === '/explorations/lore' ? 'lore' : 'practice';
   const enquire = (text: string) => { setContactIntent({ text, id: Date.now() }); setContactMode('message'); };
   useEffect(() => {
+    if (!hasNavigated()) return;
     const frame = requestAnimationFrame(() => document.querySelector<HTMLElement>('.alt-page h1')?.focus({ preventScroll: true }));
     return () => cancelAnimationFrame(frame);
   }, [path]);
@@ -2417,5 +2480,6 @@ const App = () => {
   );
 };
 
+startRouting(flushSync);
 const root = createRoot(document.getElementById('root')!);
 root.render(<MotionConfig reducedMotion="user"><App /></MotionConfig>);

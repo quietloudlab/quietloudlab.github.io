@@ -13,8 +13,14 @@ export type WorkFigure = {
   width: number; height: number;
   layout?: 'half' | 'full' | 'strip' | 'wide' | 'narrow' | 'third' | 'inset';
   tone?: 'light' | 'dark';
+  /** States of one time-based interaction, shown as a sequence. */
+  frames?: string[];
+  /** Show a legible detail with the whole board inset; value is the object-position of the detail. */
+  detail?: string;
+  /** Crop for a feature figure. */
+  focus?: string;
 };
-export type WorkGalleryGroup = { heading: string; columns?: 2 | 3; presentation?: 'scroll'; figures: WorkFigure[] };
+export type WorkGalleryGroup = { heading: string; columns?: 2 | 3; presentation?: 'scroll' | 'sequence' | 'feature'; bleed?: boolean; figures: WorkFigure[] };
 
 export type WorkProject = {
   slug: string;
@@ -32,6 +38,7 @@ export type WorkProject = {
   imageHeight?: number;
   imageFit?: 'contain';
   imageTone?: 'dark';
+  cover?: { src: string; alt: string; width: number; height: number; position?: string };
   gallery?: WorkGalleryGroup[];
   alt?: string;
   caption: string;
@@ -55,6 +62,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     credit: 'AI Interaction Atlas & Studio · Open framework and software by quietloudlab', type: 'Framework & working software', period: '2026',
     role: 'Framework creation, interaction design & development', needs: ['product', 'experience', 'team'],
     visual: 'image', image: '/images/atlas/atlas_preview.webp', imageWidth: 5783, imageHeight: 3629, alt: 'A human–AI system mapped in AI Interaction Studio',
+    cover: { src: '/images/covers/atlas.webp', width: 1800, height: 1087, alt: 'Connected human, system and data nodes in AI Interaction Studio' },
     caption: 'AI Interaction Studio: a canvas for mapping the people, software, data and constraints behind an experience.',
     gallery: [
       {
@@ -146,6 +154,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     credit: 'Commissioned product design for Lore', type: 'Product discovery & prototype', period: '2025',
     role: 'Research, product definition, information architecture & experience design', needs: ['product', 'experience'],
     visual: 'image', image: '/images/lore/opening-and-import.webp', imageWidth: 3290, imageHeight: 1802, imageFit: 'contain', imageTone: 'dark',
+    cover: { src: '/images/covers/lore.webp', width: 1460, height: 840, position: '50% 88%', alt: 'Lore’s globe, with friends’ memories gathered where they happened' },
     alt: 'Four Lore prototype screens: three onboarding screens reading “Your photos tell a story”, “But not the whole story” and “They capture what the story looks like”, and a screen importing photos onto a globe.',
     caption: 'Onboarding and photo import in the Lore prototype.',
     gallery: [
@@ -172,6 +181,7 @@ export const WORK_PROJECTS: WorkProject[] = [
       },
       {
         "src": "/images/lore/mental-spaces.webp",
+            "detail": "146%",
         "alt": "Synthesis board of sticky notes grouped under three mental spaces: in-the-moment capture and collect, meaning-making and storytelling, and long-term memory work.",
         "caption": "Research synthesis: three mental spaces people move through with their memories.",
         "width": 2400,
@@ -222,6 +232,7 @@ export const WORK_PROJECTS: WorkProject[] = [
       },
       {
         "src": "/images/lore/action-mapping.webp",
+            "detail": "247%",
         "alt": "Board of sticky notes in five columns: input content, output content, user actions, AI actions and system actions.",
         "caption": "Action mapping: what the product takes in and produces, and which actions belong to people, to AI and to the wider system.",
         "width": 4956,
@@ -238,7 +249,8 @@ export const WORK_PROJECTS: WorkProject[] = [
         "src": "/images/lore/import-sequence.webp",
         "alt": "Five screens of the import flow: importing photos, finding your adventures, recognizing friendships, understanding your moments, and a summary reading “322 memories across 8 countries”.",
         "caption": "Prototype import sequence: showing how photo organization would be explained.",
-        "width": 3712,
+        "frames": [1, 2, 3, 4, 5].map(n => `/images/lore/import/${n}.webp`),
+            "width": 3712,
         "height": 1647,
         "layout": "full",
         "tone": "dark"
@@ -357,6 +369,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     gallery: [
       {
         "heading": "Canvases from the workshop",
+        "bleed": false,
         "figures": [
           {
             "src": "/images/postnl/contextual-swim-lanes.webp",
@@ -403,6 +416,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     credit: 'Designing with Futures · A quietloudlab workshop', type: 'Speculative-design workshop', period: '2026',
     role: 'Workshop creation, design fiction & facilitation', needs: ['direction', 'team'],
     visual: 'image', image: '/images/futures-workshop/artifact-sensor-tree.webp', imageWidth: 596, imageHeight: 811, alt: 'Fictional evidence for a workshop: a tree integrated with municipal sensors in DFW, 2033',
+    cover: { src: '/images/covers/futures.webp', width: 1840, height: 961, alt: 'Participants working in groups with the fictional evidence' },
     caption: 'A municipal sensor tree: fictional evidence from DFW, 2033, created for the Designing with Futures workshop with IxDF Dallas.',
     question: 'What would have to change for an unfamiliar scene from 2033 to feel ordinary?',
     intervention: "We made fictional photographs, field notes and a public hearing set in DFW in 2033: artifacts participants could investigate rather than a story they were told. A future that arrives as evidence invites the questions people ask of real evidence. What am I looking at? What does it imply? What had to happen for this to exist?",
@@ -418,6 +432,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     credit: 'Otherside Journal · Independent research & product development by quietloudlab', type: 'Independent research & product development', period: '2024–present · In development',
     role: 'Research, product & interaction design, iOS development', needs: ['product', 'experience'],
     visual: 'image', image: '/images/otherside/otherside-hero.webp', imageWidth: 3290, imageHeight: 1802, imageFit: 'contain', imageTone: 'dark',
+    cover: { src: '/images/covers/otherside.webp', width: 860, height: 870, position: '50% 40%', alt: 'The Reflect sheet asking “What was different about the house this time?”' },
     alt: 'Three Otherside Journal screens: the home screen with recurring symbols and people, the history of the symbol water, and the Reflect sheet with an answered question.',
     caption: 'Home, an element’s history and the Reflect sheet in the current development build. All screens show a synthetic test journal.',
     gallery: [

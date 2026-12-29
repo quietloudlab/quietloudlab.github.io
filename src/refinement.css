@@ -1,0 +1,214 @@
+/* ---------------------------------------------------------------------------
+   Refinement pass (Dec 29). Loaded last.
+   Structure, copy and the hero stroke are unchanged. This layer replaces the many
+   one-off sizes, trackings, radii and card styles below it with one small system.
+   #root gives it enough weight to settle the earlier layers without !important.
+--------------------------------------------------------------------------- */
+:root {
+  /* Type: four heading steps, a lead and a body. Tracking tightens with size. */
+  --type-display: clamp(44px, 5.4vw, 76px);
+  --type-statement: clamp(32px, 4vw, 56px);
+  --type-title: clamp(30px, 3.4vw, 46px);
+  --type-heading: clamp(21px, 1.7vw, 24px);
+  --type-lead: clamp(19px, 1.6vw, 22px);
+  --type-body: 17px;
+
+  /* Surfaces: one tile, one outer radius, and an inner radius that is concentric with it. */
+  --tile: #f3f3f3;
+  --tile-hover: #eeeeee;
+  --tile-dark: #1d1d1d;
+  --tile-radius: 24px;
+  --tile-inset: 10px;
+  --image-radius: 14px;
+  --dot: rgb(0 0 0 / .15);
+  --dot-size: 22px;
+  --dots: radial-gradient(circle, var(--dot) 0, var(--dot) .7px, transparent 1.3px);
+
+  --index-muted: #6a6a6a;
+  /* The nav hairline now sits inside the bar, so the bar is 1px shorter. */
+  --nav-h: 58px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* --- Type ---------------------------------------------------------------- */
+#root .index-shell { font-size: var(--type-body); letter-spacing: -.0055em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+#root .index-shell main :is(h1, h2, h3) { font-weight: 500; }
+
+#root .index-shell :is(.studio-hero h1, .work-heading h1, .work-case-heading h1, .speaking-content h1) {
+  font-size: var(--type-display); line-height: 1.04; letter-spacing: -.0225em;
+}
+#root .index-shell :is(.studio-page .studio-statement, .studio-page .studio-question, .studio-home-intro > p) {
+  font-size: var(--type-statement); font-weight: 500; line-height: 1.1; letter-spacing: -.021em; text-wrap: balance;
+}
+#root .index-shell .studio-home-intro > p { font-size: clamp(27px, 3.1vw, 42px); line-height: 1.16; letter-spacing: -.019em; }
+#root .index-shell :is(
+  .studio-section > h2, .studio-section > div > h2, .studio-tool-feature h2, .studio-research-heading h2,
+  .studio-modes-heading > h2, .studio-review-offer h3, .index-contact h2, .work-inquiry h2, .work-history h2,
+  .speaking-section-heading h2, .speaking-hire h2
+) { font-size: var(--type-title); line-height: 1.1; letter-spacing: -.02em; }
+#root .index-shell :is(
+  .work-card h3.work-project-name, .studio-practice-paths h3, .studio-start-grid h3, .studio-modes h3,
+  .studio-partnership-options h3, .case-related-links h3, .speaking-past-row h3
+) { font-size: var(--type-heading); line-height: 1.2; letter-spacing: -.015em; }
+#root .index-shell .work-reference.is-compact h3 { font-size: 17px; line-height: 1.3; letter-spacing: -.01em; }
+#root .index-shell .studio-service-title { font-size: clamp(23px, 2.2vw, 30px); font-weight: 500; line-height: 1.18; letter-spacing: -.017em; }
+#root .index-shell .studio-service-name { font-size: 15px; letter-spacing: -.0055em; }
+
+/* Supporting text steps back in colour, not only in size. Long-form prose stays in ink. */
+#root .index-shell :is(.studio-hero-bottom > p, .index-contact p, .work-case-summary, .speaking-hub-hero > p:not(.index-meta), .speaking-lead, .studio-review-offer p, .work-inquiry p, .studio-research-detail) {
+  font-size: var(--type-lead); line-height: 1.4; letter-spacing: -.011em; color: var(--index-muted); text-wrap: pretty;
+}
+#root .index-shell :is(.work-card-result, .studio-practice-paths p, .studio-start-grid p, .studio-modes p, .studio-partnership-options p, .studio-research-intro p, .case-related-links p, .studio-tool-feature p:not(.studio-kicker), .speaking-hire p:not(.index-meta)) {
+  font-size: var(--type-body); line-height: 1.45; letter-spacing: -.007em; color: var(--index-muted); text-wrap: pretty;
+}
+#root .index-shell :is(.studio-prose p, .studio-service-content > p, .studio-method-note) { font-size: 18px; line-height: 1.5; letter-spacing: -.007em; }
+#root .index-shell .studio-band { --index-muted: #a0a0a0; }
+
+/* --- Navigation ---------------------------------------------------------- */
+#root .index-nav { border: 0; background: rgb(255 255 255 / .84); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); transition: background-color .25s ease, color .25s ease; }
+#root .index-nav .index-nav-inner { border-bottom: 1px solid rgb(0 0 0 / .12); transition: border-color .25s ease; }
+#root .index-nav :is(.studio-desktop-nav a, .studio-nav-contact) { font-weight: 500 !important; letter-spacing: -.005em !important; }
+#root .index-nav .studio-nav-contact { transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
+#root .index-nav[data-tone=dark] { background: #111; color: #f5f5f3; }
+#root .index-nav[data-tone=dark] .index-nav-inner { border-bottom-color: rgb(255 255 255 / .2); }
+#root .index-nav[data-tone=dark] :is(.index-brand, .index-brand a, .index-brand svg, .index-menu-button) { color: #f5f5f3; }
+#root .index-nav[data-tone=dark] .studio-nav-contact { background: #f5f5f3; border-color: #f5f5f3; color: #111; }
+#root .index-nav[data-tone=dark] .index-menu-button:is(:hover, [aria-expanded=true]) { background: #2a2a2a; }
+#root .index-nav[data-tone=dark] .index-menu { color: #141414; }
+
+/* --- Buttons ------------------------------------------------------------- */
+#root .index-shell :is(.index-button, .studio-action, .work-button, .studio-service-pill, .studio-intro-cta, button.studio-text-link, .studio-links > button, .index-footer-bottom button, form button[type=submit]) {
+  font-weight: 500 !important; letter-spacing: -.005em !important;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .15s var(--ease-out);
+}
+#root .index-shell :is(.index-button, .studio-action, .work-button, .studio-service-pill, .studio-intro-cta, button.studio-text-link, .studio-links > button):active { transform: scale(.975); }
+
+/* --- Tiles --------------------------------------------------------------- */
+#root .index-shell :is(
+  .studio-projects .work-card, .work-index .work-card, .studio-practice-paths > a, .studio-research-resources,
+  .work-index > .work-inquiry, .speaking-upcoming-list .speaking-event-card
+) { background-color: var(--tile); border: 0; border-radius: var(--tile-radius); }
+
+/* Project cards: same frame, same crop, caption on a shared baseline grid. */
+#root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) { gap: 20px; align-items: stretch; }
+#root .index-shell :is(.studio-projects, .work-index .work-grid) .work-card { margin: 0; overflow: hidden; transition: background-color .2s ease; }
+#root .index-shell .work-index .work-card-link:hover { background: transparent; }
+#root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) .work-card .work-visual {
+  width: calc(100% - var(--tile-inset) * 2); margin: var(--tile-inset) var(--tile-inset) 0;
+  aspect-ratio: 1.826; border-radius: var(--image-radius);
+}
+#root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) .work-card .work-visual > img { width: 100%; height: 100%; object-fit: cover; }
+#root .index-shell :is(.studio-projects, .work-grid) .work-visual > img { transition: transform .5s var(--ease-out); }
+/* A hairline keeps pale artwork from dissolving into the tile. */
+#root .index-shell :is(.studio-projects, .work-grid) .work-visual::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); pointer-events: none; }
+#root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) .work-card-copy { position: relative; padding: 22px 18px 26px; }
+#root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) .work-card-copy > h3 { padding-right: 44px; }
+#root .index-shell .work-card-copy .work-card-result { margin-top: 6px; max-width: 44ch; }
+#root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) .work-card-copy::after {
+  content: ''; position: absolute; top: 20px; right: 18px; width: 28px; height: 28px; border-radius: 50%;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23141414' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6h8M6.5 2.5 10 6l-3.5 3.5'/%3E%3C/svg%3E") center no-repeat;
+  transition: transform .3s var(--ease-out), filter .2s ease;
+}
+#root .index-shell .work-card-link:is(:hover, :focus-visible) .work-card-copy::after { transform: translateX(3px); filter: invert(1); }
+#root .index-shell .work-card-link:focus-visible { outline-offset: -3px; border-radius: var(--tile-radius); }
+
+#root .index-shell .work-index .work-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+#root .index-shell .work-index .work-list .work-card-link { padding: 12px 12px 12px 24px; }
+/* The PostNL map has to fit the shared crop at every card width. */
+#root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) .work-visual-note { display: none; }
+#root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) .postnl-map { inset: 10% 8%; }
+@media (min-width: 761px) and (max-width: 1100px), (max-width: 480px) {
+  #root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) .postnl-start { font-size: 24px; }
+  #root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) .postnl-steps { gap: 6px; }
+  #root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) .postnl-steps > span { padding: 6px 8px; font-size: 11px; }
+}
+
+/* Working together: the statement, then three equal tiles on a dot field. */
+#root .index-shell .studio-home #working-together { display: block; background: none; border: 0; border-radius: 0; padding: 0; }
+#root .index-shell #working-together > div:first-child { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; margin-bottom: clamp(40px, 4.5vw, 64px); }
+#root .index-shell #working-together h2 { max-width: 24ch; margin: 0; }
+#root .index-shell .studio-practice-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+#root .index-shell .studio-practice-paths > a {
+  position: relative; display: flex; flex-direction: column; min-height: clamp(320px, 29vw, 400px); padding: 28px; overflow: hidden;
+  background-image: linear-gradient(to top, var(--tile) 34%, transparent 62%), var(--dots);
+  background-size: auto, var(--dot-size) var(--dot-size); background-position: 0 0, center top;
+}
+#root .index-shell .studio-practice-paths .studio-service-drawing { width: min(100%, 272px); height: auto; margin: auto; color: #2a2a2a; overflow: visible; }
+#root .index-shell .studio-practice-paths .studio-service-drawing * { vector-effect: non-scaling-stroke; stroke-width: 1.1; }
+#root .index-shell .studio-practice-paths .studio-service-drawing :is(rect, circle:not(.drawing-node)) { fill: rgb(255 255 255 / .72); }
+#root .index-shell .studio-practice-paths .drawing-alternative { stroke-dasharray: 3 5; }
+#root .index-shell .studio-practice-paths .drawing-node { fill: #141414; }
+#root .index-shell .studio-practice-paths p { margin-top: 6px; max-width: 30ch; min-height: 2.9em; }
+#root .index-shell .studio-practice-paths a:hover h3 { text-decoration: none; }
+@keyframes drawing-flow { to { stroke-dashoffset: -16; } }
+#root .index-shell .studio-practice-paths a:is(:hover, :focus-visible) .drawing-alternative { animation: drawing-flow .9s linear infinite; }
+
+/* Dark chapters use the same tile, one step lighter than the page. */
+#root .index-shell :is(.studio-starts .studio-start-grid, .studio-modes) { gap: 20px; }
+#root .index-shell :is(.studio-starts .studio-start-grid article, .studio-modes article) {
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 28px; background: var(--tile-dark); border-radius: var(--tile-radius);
+}
+#root .index-shell :is(.studio-start-grid, .studio-modes) article > :is(svg, p) { margin-inline: 0; }
+#root .index-shell .studio-starts .studio-start-grid h3 { margin: 40px 0 10px; }
+#root .index-shell .studio-starts .studio-start-grid article > p { flex: 0 0 auto; max-width: 40ch; }
+#root .index-shell .studio-starts .studio-start-grid article > button { margin-top: auto; }
+#root .index-shell .studio-starts .studio-start-grid article > p:last-of-type { margin-bottom: 32px; }
+#root .index-shell .studio-starts .studio-review-offer { width: 100%; max-width: none; margin-top: 20px; background: var(--tile-dark); border: 0; border-radius: var(--tile-radius); padding-block: clamp(56px, 6vw, 88px); }
+
+/* --- Research ------------------------------------------------------------ */
+#root .index-shell .studio-question-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px; }
+#root .index-shell .studio-question-links > span { grid-column: 1 / -1; font-size: 13px; color: var(--index-muted); }
+#root .index-shell .studio-question-links .work-reference {
+  display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 16px; padding: 8px; background: var(--tile-dark); border-radius: 18px; transition: background-color .2s ease;
+}
+#root .index-shell .studio-question-links .work-reference:hover { background: #262626; }
+#root .index-shell .studio-question-links .work-reference .work-visual { width: 104px; aspect-ratio: 1.5; border-radius: 10px; }
+
+/* --- Hero and rhythm ----------------------------------------------------- */
+#root .index-shell .original-hero {
+  background-color: var(--tile);
+}
+#root .index-shell .original-hero::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--dots) center / var(--dot-size) var(--dot-size);
+  -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 50%, transparent 30%, #000 100%);
+          mask-image: radial-gradient(ellipse 62% 70% at 50% 50%, transparent 30%, #000 100%);
+}
+#root .index-shell .original-hero-trail-item > :is(img, video) { border-radius: var(--image-radius); }
+#root .index-shell .studio-home-intro { padding-block: clamp(80px, 9.5vw, 144px); gap: 28px; }
+/* The invitation and the footer each brought their own space; one is enough. */
+#root .index-shell .studio-page .index-contact { margin-top: 0; padding-block: clamp(96px, 11vw, 168px); gap: 20px; }
+#root .index-shell .studio-page .index-contact .studio-links { margin-top: 28px; }
+#root .index-shell:has(.studio-page > .index-contact, .studio-home-content > .index-contact, .studio-starts + .studio-section) .index-footer { margin-top: 0; }
+#root .index-shell .studio-page > .studio-starts + .studio-section { padding-bottom: var(--editorial-space); }
+
+/* A framed map, rather than loose nodes on the tile. */
+#root .index-shell .studio-resource-reference > img { background: #151617; border-radius: var(--image-radius); }
+
+/* --- Page details -------------------------------------------------------- */
+#root .index-shell .studio-contact-grid .studio-links { justify-items: start; }
+#root .index-shell .speaking-past-row { border-radius: 16px; }
+
+@media (max-width: 900px) {
+  #root .index-shell .studio-question-links { grid-template-columns: 1fr; }
+  #root .index-shell .studio-practice-paths > a { padding: 22px; }
+}
+@media (max-width: 760px) {
+  :root { --tile-radius: 20px; --image-radius: 12px; --tile-inset: 8px; --nav-h: 54px; }
+  /* Phones show footage behind the stroke instead of the trail, so no dots and no rounded corners. */
+  #root .index-shell .original-hero::before { display: none; }
+  #root .index-shell .original-hero-mobile-media { border-radius: 0; }
+  #root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) { gap: 14px; }
+  #root .index-shell :is(.studio-practice-paths, .studio-starts .studio-start-grid, .studio-modes) { grid-template-columns: 1fr; gap: 14px; }
+  #root .index-shell .studio-practice-paths > a { min-height: 268px; }
+  #root .index-shell .studio-practice-paths .studio-service-drawing { width: 216px; }
+  #root .index-shell .studio-practice-paths p { min-height: 0; }
+  #root .index-shell :is(.studio-starts .studio-start-grid article, .studio-modes article) { padding: 22px; }
+  #root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) .work-card-copy { padding: 18px 14px 22px; }
+  #root .index-shell :is(.studio-projects, .work-grid:not(.work-list)) .work-card-copy::after { top: 16px; right: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root .index-shell :is(.work-visual > img, .work-card, .work-card-copy, .work-reference, .index-button, .studio-action, .work-button, .studio-text-link, .studio-service-pill)::after,
+  #root .index-shell :is(.work-visual > img, .work-card, .work-reference, .index-button, .studio-action, .work-button, .studio-text-link, .studio-service-pill) { transition: none; }
+  #root .index-shell .studio-practice-paths a .drawing-alternative { animation: none !important; }
+}

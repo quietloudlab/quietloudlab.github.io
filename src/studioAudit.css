@@ -34,7 +34,7 @@
 .index-shell .studio-page .studio-privacy h2 {
   font-size: clamp(25px, 2.5vw, 30px);
   line-height: 1.2;
-  letter-spacing: -.025em;
+  letter-spacing: -.0125em;
   margin: 0 0 22px;
 }
 .index-shell .studio-page .studio-privacy p {

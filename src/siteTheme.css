@@ -1,9 +1,9 @@
 /* Shared interior-page and interaction styles for the Index-inspired site. */
 .speaking-content { width: calc(100% - 80px); max-width: 1120px; margin: 0 auto; padding-top: 125px; }
 .speaking-content h1:focus { outline: none; }
-.speaking-content h1 { font-size: clamp(42px, 5.4vw, 68px); font-weight: 400; letter-spacing: -.04em; line-height: 1.06; }
-.speaking-content h2 { font-size: clamp(28px, 3vw, 36px); font-weight: 400; letter-spacing: -.025em; line-height: 1.15; }
-.speaking-content h3 { font-size: 25px; font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
+.speaking-content h1 { font-size: clamp(42px, 5.4vw, 68px); font-weight: 400; letter-spacing: -.02em; line-height: 1.06; }
+.speaking-content h2 { font-size: clamp(28px, 3vw, 36px); font-weight: 400; letter-spacing: -.0125em; line-height: 1.15; }
+.speaking-content h3 { font-size: 25px; font-weight: 400; letter-spacing: -.01em; line-height: 1.2; }
 .speaking-content p, .speaking-content li { line-height: 1.5; }
 .speaking-content .font-serif { font-family: var(--font-sans); }
 .speaking-content blockquote, .speaking-content blockquote .font-serif { font-family: var(--font-sans); }
@@ -95,7 +95,7 @@
 /* Contact and embedded booking are part of the same visual system. */
 .index-dialog { border: 1px solid var(--index-ink); border-radius: 0; }
 .index-dialog > div:first-child { border-color: var(--index-rule); }
-.index-dialog h2 { font-size: 32px; line-height: 1.1; font-weight: 400; letter-spacing: -.025em; }
+.index-dialog h2 { font-size: 32px; line-height: 1.1; font-weight: 400; letter-spacing: -.0125em; }
 .index-dialog .font-serif { font-family: inherit; font-size: 17px; line-height: 1.45; }
 .index-dialog [role="group"] { gap: 0; border: 0; }
 .index-dialog [role="group"] button { padding: 9px 13px; border: 1px solid var(--index-ink); font-size: 16px; min-height: 42px; }
@@ -112,7 +112,7 @@
 .index-shell .work-story-panel aside { border-color: var(--index-rule); }
 .index-shell .work-history h2, .index-shell .work-related-heading h2 { font-size: 32px; line-height: 1.15; }
 .index-shell .work-not-found { padding-top: 140px; padding-bottom: 60px; }
-.index-shell .work-not-found h1 { font-size: clamp(40px, 5vw, 68px); letter-spacing: -.04em; line-height: 1.1; }
+.index-shell .work-not-found h1 { font-size: clamp(40px, 5vw, 68px); letter-spacing: -.02em; line-height: 1.1; }
 
 @media (max-width: 1000px) {
   .speaking-detail-body { gap: 35px; grid-template-columns: 1.5fr 1fr; }
