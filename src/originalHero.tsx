@@ -99,7 +99,7 @@ export function OriginalHero(_props: { navigate: (to: string) => void }) {
     // Slow is small and quiet; fast is large and loud.
     const speed = distance / Math.max(16, now - previous.at);
     const bounds = event.currentTarget.getBoundingClientRect();
-    spawn(event.clientX - bounds.left, event.clientY - bounds.top, speed < .7 ? 160 : speed < 1.7 ? 220 : 300, 1500);
+    spawn(event.clientX - bounds.left, event.clientY - bounds.top, speed < .7 ? 120 : speed < 1.7 ? 160 : 210, 1500);
   };
 
   return <header ref={ref} className="original-hero" aria-label="Introduction" onPointerMove={onMove} onPointerLeave={() => { lastPoint.current = null; }}>
