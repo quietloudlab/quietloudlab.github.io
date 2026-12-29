@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef, useId } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
-import { ArrowUp, CircleAlert, Info, X, Check, Loader2, Users, Compass, Code2, Building2, Plus, type LucideIcon } from 'lucide-react';
+import { ArrowUp, CircleAlert, X, Check, Loader2, Users, Compass, Code2, Building2, Plus, type LucideIcon } from 'lucide-react';
 import { submitForm } from './formSubmission';
 import { WorkPage } from './work';
 import { IndexHome } from './indexHome';
@@ -472,12 +472,12 @@ const VisitDetailsChoice = ({ id }: { id: string }) => {
     return () => document.removeEventListener('pointerdown', outside);
   }, [open]);
   return <div className="studio-form-notice">
-    <label htmlFor={id}><input id={id} type="checkbox" name="include_visit" value="yes" /><span>Include visit details to help us understand how you found us.</span></label>
-    <span ref={box} className="visit-tip" onPointerEnter={event => { if (event.pointerType === 'mouse') setOpen(true); }} onPointerLeave={event => { if (event.pointerType === 'mouse') setOpen(false); }}>
-      <button type="button" aria-label="What visit details include" aria-describedby={`${id}-tip`} onClick={() => setOpen(true)} onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}
-        onKeyDown={event => { if (event.key === 'Escape' && open) { event.preventDefault(); event.stopPropagation(); setOpen(false); } }}><Info size={15} strokeWidth={1.75} aria-hidden="true" /></button>
-      <span id={`${id}-tip`} role="tooltip" data-open={open}>The first page you opened, the site you came from, when you arrived and any campaign labels in the link you followed.</span>
-    </span>
+    <label htmlFor={id}><input id={id} type="checkbox" name="include_visit" value="yes" /><span>Include{' '}
+      <span ref={box} className="visit-tip" onPointerEnter={event => { if (event.pointerType === 'mouse') setOpen(true); }} onPointerLeave={event => { if (event.pointerType === 'mouse') setOpen(false); }}>
+        <button type="button" aria-describedby={`${id}-tip`} onClick={() => setOpen(true)} onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}
+          onKeyDown={event => { if (event.key === 'Escape' && open) { event.preventDefault(); event.stopPropagation(); setOpen(false); } }}>visit details</button>
+      </span>{' '}to help us understand how you found us.</span></label>
+    <span id={`${id}-tip`} className="visit-tip-text" role="tooltip" data-open={open}>The first page you opened, the site you came from, when you arrived and any campaign labels in the link you followed.</span>
   </div>;
 };
 
